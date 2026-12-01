@@ -1,0 +1,190 @@
+// Componentes de datos. En WordPress cada uno = un template-part con un loop (CPT o ACF).
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const waBtn = (ctx, label, text, code, cls = '') =>
+  `<a class="btn ${cls}" href="${ctx.esc(ctx.waLink(code, text))}" target="_blank" rel="noopener" data-cta="${ctx.esc(label)}"><span class="dot"></span><span>${label}</span></a>`;
+
+export const components = {
+  // 3 líneas de negocio (Catálogo de Juano)
+  lineas(ctx) {
+    const L = [
+      { n: '01', t: 'Booking y curaduría artística', tag: 'El talento correcto para cada escenario', d: 'DJs, solistas, dúos, tríos y bandas. Tropical, salsa, son cubano, rock, pop y vallenato. Shows especiales y programación para venues.', href: 'booking-artistas/', img: 'cantante-azul' },
+      { n: '02', t: 'Producción técnica', tag: 'La técnica que hace posible la experiencia', d: 'Sonido, iluminación, backline, video y visuales, estructuras y tarimas, streaming y sonido directo. Del diagnóstico al desmontaje.', href: 'produccion-tecnica/', img: 'luces-pista' },
+      { n: '03', t: 'Alquiler de equipos', tag: 'Equipos listos para tu producción', d: 'Sonido y micrófonos, iluminación y control, backline e instrumentos, audiovisuales, grabación, accesorios y cableado.', href: 'alquiler/', img: 'estudio-grabacion' },
+    ];
+    return `<div class="lines">${L.map((l) => `
+      <a class="line-card reveal" href="${ctx.BASE}${l.href}">
+        <span class="bg" aria-hidden="true">${ctx.img(l.img, '', { sizes: '33vw' })}</span>
+        <span class="num" aria-hidden="true">${l.n}</span>
+        <h3>${l.t}</h3>
+        <span class="tag">${l.tag}</span>
+        <p>${l.d}</p>
+        <span class="link-arrow">Ver más ${arrow}</span>
+      </a>`).join('')}</div>`;
+  },
+
+  // 4 paquetes Kasa. arg "detalle" muestra lo que incluye abierto.
+  paquetes(ctx, arg) {
+    const open = arg === 'detalle';
+    return `<div class="packages">${ctx.data.paquetes.map((p) => `
+      <article class="pkg reveal" id="${p.id}">
+        <div class="pkg-media">${ctx.img(p.img, p.nombre, { sizes: '(min-width:1200px) 25vw, (min-width:700px) 50vw, 100vw' })}<span class="chip">${p.ideal}</span></div>
+        <div class="pkg-body">
+          <h3><small>Paquete</small>${p.nombre}</h3>
+          <p>${p.resumen}</p>
+          ${open ? '' : '<details><summary>Ver qué incluye +</summary>'}
+          <ul>${p.incluye.map((i) => `<li>${i}</li>`).join('')}</ul>
+          ${open ? `<p style="margin-top:0"><strong>Ideal para:</strong> ${p.para}</p>` : '</details>'}
+          <div class="pkg-foot">
+            <div class="pkg-price">${p.desde ? `Desde <b>${p.desde}</b>` : '<b>Precio a la medida</b> · se cotiza según fecha, lugar y aforo'}</div>
+            ${waBtn(ctx, 'Cotizar este paquete', p.wa, 'WR-WEB-PKG')}
+          </div>
+        </div>
+      </article>`).join('')}</div>`;
+  },
+
+  // datos de paquetes para el configurador
+  'paquetes-data'(ctx) {
+    return `<script type="application/json" id="paquetes-data">${JSON.stringify(ctx.data.paquetes.map(({ id, nombre, resumen, incluye }) => ({ id, nombre, resumen, incluye })))}</script>`;
+  },
+
+  // 4 segmentos
+  segmentos(ctx) {
+    const S = [
+      { t: 'Bodas y celebraciones', d: 'Personaliza tu boda con artistas en vivo. Ceremonia, cóctel y pista con un solo equipo técnico.', href: 'bodas/', img: 'pareja-baile', cta: 'Diseñar mi boda' },
+      { t: 'Corporativo y agencias', d: 'Fiestas de fin de año, lanzamientos, convenciones y activaciones. Proveedor técnico y artístico para agencias.', href: 'eventos-corporativos/', img: 'pista-laser', cta: 'Ver eventos corporativos' },
+      { t: 'Festivales y cultura', d: 'Diez años produciendo La Kasa x La Ventana. Escenarios, artistas y operación para conciertos y festivales.', href: 'festivales-y-cultura/', img: 'festival-tarima', cta: 'Ver festivales' },
+      { t: 'Venues y espacios aliados', d: 'Programación musical y soporte técnico recurrente para hoteles, bares, restaurantes, haciendas y espacios culturales.', href: 'venues/', img: 'banda-escenario', cta: 'Ver venues' },
+    ];
+    return `<div class="segments">${S.map((s) => `
+      <a class="seg reveal" href="${ctx.BASE}${s.href}">
+        ${ctx.img(s.img, '', { sizes: '(min-width:800px) 50vw, 100vw' })}
+        <div class="seg-body"><h3>${s.t}</h3><p>${s.d}</p><span class="link-arrow">${s.cta} ${arrow}</span></div>
+      </a>`).join('')}</div>`;
+  },
+
+  // formatos artísticos
+  formatos(ctx) {
+    return `<div class="formats">${ctx.data.artistas.formatos.map((f) => `
+      <a class="format reveal" href="#roster" data-format="${f.id}">
+        ${ctx.img(f.img, '', { sizes: '(min-width:1200px) 25vw, (min-width:700px) 50vw, 100vw' })}
+        <div><h3>${f.nombre}</h3><p>${f.desc}</p></div>
+      </a>`).join('')}</div>`;
+  },
+
+  // roster con filtros. Ficha de 12 campos de la Guía.
+  roster(ctx, arg, page) {
+    const R = ctx.data.artistas.roster.filter((a) => !arg || a.formato === arg);
+    page.schemaExtra.push({
+      '@context': 'https://schema.org', '@type': 'ItemList', name: 'Roster de artistas La Kasa Crea',
+      itemListElement: R.filter((a) => !a.ejemplo).map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': a.integrantes === '1' ? 'Person' : 'MusicGroup', name: a.nombre, genre: a.genero, description: a.bio } })),
+    });
+    const filters = arg ? '' : `<div class="filters" role="toolbar" aria-label="Filtrar por formato" data-filter-group="#roster-grid">
+      <button class="filter" aria-pressed="true" data-filter="all">Todos</button>
+      ${ctx.data.artistas.formatos.map((f) => `<button class="filter" aria-pressed="false" data-filter="${f.id}">${f.nombre}</button>`).join('')}
+    </div>`;
+    return `${filters}<div class="roster" id="roster-grid">${R.map((a) => `
+      <article class="artist reveal" data-cat="${a.formato}" id="artista-${a.slug}">
+        <div class="artist-media">${ctx.img(a.img, a.ejemplo ? 'Imagen de referencia' : a.nombre, { sizes: '(min-width:1100px) 25vw, (min-width:640px) 50vw, 100vw' })}<span class="chip ${a.ejemplo ? 'chip--warn' : 'chip--acid'}">${a.vinculo}</span></div>
+        <div class="artist-body">
+          <h3>${a.nombre}</h3>
+          <dl class="spec">
+            <dt>Género</dt><dd>${a.genero}</dd>
+            <dt>Formato</dt><dd>${a.formatoDetalle} · ${a.integrantes} ${a.integrantes === '1' ? 'persona' : 'integrantes'}</dd>
+            <dt>Duración</dt><dd>${a.duracion}</dd>
+            <dt>Rider</dt><dd>${a.rider}</dd>
+            <dt>Ideal</dt><dd>${a.ideal}</dd>
+            <dt>Tarifa</dt><dd>${a.tarifa}</dd>
+          </dl>
+          ${waBtn(ctx, 'Solicitar disponibilidad', `Hola, quiero consultar la disponibilidad de ${a.nombre}. Fecha: __. Lugar: __. Tipo de evento: __.`, 'WR-WEB-ART', 'btn--sm')}
+        </div>
+      </article>`).join('')}</div>`;
+  },
+
+  // cartel festival 2025
+  lineup(ctx) {
+    return `<div class="lineup">${ctx.data.artistas.festival2025.map((a) => `<figure class="reveal">${ctx.img(a.img, `${a.nombre} en La Kasa x La Ventana 2025`, { sizes: '(min-width:1200px) 16vw, (min-width:700px) 25vw, 50vw' })}<figcaption>${a.nombre}</figcaption></figure>`).join('')}</div>`;
+  },
+
+  // galería: arg = lista "img:caption,img:caption"
+  galeria(ctx, arg) {
+    const items = (arg || 'luces-pista:Producción técnica,dj-cabina:DJ,banda-escenario:Banda en vivo,pista-humo:Pista,show-cueva:Show en espacio natural,festival-tarima:Festival').split(',').map((s) => s.split(':'));
+    return `<div class="gallery">${items.map(([i, c], k) => `<figure class="reveal">${ctx.img(i, c, { sizes: k === 0 ? '(min-width:900px) 50vw, 100vw' : '(min-width:900px) 25vw, 50vw' })}<figcaption><span class="chip">${c}</span></figcaption></figure>`).join('')}</div>`;
+  },
+
+  // FAQ + schema FAQPage. arg = grupos separados por coma
+  faq(ctx, arg, page) {
+    const groups = (arg || 'general').split(',');
+    const all = Object.assign({}, ...Object.entries(ctx.data).filter(([k]) => k.startsWith('faqs')).map(([, v]) => v));
+    const Q = groups.flatMap((g) => { if (!all[g.trim()]) throw new Error('Grupo de FAQ no existe: ' + g); return all[g.trim()]; });
+    const prev = page.schemaExtra.find((s) => s['@type'] === 'FAQPage');
+    const entities = Q.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }));
+    if (prev) prev.mainEntity.push(...entities);
+    else page.schemaExtra.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: entities });
+    return `<div class="faq">${Q.map((q) => `<details><summary>${q.q}</summary><div class="ans"><p>${q.a}</p></div></details>`).join('')}</div>`;
+  },
+
+  // catálogo de alquiler con carrito de cotización
+  alquiler(ctx, arg) {
+    const E = ctx.data.equipos;
+    const items = E.items.filter((i) => !arg || i.cat === arg);
+    const filters = arg ? '' : `<div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
+      <button class="filter" aria-pressed="true" data-filter="all">Todo</button>
+      ${E.categorias.map((c) => `<button class="filter" aria-pressed="false" data-filter="${c.id}">${c.nombre}</button>`).join('')}
+    </div>`;
+    return `${filters}<div class="gear" id="gear-grid">${items.map((i) => `
+      <article class="gear-item reveal" data-cat="${i.cat}">
+        <div class="row"><span class="chip">${E.categorias.find((c) => c.id === i.cat).nombre}</span>${i.propio === true ? '<span class="chip chip--acid">Equipo propio</span>' : i.propio === false ? '<span class="chip">Equipo aliado</span>' : ''}${i.confirmado ? '' : '<span class="chip chip--warn">Inventario por confirmar</span>'}</div>
+        <h3>${i.nombre}</h3>
+        <p>${i.detalle}</p>
+        <button class="btn btn--ghost btn--sm" type="button" data-add="${i.id}" data-name="${ctx.esc(i.nombre)}" aria-pressed="false"><span>Agregar a cotización</span></button>
+      </article>`).join('')}</div>
+      <div class="cart" hidden role="region" aria-live="polite" aria-label="Tu cotización">
+        <strong class="cart-count">0 equipos</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn--sm btn--ghost cart-clear" type="button" style="--fg:var(--night)"><span>Vaciar</span></button><a class="btn btn--sm cart-send" href="#" target="_blank" rel="noopener" data-cta="carrito"><span class="dot"></span><span>Consultar disponibilidad y tarifa</span></a></div>
+      </div>`;
+  },
+
+  // configurador "Arma tu evento"
+  configurador(ctx) {
+    const opt = (name, type, vals) => vals.map((v) => `<label class="opt"><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
+    return `${components['paquetes-data'](ctx)}
+    <form class="config" id="configurador" onsubmit="return false" aria-label="Arma tu evento">
+      <div class="config-steps">
+        <fieldset><legend>01 · Tipo de evento</legend><div class="opts">${opt('tipo', 'radio', ['Boda', 'Fiesta de empresa', 'Lanzamiento o activación', 'Festival o concierto', 'Celebración social', 'Venue o programación'])}</div></fieldset>
+        <fieldset><legend>02 · Asistentes</legend><div class="opts">${opt('pax', 'radio', ['Hasta 50', '50 a 150', '150 a 300', '300 a 800', 'Más de 800'])}</div></fieldset>
+        <fieldset><legend>03 · Lugar</legend><div class="opts">${opt('lugar', 'radio', ['Salón o auditorio', 'Hacienda o finca', 'Aire libre', 'Hotel o restaurante', 'Aún no sé'])}</div></fieldset>
+        <fieldset style="margin:0"><legend>04 · Lo que necesitas</legend><div class="opts">${opt('serv', 'checkbox', ['Sonido', 'DJ', 'Banda o artista en vivo', 'Iluminación', 'Video y pantallas', 'Tarima', 'Backline', 'Producción integral'])}</div></fieldset>
+      </div>
+      <div class="config-out" aria-live="polite">
+        <div class="result"></div>
+        <a class="btn config-send" hidden href="#" target="_blank" rel="noopener" data-cta="configurador"><span class="dot"></span><span>Enviar por WhatsApp</span></a>
+        <p class="form-note" style="margin:0">Te respondemos con una propuesta a la medida. El precio final depende de fecha, duración, lugar, aforo, artistas, rider, personal, transporte y montaje.</p>
+      </div>
+    </form>`;
+  },
+
+  // formulario de cotización (9 campos de la Guía + "¿Cómo nos conociste?")
+  formulario(ctx) {
+    const sel = (n, label, opts, req = true) => `<div class="field"><label for="f-${n}">${label}</label><select id="f-${n}" name="${n}" data-label="${label}" ${req ? 'required' : ''}><option value="">Elige una opción</option>${opts.map((o) => `<option>${o}</option>`).join('')}</select></div>`;
+    const inp = (n, label, type = 'text', req = true, extra = '') => `<div class="field"><label for="f-${n}">${label}</label><input id="f-${n}" name="${n}" type="${type}" data-label="${label}" ${req ? 'required' : ''} ${extra}></div>`;
+    return `<form class="form" id="form-cotiza" data-quote data-endpoint="" novalidate>
+      ${inp('nombre', 'Nombre y empresa', 'text', true, 'autocomplete="name"')}
+      ${inp('telefono', 'WhatsApp o teléfono', 'tel', true, 'autocomplete="tel" inputmode="tel"')}
+      ${inp('correo', 'Correo', 'email', true, 'autocomplete="email"')}
+      ${sel('tipo', 'Tipo de evento', ['Corporativo', 'Boda', 'Social', 'Festival', 'Venue', 'Otro'])}
+      ${inp('fecha', 'Fecha y ciudad del evento', 'text', true, 'placeholder="Ej: 14 de febrero, Chía"')}
+      ${sel('asistentes', 'Número de asistentes', ['Hasta 50', '50 a 150', '150 a 300', '300 a 800', 'Más de 800'])}
+      ${sel('servicio', 'Servicio de interés', ['Booking de artistas', 'Sonido', 'Iluminación', 'Backline', 'Producción integral', 'Otro'])}
+      ${sel('presupuesto', 'Presupuesto estimado (opcional)', ['Menos de $3.000.000', '$3.000.000 a $8.000.000', '$8.000.000 a $20.000.000', 'Más de $20.000.000', 'Aún no lo sé'], false)}
+      <div class="field full"><label for="f-descripcion">Cuéntanos tu evento</label><textarea id="f-descripcion" name="descripcion" data-label="Descripción" placeholder="Qué imaginas, horarios, referencias, artistas que te gustan…"></textarea></div>
+      ${sel('origen', '¿Cómo nos conociste?', ['Google', 'Instagram', 'LinkedIn', 'Recomendación de un cliente', 'Un venue o wedding planner', 'Festival La Kasa x La Ventana', 'Otro'])}
+      <div class="field" style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp">No llenar</label><input id="f-hp" name="_hp" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="utm_source" data-utm="utm_source"><input type="hidden" name="utm_medium" data-utm="utm_medium"><input type="hidden" name="utm_campaign" data-utm="utm_campaign"><input type="hidden" name="utm_content" data-utm="utm_content">
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <button class="btn" type="submit"><span class="dot"></span><span>Cotiza tu evento</span></button>
+        <p class="form-note" style="margin:0">Al enviar se abre WhatsApp con tu solicitud y la recibimos también en ${ctx.site.email}.</p>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>`;
+  },
+};

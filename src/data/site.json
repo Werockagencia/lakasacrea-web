@@ -1,0 +1,22 @@
+{
+  "name": "La Kasa Crea",
+  "legalName": "La Kasa Crea",
+  "slogan": "El talento correcto. La producción perfecta.",
+  "tagline": "Booking artístico y producción técnica para experiencias que conectan.",
+  "prodUrl": "https://lakasacrea.com",
+  "whatsapp": "573168732945",
+  "whatsappDisplay": "+57 316 873 2945",
+  "email": "contacto@lakasacrea.com",
+  "founder": "Juan Esteban Forero R",
+  "founderRole": "CEO y fundador",
+  "since": "2013",
+  "base": "Tabio, Cundinamarca",
+  "areaServed": ["Bogotá", "Chía", "Cajicá", "Tabio", "Tenjo", "Sopó", "La Calera", "Cota", "Zipaquirá", "Guasca", "Subachoque", "Funza", "Mosquera", "Madrid"],
+  "social": {
+    "instagram": "https://www.instagram.com/lakasacrea/",
+    "facebook": "https://www.facebook.com/lakasacrea",
+    "youtube": "https://www.youtube.com/@lakasacrea",
+    "festival": "https://www.instagram.com/lakasaxlaventana/"
+  },
+  "waTemplate": "Hola, quiero cotizar un evento con La Kasa Crea. Fecha: __. Ciudad/lugar: __. Tipo de evento: __. Asistentes: __. Servicio de interés: __."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tecnica-esencial",
+    "nombre": "Kasa Técnica Esencial",
+    "corto": "Esencial",
+    "para": "Reuniones, lanzamientos pequeños, celebraciones sociales y eventos de baja complejidad.",
+    "resumen": "Sonido y operación técnica para que todo se escuche bien desde el primer minuto.",
+    "incluye": ["Sistema de sonido según aforo y espacio", "Micrófonos para discursos o presentaciones", "Técnico de sonido durante el evento", "Montaje, pruebas y desmontaje"],
+    "ideal": "Hasta 100 personas",
+    "desde": null,
+    "img": "show-cueva",
+    "wa": "Hola, quiero cotizar el paquete Kasa Técnica Esencial. Fecha: __. Lugar: __. Asistentes: __."
+  },
+  {
+    "id": "dj-experience",
+    "nombre": "Kasa DJ Experience",
+    "corto": "DJ Experience",
+    "para": "Bodas, fiestas corporativas, cumpleaños y celebraciones que tienen que terminar en pista.",
+    "resumen": "DJ seleccionado para tu público, sonido de pista e iluminación que cambia el ambiente.",
+    "incluye": ["DJ curado según el tipo de evento y público", "Sonido de pista y cabina", "Iluminación de ambiente y efectos", "Técnico y operación toda la jornada", "Montaje, pruebas y desmontaje"],
+    "ideal": "Bodas y fiestas de 50 a 300 personas",
+    "desde": null,
+    "img": "dj-cabina",
+    "wa": "Hola, quiero cotizar el paquete Kasa DJ Experience. Fecha: __. Lugar: __. Asistentes: __."
+  },
+  {
+    "id": "live-experience",
+    "nombre": "Kasa Live Experience",
+    "corto": "Live Experience",
+    "para": "Bodas, eventos de marca, hoteles y venues que quieren música en vivo de verdad.",
+    "resumen": "Artista o banda en vivo con curaduría, más el soporte técnico que pide su rider.",
+    "incluye": ["Curaduría y selección del artista o banda", "Gestión de condiciones y rider técnico", "Sonido, backline e iluminación según rider", "Coordinación de horarios y acompañamiento"],
+    "ideal": "Bodas, cocteles, eventos de marca y venues",
+    "desde": null,
+    "img": "banda-escenario",
+    "wa": "Hola, quiero cotizar el paquete Kasa Live Experience. Fecha: __. Lugar: __. Asistentes: __."
+  },
+  {
+    "id": "produccion-integral",
+    "nombre": "Kasa Producción Integral",
+    "corto": "Producción Integral",
+    "para": "Festivales, conciertos, convenciones y eventos corporativos de gran formato.",
+    "resumen": "Planeación, booking, sonido, iluminación, backline, video y proveedores en una sola cabeza.",
+    "incluye": ["Planeación y diseño técnico del evento", "Booking y curaduría artística", "Sonido, iluminación, backline y video", "Estructuras, tarimas y proveedores aliados", "Gestión de personal técnico y cronograma"],
+    "ideal": "Eventos de 300 personas en adelante",
+    "desde": null,
+    "img": "luces-pista",
+    "wa": "Hola, quiero cotizar el paquete Kasa Producción Integral. Fecha: __. Lugar: __. Asistentes: __."
+  }
+]

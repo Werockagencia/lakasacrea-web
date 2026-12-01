@@ -1,0 +1,90 @@
+---json
+{
+  "path": "/booking-artistas/",
+  "title": "Booking de artistas para eventos en Bogotá | La Kasa Crea",
+  "description": "DJs, bandas, solistas y shows especiales para bodas, eventos corporativos, festivales y venues en Bogotá y Cundinamarca. Curaduría, rider técnico y acompañamiento.",
+  "h1": "Booking de artistas",
+  "crumb": "Booking de artistas",
+  "og": "banda-escenario",
+  "schema": [
+    { "@type": "Service", "name": "Booking de artistas y curaduría musical", "serviceType": "Booking de artistas", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "areaServed": "Bogotá y Cundinamarca", "description": "Selección, contratación y acompañamiento de DJs, bandas, solistas y shows especiales para eventos." }
+  ]
+}
+---
+<section class="page-hero">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="label">01 · El talento correcto para cada escenario</p>
+    <h1 class="led-in">Booking de artistas y <span class="led-solid">curaduría musical</span></h1>
+    <p class="answer"><strong>¿Qué hacemos?</strong> Encontramos el artista que tu evento necesita: DJs, solistas, dúos, tríos y bandas de tropical, salsa, son cubano, rock, pop y vallenato, además de shows especiales. Confirmamos disponibilidad, resolvemos el rider técnico y acompañamos la presentación en Bogotá y Cundinamarca.</p>
+    <div class="hero-actions" style="margin-top:28px">
+      <a class="btn" href="{{wa:WR-WEB-ART|Hola, quiero que me recomienden un artista para mi evento. Tipo de evento: __. Fecha: __. Lugar: __. Asistentes: __. Estilo que me gusta: __.}}" target="_blank" rel="noopener" data-cta="recomiendame"><span class="dot"></span><span>Recomiéndame un artista</span></a>
+      <a class="btn btn--ghost" href="#roster"><span>Ver el roster</span></a>
+    </div>
+    <div class="page-hero-media reveal">{{img:banda-escenario|Banda en vivo con iluminación morada en un evento de La Kasa Crea|100vw|eager}}</div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Formatos</p><h2 class="led-in">Del cóctel a la <span class="led-solid">pista.</span></h2></div>
+    {{component:formatos}}
+  </div>
+</section>
+
+<section class="section section--alt" id="roster">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Roster</p><h2 class="led-in">Artistas para tu evento</h2></div>
+      <div>
+        <p class="lead">Cada ficha te dice género, formato, duración del show, rider y para qué tipo de evento funciona mejor. Pide disponibilidad directo desde la ficha.</p>
+        <p class="note-pending" style="margin-top:16px"><strong>Preview para Juano</strong>Las fichas marcadas "Por confirmar" son espacios de ejemplo. Aquí van los artistas que La Kasa confirme, cada uno marcado como representado, aliado o contratación puntual.</p>
+      </div>
+    </div>
+    {{component:roster}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Cómo funciona</p><h2 class="led-in">Cuatro pasos, <span class="led-solid">cero enredos.</span></h2></div>
+      <p class="lead">Tú nos cuentas el evento. Nosotros nos encargamos de encontrar al artista, negociar condiciones y que todo suene como tiene que sonar.</p>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><h3>Brief</h3><p>Nos cuentas el tipo de evento, el público, el estilo musical, el horario y el presupuesto.</p></li>
+      <li class="reveal"><h3>Selección y disponibilidad</h3><p>Te proponemos opciones de artistas y confirmamos que estén libres para tu fecha.</p></li>
+      <li class="reveal"><h3>Condiciones y rider</h3><p>Acordamos tarifa, horarios y revisamos el rider técnico para resolver sonido, backline y camerino.</p></li>
+      <li class="reveal"><h3>Acompañamiento</h3><p>Coordinamos llegada, prueba de sonido y presentación el día del evento.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap two-col">
+    <div>
+      <p class="label">Booking + técnica</p>
+      <h2 class="led-in">El artista y su <span class="led-solid">sonido</span>, en un solo lugar.</h2>
+    </div>
+    <div>
+      <p class="lead">La mayoría de agencias te mandan el artista y te dejan solo con el rider. Nosotros también hacemos la producción técnica: sonido, backline e iluminación según lo que pide cada show. Un solo responsable, una sola factura.</p>
+      <p><a class="link-arrow" href="{{base}}produccion-tecnica/">Ver producción técnica {{> icon-arrow}}</a></p>
+      <ul class="pill-list" style="margin-top:24px">
+        <li><a href="{{base}}bodas/">Música para bodas</a></li>
+        <li><a href="{{base}}eventos-corporativos/">DJ para eventos corporativos</a></li>
+        <li><a href="{{base}}venues/">Programación para venues</a></li>
+        <li><a href="{{base}}paquetes/#live-experience">Kasa Live Experience</a></li>
+        <li><a href="{{base}}paquetes/#dj-experience">Kasa DJ Experience</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bone">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Preguntas</p><h2>Booking, sin misterio.</h2></div>
+    {{component:faq|booking}}
+  </div>
+</section>
+
+{{> cta-band}}

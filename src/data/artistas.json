@@ -1,0 +1,58 @@
+{
+  "_nota": "Roster de ejemplo para la preview. Juano debe confirmar cada artista y su tipo de vínculo (representado / aliado / contratación puntual) antes de publicar. No se declara exclusividad sin acuerdo firmado.",
+  "formatos": [
+    { "id": "djs", "nombre": "DJs", "desc": "Sets curados para cóctel, cena y pista. Del lounge al house, crossover latino y open format para bodas.", "img": "dj-cabina" },
+    { "id": "bandas", "nombre": "Bandas en vivo", "desc": "Tropical, salsa, son cubano, rock, pop y vallenato. Formatos de 4 a 12 músicos con su backline.", "img": "banda-escenario" },
+    { "id": "solistas", "nombre": "Solistas, dúos y tríos", "desc": "Formatos acústicos para ceremonias, cocteles, hoteles y restaurantes.", "img": "cantante-azul" },
+    { "id": "shows", "nombre": "Shows especiales", "desc": "Formatos instrumentales, vientos, percusión y montajes a la medida para momentos clave.", "img": "vientos" }
+  ],
+  "roster": [
+    {
+      "slug": "da-get-up", "nombre": "Da Get Up", "vinculo": "Aliado", "formato": "djs",
+      "genero": "House, deep house e indie electrónico", "formatoDetalle": "DJ set o live act", "integrantes": "1",
+      "duracion": "2 a 4 horas", "img": "lineup-dagetup", "rider": "Cabina DJ (2 CDJ o controlador + mixer), monitor de cabina",
+      "tarifa": "Cotizar", "ideal": "Pista de bodas, fiestas de marca, rooftops y festivales",
+      "bio": "Productor, DJ y live act colombiano. House e indie electrónico con voz propia, gira por Europa en 2022 y presencia en el cartel de La Kasa x La Ventana 2025."
+    },
+    {
+      "slug": "ejemplo-banda-tropical", "nombre": "Banda tropical (por confirmar)", "vinculo": "Por confirmar", "formato": "bandas",
+      "genero": "Tropical, salsa y merengue", "formatoDetalle": "Orquesta", "integrantes": "8 a 12",
+      "duracion": "2 sets de 45 minutos", "img": "vientos", "rider": "Rider completo de orquesta",
+      "tarifa": "Cotizar", "ideal": "Bodas y fiestas corporativas", "ejemplo": true,
+      "bio": "Espacio reservado: aquí va una orquesta del roster confirmado por La Kasa Crea."
+    },
+    {
+      "slug": "ejemplo-trio-acustico", "nombre": "Trío acústico (por confirmar)", "vinculo": "Por confirmar", "formato": "solistas",
+      "genero": "Pop, bossa y baladas", "formatoDetalle": "Trío", "integrantes": "3",
+      "duracion": "Hasta 3 sets de 40 minutos", "img": "clarinete", "rider": "2 micrófonos vocales, DI para guitarra, monitores",
+      "tarifa": "Cotizar", "ideal": "Ceremonias, cocteles y cenas", "ejemplo": true,
+      "bio": "Espacio reservado: aquí va un formato acústico del roster confirmado."
+    },
+    {
+      "slug": "ejemplo-banda-rock-pop", "nombre": "Banda rock pop (por confirmar)", "vinculo": "Por confirmar", "formato": "bandas",
+      "genero": "Rock y pop en español e inglés", "formatoDetalle": "Banda", "integrantes": "5",
+      "duracion": "2 sets de 50 minutos", "img": "banda-festival", "rider": "Backline completo (batería, amplificadores, teclado)",
+      "tarifa": "Cotizar", "ideal": "Fiestas de empresa y eventos de marca", "ejemplo": true,
+      "bio": "Espacio reservado: aquí va una banda del roster confirmado."
+    }
+  ],
+  "festival2025": [
+    { "nombre": "Edson Velandia", "img": "lineup-edson" },
+    { "nombre": "La Perla", "img": "lineup-laperla" },
+    { "nombre": "Sonoras Mil", "img": "lineup-sonoramil" },
+    { "nombre": "Misia Verraca", "img": "lineup-misia" },
+    { "nombre": "Negro Novoa", "img": "lineup-novoa" },
+    { "nombre": "Indus", "img": "lineup-indus" },
+    { "nombre": "Da Get Up", "img": "lineup-dagetup" },
+    { "nombre": "Leopardo", "img": "lineup-leopardo" },
+    { "nombre": "La Legión", "img": "lineup-lalegion" },
+    { "nombre": "La Jaguara", "img": "lineup-lajaguara" },
+    { "nombre": "Gardenia de Jardín", "img": "lineup-gardeniadejardin" },
+    { "nombre": "Camila y Las Hadas", "img": "lineup-camilaylashadas" },
+    { "nombre": "Rainbort", "img": "lineup-rainbort" },
+    { "nombre": "Teosinte", "img": "lineup-teosinte" },
+    { "nombre": "C Derecho", "img": "lineup-cderecho" },
+    { "nombre": "La Pola", "img": "lineup-lapola" },
+    { "nombre": "Sr Moon", "img": "lineup-srmoon" }
+  ]
+}

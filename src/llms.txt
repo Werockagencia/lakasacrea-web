@@ -1,0 +1,21 @@
+# La Kasa Crea
+
+> Booking de artistas, producción técnica y alquiler de equipos para eventos en Bogotá y Cundinamarca (Colombia). Slogan: "El talento correcto. La producción perfecta." Base en Tabio desde 2013. Productores del festival independiente La Kasa x La Ventana (2015–2025).
+
+- Líneas: booking y curaduría artística (DJs, solistas, dúos, tríos, bandas; tropical, salsa, son cubano, rock, pop, vallenato; shows especiales); producción técnica (sonido, iluminación, backline, video, tarimas, streaming, sonido directo); alquiler de equipos.
+- Paquetes: Kasa Técnica Esencial, Kasa DJ Experience, Kasa Live Experience, Kasa Producción Integral. Precios a la medida según fecha, lugar, aforo, artistas y rider.
+- Segmentos: bodas, eventos corporativos y agencias, festivales y cultura, venues.
+- Cobertura: Bogotá, Chía, Cajicá, Tabio, Tenjo, Sopó, La Calera, Cota, Zipaquirá y Cundinamarca.
+- Contacto: WhatsApp {{site.whatsappDisplay}} · {{site.email}}
+
+## Páginas
+- [Inicio]({{site.prodUrl}}/)
+- [Booking de artistas]({{site.prodUrl}}/booking-artistas/)
+- [Producción técnica]({{site.prodUrl}}/produccion-tecnica/)
+- [Alquiler de equipos]({{site.prodUrl}}/alquiler/)
+- [Paquetes]({{site.prodUrl}}/paquetes/)
+- [Bodas]({{site.prodUrl}}/bodas/)
+- [Eventos corporativos]({{site.prodUrl}}/eventos-corporativos/)
+- [Festival La Kasa x La Ventana]({{site.prodUrl}}/experiencias/la-kasa-x-la-ventana/)
+- [Guías y precios]({{site.prodUrl}}/guias/)
+- [Preguntas frecuentes]({{site.prodUrl}}/preguntas-frecuentes/)

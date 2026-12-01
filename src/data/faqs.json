@@ -1,0 +1,35 @@
+{
+  "general": [
+    { "q": "¿Qué hace La Kasa Crea?", "a": "La Kasa Crea conecta artistas, música y producción técnica para eventos. Tenemos tres líneas: booking y curaduría artística, producción técnica (sonido, iluminación, backline, video, tarimas y streaming) y alquiler de equipos. Trabajamos con eventos corporativos, bodas, festivales y venues en Bogotá y Cundinamarca." },
+    { "q": "¿En qué ciudades trabajan?", "a": "En Bogotá y toda Cundinamarca, con especial presencia en la Sabana: Chía, Cajicá, Tabio, Tenjo, Sopó, La Calera, Cota y Zipaquirá. Nuestra base está en Tabio. Para eventos fuera de Cundinamarca cotizamos transporte y viáticos aparte." },
+    { "q": "¿Cuánto cuesta producir un evento con La Kasa Crea?", "a": "Cada evento se cotiza a la medida. El valor depende de la fecha, la duración, el lugar, el número de asistentes, los artistas, el rider técnico, el personal, el transporte y los tiempos de montaje y desmontaje. Escríbenos por WhatsApp con esos datos y te enviamos una propuesta." },
+    { "q": "¿Con cuánta anticipación debo reservar?", "a": "Para bodas y temporada de fin de año recomendamos reservar con 2 a 6 meses de anticipación, porque las fechas de diciembre, febrero y junio se llenan primero. Para eventos pequeños de sonido podemos responder con pocos días si hay disponibilidad." },
+    { "q": "¿Los equipos son propios?", "a": "Trabajamos con equipos propios y con una red de proveedores aliados. En cada cotización indicamos qué es propio y qué viene de un aliado, para que sepas exactamente con quién trabajas." },
+    { "q": "¿Qué necesitan saber para cotizar?", "a": "Tipo de evento y objetivo, fecha, hora y lugar, número de asistentes, el servicio que necesitas (booking, sonido, iluminación, backline o producción integral) y, si lo tienes, tu presupuesto y referencias." }
+  ],
+  "bodas": [
+    { "q": "¿Qué incluye el servicio de música para una boda?", "a": "Según el paquete: DJ curado para cóctel, cena y pista, o artistas en vivo para la ceremonia y la fiesta, más sonido, micrófonos para discursos, iluminación de ambiente y un técnico durante toda la jornada. Diseñamos el cronograma musical contigo y con tu wedding planner." },
+    { "q": "¿Pueden tener música en vivo en la ceremonia y DJ en la fiesta?", "a": "Sí. Es una de las combinaciones más pedidas: un formato acústico (solista, dúo o trío) para la ceremonia y el cóctel, y un DJ o banda para la fiesta. Lo coordinamos como un solo equipo técnico." },
+    { "q": "¿Trabajan en haciendas y fincas de la Sabana?", "a": "Sí. Hacemos bodas en haciendas, fincas y hoteles de Chía, Cajicá, Tabio, Tenjo, Sopó, La Calera y alrededores. Antes del evento revisamos la energía disponible, la acústica y los horarios permitidos del lugar." },
+    { "q": "¿Hacen visita técnica al lugar de la boda?", "a": "Para producciones medianas y grandes hacemos visita o diagnóstico técnico del espacio antes de cotizar el diseño final, para revisar puntos de corriente, ubicación de tarima, cabina y rutas de montaje." }
+  ],
+  "corporativo": [
+    { "q": "¿Qué eventos corporativos producen?", "a": "Fiestas de fin de año, lanzamientos de marca, convenciones, días de la familia, activaciones y eventos de bienestar. Ponemos el sonido, la iluminación, el video, los artistas y el personal técnico, y coordinamos con tu agencia o tu equipo de compras." },
+    { "q": "¿Trabajan con agencias BTL y productoras?", "a": "Sí. Trabajamos como proveedor técnico y artístico de agencias, productoras y wedding planners, con tarifa de aliado y la opción de operar bajo la marca de la agencia." },
+    { "q": "¿Emiten factura?", "a": "Sí, emitimos factura para empresas. Indícanos en la solicitud si necesitas registro como proveedor y te enviamos la documentación." }
+  ],
+  "booking": [
+    { "q": "¿Cómo funciona el booking de artistas?", "a": "En cuatro pasos: recibimos tu brief (evento, público, estilo y presupuesto), te proponemos artistas y confirmamos disponibilidad, revisamos condiciones y rider técnico, y acompañamos la presentación el día del evento." },
+    { "q": "¿Qué tipo de artistas tienen?", "a": "DJs; solistas, dúos, tríos y bandas; géneros tropical, salsa, son cubano, rock, pop y vallenato; shows especiales e instrumentales; y programación musical para venues, hoteles y espacios culturales." },
+    { "q": "¿Qué es un rider técnico?", "a": "Es el documento donde el artista detalla lo que necesita para tocar: sonido, monitores, instrumentos (backline), iluminación, camerino y tiempos de prueba. Nosotros lo revisamos y resolvemos la parte técnica para que tú no tengas que hacerlo." }
+  ],
+  "alquiler": [
+    { "q": "¿Qué equipos alquilan?", "a": "Sonido y micrófonos, iluminación y control, backline e instrumentos, equipos audiovisuales, accesorios y cableado, y equipos de grabación como grabadoras Zoom y micrófonos Rode." },
+    { "q": "¿El alquiler incluye transporte y técnico?", "a": "Depende del equipo y del evento. En la cotización indicamos si incluye transporte, montaje, operación y desmontaje. Para sistemas de sonido e iluminación recomendamos siempre un técnico nuestro." },
+    { "q": "¿Qué información necesito para cotizar un alquiler?", "a": "Fecha, hora y lugar; tipo de evento y número de asistentes; la lista de equipos que necesitas; y si requieres transporte, montaje, operación y desmontaje." }
+  ],
+  "produccion": [
+    { "q": "¿Qué incluye la producción técnica?", "a": "Sonido, iluminación, backline, video y visuales, estructuras y tarimas, streaming y sonido directo. Hacemos diagnóstico y visita técnica, diseñamos la solución, montamos, probamos, operamos, desmontamos y gestionamos el personal y el cronograma." },
+    { "q": "¿Cuánto tiempo toma el montaje?", "a": "Un evento pequeño de sonido se monta en 1 a 2 horas. Una producción con tarima, iluminación y video puede requerir de 4 horas a un día completo. Lo definimos en el cronograma técnico según el lugar." }
+  ]
+}

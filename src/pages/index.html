@@ -1,0 +1,114 @@
+---json
+{
+  "path": "/",
+  "title": "La Kasa Crea | Booking de artistas y producción de eventos en Bogotá",
+  "description": "Conectamos artistas, música y producción técnica para bodas, eventos corporativos, festivales y venues en Bogotá y Cundinamarca. Cotiza tu evento por WhatsApp.",
+  "og": "hero-laser",
+  "bodyClass": "home",
+  "schema": [
+    { "@type": "WebSite", "name": "La Kasa Crea", "url": "https://lakasacrea.com/", "inLanguage": "es-CO" },
+    { "@type": "OfferCatalog", "name": "Paquetes Kasa", "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Técnica Esencial", "description": "Sonido y operación técnica para eventos básicos." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa DJ Experience", "description": "DJ, sonido e iluminación." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Live Experience", "description": "Artista o banda en vivo, curaduría y soporte técnico según rider." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Producción Integral", "description": "Planeación, booking, sonido, iluminación, backline, AV y proveedores." } }
+    ] }
+  ]
+}
+---
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">{{img:hero-laser|Show de luces láser de La Kasa Crea sobre el público|100vw|eager hero-src}}</div>
+  <canvas class="led-field" data-src=".hero-src" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="label">Booking artístico + producción técnica · Bogotá y Cundinamarca</p>
+    <h1 class="led-in"><span class="line">El talento correcto.</span> <span class="line led-solid">La producción perfecta.</span></h1>
+    <p class="lead">Conectamos artistas, música y producción técnica para crear experiencias memorables. Diseñamos soluciones para eventos corporativos, bodas, festivales y celebraciones, integrando curaduría artística, sonido, iluminación y operación técnica.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="hero"><span class="dot"></span><span>Cotiza tu evento</span></a>
+      <a class="btn btn--ghost" href="{{base}}booking-artistas/"><span>Explora el booking</span></a>
+    </div>
+    <div class="hero-meta"><span>Desde <b>2013</b> en Tabio</span><span><b>5</b> ediciones del festival La Kasa x La Ventana</span><span>Del artista <b>al último cable</b></span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Booking</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video</span><span>Streaming</span>
+  <span>Booking</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video</span><span>Streaming</span>
+</div></div>
+
+<section class="section">
+  <img class="watermark" src="{{base}}assets/img/logo-192.webp" width="192" height="192" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Qué hacemos</p><h2 class="led-in">Creamos el escenario.</h2></div>
+      <p class="lead">Conectamos el talento. Producimos la experiencia. Somos una sola cabeza para lo artístico y lo técnico: equipos propios, una red de artistas, técnicos y proveedores aliados, y acompañamiento desde la planeación hasta la operación.</p>
+    </div>
+    {{component:lineas}}
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Paquetes Kasa</p><h2 class="led-in">Elige cómo <span class="led-solid">arrancar.</span></h2></div>
+      <p class="lead">Cuatro puntos de partida que ajustamos a tu evento. Cada paquete se personaliza según fecha, duración, lugar, aforo, artistas, rider, personal, transporte y montaje.</p>
+    </div>
+    {{component:paquetes}}
+    <p style="margin-top:28px"><a class="link-arrow" href="{{base}}paquetes/">Comparar los 4 paquetes {{> icon-arrow}}</a></p>
+  </div>
+</section>
+
+<section class="section" id="arma-tu-evento">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Arma tu evento</p><h2 class="led-in">Cuatro clics y <span class="led-solid">listo.</span></h2></div>
+      <p class="lead">Cuéntanos qué tipo de evento tienes, cuántas personas van y qué necesitas. Te mostramos el paquete que mejor encaja y nos lo envías por WhatsApp con todo el detalle.</p>
+    </div>
+    {{component:configurador}}
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Para quién</p><h2 class="led-in">Cada evento tiene <span class="led-solid">su música.</span></h2></div>
+    {{component:segmentos}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col two-col--wide">
+    <div>
+      <p class="label">Prueba de fuego</p>
+      <h2 class="led-in">Diez años haciendo <span class="led-solid">festival.</span></h2>
+      <p class="lead" style="margin-top:24px">Desde 2015 producimos La Kasa x La Ventana, un festival independiente en Tabio con artistas de Colombia y del mundo. Lo que aprendimos montando escenarios en una finca es lo que llevamos a cada boda, fiesta de empresa y venue.</p>
+      <p><a class="btn btn--ghost" href="{{base}}experiencias/la-kasa-x-la-ventana/"><span>Conoce el festival</span></a></p>
+    </div>
+    <div class="media-frame reveal">{{img:festival-tarima|Tarima del festival La Kasa x La Ventana con artista en vivo|(min-width:900px) 45vw, 100vw}}</div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="stats">
+      <div class="stat reveal"><b class="led-solid">2013</b><span>Nace La Kasa Crea en Tabio</span></div>
+      <div class="stat reveal"><b class="led-solid">5</b><span>Ediciones del festival</span></div>
+      <div class="stat reveal"><b class="led-solid">17</b><span>Artistas en el cartel 2025</span></div>
+      <div class="stat reveal"><b class="led-solid">65</b><span>Propuestas artísticas en la convocatoria 2025</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">{{component:galeria}}</div>
+</section>
+
+<section class="section section--bone">
+  <div class="wrap two-col">
+    <div class="sticky">
+      <p class="label">Preguntas frecuentes</p>
+      <h2>Lo que nos preguntan antes de cotizar.</h2>
+      <p style="margin-top:20px"><a class="link-arrow" style="color:var(--gold)" href="{{base}}preguntas-frecuentes/">Ver todas las preguntas {{> icon-arrow}}</a></p>
+    </div>
+    {{component:faq|general}}
+  </div>
+</section>
+
+{{> cta-band}}
