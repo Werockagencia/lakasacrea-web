@@ -202,8 +202,9 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const fd = new FormData(form); const st = $('.form-status', form);
-      fd.set('codigo', code || 'WR-WEB-FORM'); fd.set('pagina', location.pathname);
-      const lines = ['Hola, quiero cotizar un evento con La Kasa Crea.'];
+      const fcode = form.dataset.code || 'WR-WEB-FORM';
+      fd.set('codigo', code || fcode); fd.set('pagina', location.pathname);
+      const lines = [form.dataset.intro || 'Hola, quiero cotizar un evento con La Kasa Crea.'];
       for (const [k, v] of fd.entries()) if (v && !['codigo', 'pagina', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', '_hp'].includes(k)) lines.push(`${form.querySelector(`[name="${k}"]`)?.dataset.label || k}: ${v}`);
       track('form_submit', { form: form.id });
       const endpoint = form.dataset.endpoint;

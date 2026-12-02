@@ -130,6 +130,7 @@ for (const p of pages) {
   const outFile = path.join(OUT, url, 'index.html');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html);
+  if (p.notFound) fs.writeFileSync(path.join(OUT, '404.html'), html);
   if (!p.noindex) sitemap.push({ loc: prodUrl, pri: p.priority || (url === '/' ? '1.0' : '0.7') });
 }
 
@@ -140,5 +141,4 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
 fs.writeFileSync(path.join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.prodUrl}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'llms.txt'), render(read(path.join(SRC, 'llms.txt')), {}));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-if (fs.existsSync(path.join(SRC, '404.html'))) fs.copyFileSync(path.join(SRC, '404.html'), path.join(OUT, '404.html'));
 console.log(`✓ ${pages.length} páginas → ${path.relative(ROOT, OUT)} (base ${BASE}${PREVIEW ? ', preview noindex' : ''})`);

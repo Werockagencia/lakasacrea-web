@@ -1,0 +1,40 @@
+{
+  "fin-de-ano": [
+    { "q": "¿Con cuánta anticipación debo reservar la fiesta de fin de año de mi empresa?", "a": "Lo ideal es reservar entre 2 y 4 meses antes. Los viernes y sábados de finales de noviembre y de diciembre son las fechas que primero se llenan, tanto en artistas como en equipos y personal técnico. Si ya estás encima de la fecha, escríbenos igual: revisamos la disponibilidad real para tu día." },
+    { "q": "¿Qué necesito definir para cotizar una fiesta de fin de año?", "a": "Fecha y horario, número de asistentes, lugar (o si aún lo estás buscando), qué tipo de show quieres (DJ, banda, artista invitado o una combinación), si hay discursos, premiaciones o video, y el presupuesto aproximado. Con eso armamos una propuesta artística y técnica." },
+    { "q": "¿Pueden encargarse del show y de la técnica al mismo tiempo?", "a": "Sí. Es justo lo que hacemos: booking del artista o DJ, sonido, micrófonos para discursos, iluminación de pista, video y el personal técnico que opera todo, con un solo responsable y una sola factura." },
+    { "q": "¿Trabajan con el venue o la agencia que ya tenemos?", "a": "Sí. Coordinamos con el lugar, con tu agencia o con tu equipo de compras. Si el venue tiene reglas de horario, volumen o proveedores, las revisamos antes de cerrar el diseño técnico." }
+  ],
+  "festivales-cultura": [
+    { "q": "¿Qué hacen para festivales y conciertos?", "a": "Curaduría y coordinación de artistas, diseño técnico de escenario, sonido, iluminación, backline, tarimas y operación con personal técnico. Podemos encargarnos de toda la producción o de una parte, por ejemplo un escenario o la línea artística." },
+    { "q": "¿Tienen experiencia real produciendo festivales?", "a": "Sí. Producimos La Kasa x La Ventana, un festival independiente en Tabio cuya primera edición fue en 2015 y que en 2025 llegó a su quinta edición. En la página del festival encuentras su historia, el cartel 2025 y la prensa que lo cubrió." },
+    { "q": "¿Trabajan con espacios culturales y programación recurrente?", "a": "Sí. Además de eventos puntuales, armamos programación musical y soporte técnico para centros culturales, casas de cultura, bibliotecas, teatros pequeños y espacios independientes." }
+  ],
+  "venues": [
+    { "q": "¿Qué es la programación musical recurrente para venues?", "a": "Es un calendario de música en vivo o DJ para tu espacio (por ejemplo, viernes acústicos, brunch con música o sesiones de DJ los sábados), con curaduría según tu público y el soporte técnico necesario para que suene bien cada semana." },
+    { "q": "¿Qué incluye la visita técnica al espacio?", "a": "Revisamos acústica, puntos de corriente, ubicación ideal de tarima o cabina, rutas de carga y horarios permitidos. Con eso te entregamos una ficha técnica del espacio que sirve para cada evento que se haga allí." },
+    { "q": "¿Pueden ser proveedor recomendado de mi venue?", "a": "Sí, esa es la idea de la alianza: cuando tus clientes necesitan música, sonido o iluminación, tienen un proveedor que ya conoce el espacio. Las condiciones comerciales de la alianza se acuerdan por escrito con cada venue." },
+    { "q": "¿Tienen que dejar equipos instalados en el venue?", "a": "No necesariamente. Según el espacio y la frecuencia de eventos, proponemos llevar equipos en cada fecha, dejar una instalación base o combinar las dos opciones." }
+  ],
+  "experiencias": [
+    { "q": "¿Puedo ver eventos que hayan producido?", "a": "Sí. Empezamos por el festival La Kasa x La Ventana, que producimos desde 2015. Estamos sumando casos de bodas, eventos corporativos y venues a medida que tenemos permiso de los clientes para publicarlos." },
+    { "q": "¿Pueden replicar un evento que vi en esta página?", "a": "Podemos usarlo como referencia y adaptarlo a tu fecha, tu lugar, tu público y tu presupuesto. Cuéntanos cuál te gustó y armamos una propuesta similar." }
+  ],
+  "festival-lkxlv": [
+    { "q": "¿Qué es La Kasa x La Ventana?", "a": "Es un festival independiente de música y arte producido por La Kasa Crea en Tabio, Cundinamarca. Su primera edición fue en 2015 y la quinta se hizo el 27 y 28 de septiembre de 2025 en la Finca Las Margaritas." },
+    { "q": "¿Dónde se hace el festival?", "a": "La quinta edición se hizo en la Finca Las Margaritas, en Tabio, a cerca de una hora de Bogotá." },
+    { "q": "¿Cómo puedo participar como artista o expositor?", "a": "El festival abre convocatorias para artistas y para la Feria Kreativa. En 2025 recibimos 65 propuestas artísticas y 40 propuestas para la Feria Kreativa. Las nuevas convocatorias se anuncian en Instagram, en @lakasaxlaventana." },
+    { "q": "¿Habrá una nueva edición?", "a": "Las fechas de cada edición se anuncian en Instagram, en @lakasaxlaventana. Si eres marca o aliado y quieres participar en la próxima, escríbenos por WhatsApp." }
+  ],
+  "nosotros": [
+    { "q": "¿Desde cuándo existe La Kasa Crea?", "a": "Desde 2013, con base en Tabio, Cundinamarca. Desde 2015 producimos además el festival independiente La Kasa x La Ventana." },
+    { "q": "¿Quién dirige La Kasa Crea?", "a": "Juan Esteban Forero R, CEO y fundador. Lidera La Kasa Crea junto con una red de artistas, técnicos y proveedores aliados." },
+    { "q": "¿Trabajan solo con equipos propios?", "a": "Trabajamos con equipos propios y con una red de proveedores aliados. En cada cotización indicamos qué es propio y qué viene de un aliado." }
+  ],
+  "aliados": [
+    { "q": "¿Registrarme en la Red de Aliados garantiza que me contraten?", "a": "No. El registro no garantiza contratación, volumen de trabajo ni exclusividad. Cada oportunidad se evalúa según el proyecto, la disponibilidad, el presupuesto y las condiciones acordadas." },
+    { "q": "¿Cómo evalúan los perfiles?", "a": "Revisamos calidad y experiencia, capacidad y disponibilidad, condiciones comerciales, confiabilidad y cumplimiento, y afinidad con lo que hacemos. Antes de activar a un aliado validamos portafolio, referencias, tarifas, capacidad y condiciones." },
+    { "q": "¿Cómo funcionan las comisiones por referir clientes?", "a": "Cualquier comisión se acuerda por escrito antes de gestionar el negocio. Sin ese acuerdo previo no se reconoce comisión." },
+    { "q": "¿Qué pasa con mis datos?", "a": "Usamos la información que envías solo para evaluar tu perfil y contactarte comercialmente, de acuerdo con la autorización que nos das en el formulario." }
+  ]
+}

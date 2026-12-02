@@ -52,7 +52,7 @@ export const components = {
     const S = [
       { t: 'Bodas y celebraciones', d: 'Personaliza tu boda con artistas en vivo. Ceremonia, cóctel y pista con un solo equipo técnico.', href: 'bodas/', img: 'pareja-baile', cta: 'Diseñar mi boda' },
       { t: 'Corporativo y agencias', d: 'Fiestas de fin de año, lanzamientos, convenciones y activaciones. Proveedor técnico y artístico para agencias.', href: 'eventos-corporativos/', img: 'pista-laser', cta: 'Ver eventos corporativos' },
-      { t: 'Festivales y cultura', d: 'Diez años produciendo La Kasa x La Ventana. Escenarios, artistas y operación para conciertos y festivales.', href: 'festivales-y-cultura/', img: 'festival-tarima', cta: 'Ver festivales' },
+      { t: 'Cultura y entretenimiento', d: 'Diez años produciendo La Kasa x La Ventana. Escenarios, artistas y operación para conciertos y festivales.', href: 'festivales-y-cultura/', img: 'festival-tarima', cta: 'Ver festivales' },
       { t: 'Venues y espacios aliados', d: 'Programación musical y soporte técnico recurrente para hoteles, bares, restaurantes, haciendas y espacios culturales.', href: 'venues/', img: 'banda-escenario', cta: 'Ver venues' },
     ];
     return `<div class="segments">${S.map((s) => `
@@ -126,7 +126,8 @@ export const components = {
   // catálogo de alquiler con carrito de cotización
   alquiler(ctx, arg) {
     const E = ctx.data.equipos;
-    const items = E.items.filter((i) => !arg || i.cat === arg);
+    const cats = arg ? arg.split(',').map((c) => c.trim()) : null;
+    const items = E.items.filter((i) => !cats || cats.includes(i.cat));
     const filters = arg ? '' : `<div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
       <button class="filter" aria-pressed="true" data-filter="all">Todo</button>
       ${E.categorias.map((c) => `<button class="filter" aria-pressed="false" data-filter="${c.id}">${c.nombre}</button>`).join('')}
@@ -135,6 +136,7 @@ export const components = {
       <article class="gear-item reveal" data-cat="${i.cat}">
         <div class="row"><span class="chip">${E.categorias.find((c) => c.id === i.cat).nombre}</span>${i.propio === true ? '<span class="chip chip--acid">Equipo propio</span>' : i.propio === false ? '<span class="chip">Equipo aliado</span>' : ''}${i.confirmado ? '' : '<span class="chip chip--warn">Inventario por confirmar</span>'}</div>
         <h3>${i.nombre}</h3>
+        ${i.marca && i.marca !== 'Por confirmar' ? `<p class="mono">${i.marca}${i.modelo ? ' · ' + i.modelo : ''}</p>` : ''}
         <p>${i.detalle}</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="${i.id}" data-name="${ctx.esc(i.nombre)}" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>`).join('')}</div>

@@ -480,3 +480,13 @@ html.font-b h2 { font-size: clamp(32px, 4.6vw, 72px); }
 .font-switch { position: fixed; left: 16px; bottom: 16px; z-index: 95; display: flex; gap: 4px; background: rgba(11,11,11,.85); border: 1px solid var(--line); border-radius: 999px; padding: 4px; font-family: var(--f-mono); font-size: 11px; }
 .font-switch a { padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--bone-2); }
 .font-switch a[aria-current] { background: var(--acid); color: var(--night); }
+/* guías */
+.updated { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+ol.prose, .prose ol { padding-left: 20px; }
+.prose li h3 { margin: 18px 0 6px; }
+caption a { color: var(--acid); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--bone-2); cursor: pointer; }
+.check input { width: 20px; height: 20px; min-height: 0; margin-top: 2px; accent-color: var(--acid); flex-shrink: 0; }
+@media (min-width: 900px) { .steps--3 { grid-template-columns: repeat(3, 1fr); } }
+.two-col > *, .sec-head > * { min-width: 0; }
+@media (max-width: 600px) { h2 { font-size: clamp(32px, 9.4vw, 44px); } .page-hero h1 { font-size: clamp(40px, 11.5vw, 64px); } }

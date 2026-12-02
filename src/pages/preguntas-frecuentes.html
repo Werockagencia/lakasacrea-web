@@ -1,0 +1,71 @@
+---json
+{
+  "path": "/preguntas-frecuentes/",
+  "title": "Preguntas frecuentes: eventos, booking y sonido | La Kasa Crea",
+  "description": "Respuestas sobre booking de artistas, bodas, eventos corporativos, alquiler de equipos y producción técnica en Bogotá y Cundinamarca con La Kasa Crea.",
+  "h1": "Preguntas frecuentes",
+  "crumb": "Preguntas frecuentes",
+  "og": "pista-gobos",
+  "schema": []
+}
+---
+<section class="page-hero">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="label">Preguntas frecuentes</p>
+    <h1 class="led-in">Preguntas <span class="led-solid">frecuentes</span></h1>
+    <p class="answer"><strong>En corto:</strong> La Kasa Crea hace booking de artistas, producción técnica y alquiler de equipos para eventos en Bogotá y Cundinamarca. Cada evento se cotiza a la medida según fecha, duración, lugar, aforo, artistas, rider, personal, transporte y montaje. Aquí respondemos lo que más nos preguntan, por tema.</p>
+    <ul class="pill-list" style="margin-top:28px" aria-label="Temas">
+      <li><a href="#general">General</a></li>
+      <li><a href="#bodas">Bodas</a></li>
+      <li><a href="#corporativo">Corporativo</a></li>
+      <li><a href="#booking">Booking de artistas</a></li>
+      <li><a href="#alquiler">Alquiler de equipos</a></li>
+      <li><a href="#produccion">Producción técnica</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="general">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">General</p><h2>Sobre La Kasa Crea.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}nosotros/">Conocer La Kasa {{> icon-arrow}}</a></p></div>
+    {{component:faq|general}}
+  </div>
+</section>
+
+<section class="section section--alt" id="bodas">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Bodas</p><h2>Música y técnica para tu boda.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}bodas/">Ver bodas {{> icon-arrow}}</a></p><p><a class="link-arrow" href="{{base}}guias/precio-musica-boda-bogota/">Precio de la música para bodas {{> icon-arrow}}</a></p></div>
+    {{component:faq|bodas}}
+  </div>
+</section>
+
+<section class="section" id="corporativo">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Corporativo</p><h2>Empresas y agencias.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}eventos-corporativos/">Ver eventos corporativos {{> icon-arrow}}</a></p></div>
+    {{component:faq|corporativo}}
+  </div>
+</section>
+
+<section class="section section--alt" id="booking">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Booking</p><h2>Booking de artistas.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}booking-artistas/">Ver el roster {{> icon-arrow}}</a></p><p><a class="link-arrow" href="{{base}}guias/como-elegir-productora-eventos-bogota/">Cómo elegir productora {{> icon-arrow}}</a></p></div>
+    {{component:faq|booking}}
+  </div>
+</section>
+
+<section class="section" id="alquiler">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Alquiler</p><h2>Alquiler de equipos.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}alquiler/">Ver el catálogo {{> icon-arrow}}</a></p><p><a class="link-arrow" href="{{base}}guias/precio-pantalla-led-bogota/">Precio de pantallas LED {{> icon-arrow}}</a></p></div>
+    {{component:faq|alquiler}}
+  </div>
+</section>
+
+<section class="section section--alt" id="produccion">
+  <div class="wrap two-col">
+    <div class="sticky"><p class="label">Producción técnica</p><h2>Sonido, luces, video y tarimas.</h2><p style="margin-top:16px"><a class="link-arrow" href="{{base}}produccion-tecnica/">Ver producción técnica {{> icon-arrow}}</a></p><p><a class="link-arrow" href="{{base}}guias/precio-sonido-eventos-bogota/">Precio del sonido {{> icon-arrow}}</a></p></div>
+    {{component:faq|produccion}}
+  </div>
+</section>
+
+{{> cta-band}}

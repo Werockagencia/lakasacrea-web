@@ -1,0 +1,15 @@
+origen,destino,tipo
+/alquilerdesonido/,/alquiler/grabacion/,301
+/postproduccionaudio/,/otros-servicios/,301
+/lakasaxlaventana/,/experiencias/la-kasa-x-la-ventana/,301
+/lakasacrea2/,/experiencias/la-kasa-x-la-ventana/,301
+/hello-world/,/,301
+/tienda/,/experiencias/la-kasa-x-la-ventana/,301
+/carrito/,/,301
+/finalizar-compra/,/,301
+/mi-cuenta/,/,301
+/validar-entrada/,/,301
+/category/uncategorized/,/,301
+/author/werock/,/,301
+/author/lakasacreagmail-com/,/,301
+/producto/*,/experiencias/la-kasa-x-la-ventana/,301

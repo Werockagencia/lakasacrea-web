@@ -1,0 +1,37 @@
+{
+  "alquiler-sonido": [
+    { "q": "¿Qué sistema de sonido necesito para mi evento?", "a": "Depende de tres cosas: cuántas personas van, si el espacio es cerrado o al aire libre y si el sonido es para voz (discursos, ceremonia) o para música de pista. Con esos datos te proponemos el sistema, la consola y los micrófonos. Para eventos grandes o espacios difíciles hacemos visita técnica antes de cerrar la propuesta." },
+    { "q": "¿El alquiler de sonido incluye técnico?", "a": "Puedes alquilar solo el equipo o con operación. Para sistemas con consola, varios micrófonos o música en vivo recomendamos siempre un técnico nuestro durante el evento. En la cotización queda claro si incluye transporte, montaje, operación y desmontaje." },
+    { "q": "¿Alquilan micrófonos inalámbricos para discursos?", "a": "Sí. Micrófonos inalámbricos de mano y de solapa para discursos, maestros de ceremonia, conferencias y ceremonias de boda. La cantidad y el modelo se confirman en cada cotización según disponibilidad." }
+  ],
+  "alquiler-iluminacion": [
+    { "q": "¿Qué diferencia hay entre iluminación de ambiente y de pista?", "a": "La de ambiente da color y calidez al espacio: paredes, columnas, árboles o estructuras, normalmente con luces fijas tipo uplight. La de pista y tarima crea movimiento y energía: cabezas móviles, efectos y control programado que acompaña la música." },
+    { "q": "¿La iluminación se opera durante el evento?", "a": "Para luz de ambiente basta con dejarla programada. Para pista, tarima o shows en vivo recomendamos un operador que acompañe los momentos del evento: entrada, discursos, primer baile, cambio de artista." },
+    { "q": "¿Pueden iluminar un espacio al aire libre?", "a": "Sí, revisando antes la energía disponible, la protección de equipos frente a lluvia y los horarios permitidos del lugar. En haciendas y fincas de la Sabana es parte del diagnóstico técnico." }
+  ],
+  "alquiler-backline": [
+    { "q": "¿Qué es el backline?", "a": "Es el conjunto de instrumentos y amplificación que se queda en la tarima para que los músicos toquen: batería, amplificadores de guitarra y bajo, teclados, percusión, soportes y accesorios. Se define con el rider técnico de cada artista." },
+    { "q": "¿Qué pasa si no tienen el modelo exacto que pide el rider?", "a": "Te lo decimos antes del evento y proponemos un equivalente. La alternativa se valida con el artista o su equipo técnico para que nadie se lleve sorpresas en la prueba de sonido." },
+    { "q": "¿El backline es propio o de aliados?", "a": "Trabajamos con equipos propios y con proveedores aliados. En cada cotización indicamos qué elemento es propio y cuál viene de un aliado." },
+    { "q": "¿Puedo alquilar backline sin sonido?", "a": "Sí. Hay producciones que ya tienen sonido resuelto y solo necesitan instrumentos. Cotizamos el backline por separado, con o sin técnico de tarima." }
+  ],
+  "alquiler-grabacion": [
+    { "q": "¿Qué equipos de grabación alquilan?", "a": "Grabadora Zoom H6, sistema inalámbrico Rode Wireless GO II, micrófono de solapa Rode Lavalier GO, micrófono de cañón Rode NTG2 y boompole (caña de sonido)." },
+    { "q": "¿Pueden enviar un sonidista con los equipos?", "a": "Podemos cotizar el servicio de sonido directo con operador para entrevistas, rodajes y registro de eventos. Lo confirmamos según fecha y alcance del proyecto." },
+    { "q": "¿Sirven para grabar entrevistas o podcasts en locación?", "a": "Sí. Los sistemas de solapa e inalámbricos son prácticos para entrevistas y contenido para redes; el cañón con boompole funciona para rodaje y escenas con movimiento." }
+  ],
+  "alquiler-pantallas": [
+    { "q": "¿Alquilan pantallas LED?", "a": "Coordinamos pantallas LED, proyección y periféricos audiovisuales a través de inventario de proveedores aliados, integrados a la producción técnica del evento. Disponibilidad, tamaño y condiciones se confirman en cada cotización." },
+    { "q": "¿Qué necesito saber para cotizar una pantalla LED?", "a": "Si el evento es en interior o exterior, el tamaño aproximado que imaginas, a qué distancia estará el público, qué contenido vas a mostrar (video, presentaciones, cámaras en vivo), cuántas horas y dónde se instalará." },
+    { "q": "¿Qué es el pitch de una pantalla LED?", "a": "Es la distancia entre los puntos de luz de la pantalla, medida en milímetros. Un pitch más pequeño se ve nítido de cerca; uno más grande funciona cuando el público está más lejos. Lo elegimos según el espacio y la distancia de visión." }
+  ],
+  "paquetes": [
+    { "q": "¿Los paquetes tienen precio fijo?", "a": "No. Cada paquete es un punto de partida que ajustamos a tu evento. La cotización final depende de fecha, duración, ubicación, aforo, artistas, rider, personal, transporte, montaje, desmontaje y disponibilidad." },
+    { "q": "¿Puedo combinar paquetes?", "a": "Sí. Una combinación frecuente es música en vivo para la ceremonia o el cóctel y DJ para la fiesta. Armamos una sola propuesta con un solo equipo técnico." },
+    { "q": "¿Qué paquete me sirve?", "a": "Si solo necesitas que se escuche bien, Kasa Técnica Esencial. Si tu evento termina en pista, Kasa DJ Experience. Si quieres música en vivo, Kasa Live Experience. Si necesitas artistas, técnica, video y proveedores coordinados por una sola cabeza, Kasa Producción Integral." }
+  ],
+  "otros-servicios": [
+    { "q": "¿Hacen post-producción de audio?", "a": "La Kasa Crea ha ofrecido post-producción de audio en su estudio de Tabio: mezcla en estéreo, 5.1 y Dolby Atmos, y grabación de podcast y cine. Escríbenos con tu proyecto y te confirmamos alcance y disponibilidad." },
+    { "q": "¿Hacen sonido directo para rodajes?", "a": "Contamos con grabadora de campo, micrófono de cañón, boompole y sistemas inalámbricos de solapa para sonido directo. El servicio se cotiza según días de rodaje, locaciones y si incluye operador, y se confirma según disponibilidad." }
+  ]
+}

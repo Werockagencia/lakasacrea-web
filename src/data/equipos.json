@@ -1,26 +1,192 @@
 {
   "_nota": "Solo los equipos de grabación están confirmados (vienen del sitio actual). El resto es la estructura: Juano debe entregar inventario real con marca, modelo, foto y si es propio o aliado.",
   "categorias": [
-    { "id": "sonido", "nombre": "Sonido", "desc": "Sistemas para voz y música según aforo, monitores, consolas y procesamiento." },
-    { "id": "microfonos", "nombre": "Micrófonos", "desc": "Inalámbricos de mano y solapa, micrófonos de instrumento y de ambiente." },
-    { "id": "grabacion", "nombre": "Grabación", "desc": "Grabadoras de campo, sistemas inalámbricos y micrófonos de cañón para audiovisual." },
-    { "id": "iluminacion", "nombre": "Iluminación", "desc": "Luces de ambiente, cabezas móviles, efectos y control." },
-    { "id": "dj", "nombre": "DJ", "desc": "Cabina, reproductores, mezclador y monitoreo para DJ." },
-    { "id": "backline", "nombre": "Backline", "desc": "Batería, amplificadores, teclados e instrumentos según rider." }
+    {
+      "id": "sonido",
+      "nombre": "Sonido",
+      "desc": "Sistemas para voz y música según aforo, monitores, consolas y procesamiento."
+    },
+    {
+      "id": "microfonos",
+      "nombre": "Micrófonos",
+      "desc": "Inalámbricos de mano y solapa, micrófonos de instrumento y de ambiente."
+    },
+    {
+      "id": "grabacion",
+      "nombre": "Grabación",
+      "desc": "Grabadoras de campo, sistemas inalámbricos y micrófonos de cañón para audiovisual."
+    },
+    {
+      "id": "iluminacion",
+      "nombre": "Iluminación",
+      "desc": "Luces de ambiente, cabezas móviles, efectos y control."
+    },
+    {
+      "id": "dj",
+      "nombre": "DJ",
+      "desc": "Cabina, reproductores, mezclador y monitoreo para DJ."
+    },
+    {
+      "id": "video",
+      "nombre": "Video y pantallas",
+      "desc": "Pantallas LED, proyección y procesamiento de video, propios o de aliados."
+    },
+    {
+      "id": "backline",
+      "nombre": "Backline",
+      "desc": "Batería, amplificadores, teclados e instrumentos según rider."
+    }
   ],
   "items": [
-    { "id": "zoom-h6", "cat": "grabacion", "nombre": "Grabadora Zoom H6", "marca": "Zoom", "modelo": "H6", "detalle": "Grabadora portátil de 6 pistas con cápsulas intercambiables.", "propio": true, "confirmado": true },
-    { "id": "rode-wireless-go-ii", "cat": "grabacion", "nombre": "Sistema inalámbrico Rode Wireless GO II", "marca": "Rode", "modelo": "Wireless GO II", "detalle": "Doble transmisor para entrevistas y video.", "propio": true, "confirmado": true },
-    { "id": "rode-lavalier-go", "cat": "grabacion", "nombre": "Micrófono de solapa Rode Lavalier GO", "marca": "Rode", "modelo": "Lavalier GO", "detalle": "Solapa omnidireccional para voz.", "propio": true, "confirmado": true },
-    { "id": "rode-ntg2", "cat": "grabacion", "nombre": "Micrófono de cañón Rode NTG2", "marca": "Rode", "modelo": "NTG2", "detalle": "Cañón para sonido directo en rodaje.", "propio": true, "confirmado": true },
-    { "id": "boompole", "cat": "grabacion", "nombre": "Boompole (caña de sonido)", "marca": "", "modelo": "", "detalle": "Caña para microfonía de cañón.", "propio": true, "confirmado": true },
-    { "id": "sistema-sonido-100", "cat": "sonido", "nombre": "Sistema de sonido para 100 personas", "marca": "Por confirmar", "modelo": "", "detalle": "Cabinas activas, subwoofer, consola y micrófonos.", "propio": null, "confirmado": false },
-    { "id": "sistema-sonido-300", "cat": "sonido", "nombre": "Sistema de sonido para 300 personas", "marca": "Por confirmar", "modelo": "", "detalle": "Sistema para pista con subwoofers y monitoreo.", "propio": null, "confirmado": false },
-    { "id": "inalambricos-mano", "cat": "microfonos", "nombre": "Micrófonos inalámbricos de mano", "marca": "Por confirmar", "modelo": "", "detalle": "Para discursos, maestro de ceremonias y voz.", "propio": null, "confirmado": false },
-    { "id": "cabezas-moviles", "cat": "iluminacion", "nombre": "Cabezas móviles", "marca": "Por confirmar", "modelo": "", "detalle": "Haz y wash para pista y tarima.", "propio": null, "confirmado": false },
-    { "id": "luz-ambiente", "cat": "iluminacion", "nombre": "Luces de ambiente (uplights)", "marca": "Por confirmar", "modelo": "", "detalle": "Color en paredes y estructuras.", "propio": null, "confirmado": false },
-    { "id": "cabina-dj", "cat": "dj", "nombre": "Cabina DJ completa", "marca": "Por confirmar", "modelo": "", "detalle": "Reproductores, mezclador y monitor de cabina.", "propio": null, "confirmado": false },
-    { "id": "bateria", "cat": "backline", "nombre": "Batería completa", "marca": "Por confirmar", "modelo": "", "detalle": "Cascos, herrajes y platos según rider.", "propio": null, "confirmado": false },
-    { "id": "amplificadores", "cat": "backline", "nombre": "Amplificadores de guitarra y bajo", "marca": "Por confirmar", "modelo": "", "detalle": "Según rider del artista.", "propio": null, "confirmado": false }
+    {
+      "id": "zoom-h6",
+      "cat": "grabacion",
+      "nombre": "Grabadora Zoom H6",
+      "marca": "Zoom",
+      "modelo": "H6",
+      "detalle": "Grabadora portátil de 6 pistas con cápsulas intercambiables.",
+      "propio": true,
+      "confirmado": true
+    },
+    {
+      "id": "rode-wireless-go-ii",
+      "cat": "grabacion",
+      "nombre": "Sistema inalámbrico Rode Wireless GO II",
+      "marca": "Rode",
+      "modelo": "Wireless GO II",
+      "detalle": "Doble transmisor para entrevistas y video.",
+      "propio": true,
+      "confirmado": true
+    },
+    {
+      "id": "rode-lavalier-go",
+      "cat": "grabacion",
+      "nombre": "Micrófono de solapa Rode Lavalier GO",
+      "marca": "Rode",
+      "modelo": "Lavalier GO",
+      "detalle": "Solapa omnidireccional para voz.",
+      "propio": true,
+      "confirmado": true
+    },
+    {
+      "id": "rode-ntg2",
+      "cat": "grabacion",
+      "nombre": "Micrófono de cañón Rode NTG2",
+      "marca": "Rode",
+      "modelo": "NTG2",
+      "detalle": "Cañón para sonido directo en rodaje.",
+      "propio": true,
+      "confirmado": true
+    },
+    {
+      "id": "boompole",
+      "cat": "grabacion",
+      "nombre": "Boompole (caña de sonido)",
+      "marca": "",
+      "modelo": "",
+      "detalle": "Caña para microfonía de cañón.",
+      "propio": true,
+      "confirmado": true
+    },
+    {
+      "id": "sistema-sonido-100",
+      "cat": "sonido",
+      "nombre": "Sistema de sonido para 100 personas",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Cabinas activas, subwoofer, consola y micrófonos.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "sistema-sonido-300",
+      "cat": "sonido",
+      "nombre": "Sistema de sonido para 300 personas",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Sistema para pista con subwoofers y monitoreo.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "inalambricos-mano",
+      "cat": "microfonos",
+      "nombre": "Micrófonos inalámbricos de mano",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Para discursos, maestro de ceremonias y voz.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "cabezas-moviles",
+      "cat": "iluminacion",
+      "nombre": "Cabezas móviles",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Haz y wash para pista y tarima.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "luz-ambiente",
+      "cat": "iluminacion",
+      "nombre": "Luces de ambiente (uplights)",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Color en paredes y estructuras.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "cabina-dj",
+      "cat": "dj",
+      "nombre": "Cabina DJ completa",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Reproductores, mezclador y monitor de cabina.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "bateria",
+      "cat": "backline",
+      "nombre": "Batería completa",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Cascos, herrajes y platos según rider.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "amplificadores",
+      "cat": "backline",
+      "nombre": "Amplificadores de guitarra y bajo",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Según rider del artista.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "pantalla-led",
+      "cat": "video",
+      "nombre": "Pantalla LED modular",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Tamaño y pitch según distancia del público y el espacio.",
+      "propio": null,
+      "confirmado": false
+    },
+    {
+      "id": "proyector",
+      "cat": "video",
+      "nombre": "Proyector y pantalla de proyección",
+      "marca": "Por confirmar",
+      "modelo": "",
+      "detalle": "Para presentaciones, conferencias y visuales.",
+      "propio": null,
+      "confirmado": false
+    }
   ]
 }

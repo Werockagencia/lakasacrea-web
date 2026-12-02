@@ -1,0 +1,27 @@
+{
+  "local-chia": [
+    { "q": "¿Hacen bodas y eventos en haciendas de Chía?", "a": "Sí. Chía es uno de los municipios de la Sabana donde más se hacen bodas y eventos de empresa en haciendas, fincas y salones. Llevamos música en vivo, DJ, sonido, micrófonos e iluminación, y coordinamos con el lugar y con tu wedding planner." },
+    { "q": "¿Cobran transporte para eventos en Chía?", "a": "El transporte se incluye en la cotización según el volumen de equipos y el personal. Como Chía está cerca de Bogotá y de nuestra base en Tabio, normalmente no hay viáticos de alojamiento." },
+    { "q": "¿Qué pasa si la hacienda tiene sus propios proveedores?", "a": "Muchos lugares tienen proveedores sugeridos o reglas para proveedores externos. Antes de cotizar revisamos esas condiciones con el lugar para que no haya sorpresas en el montaje." }
+  ],
+  "local-cajica": [
+    { "q": "¿Producen eventos corporativos en Cajicá?", "a": "Sí. Hacemos fiestas de fin de año, días de integración, lanzamientos y celebraciones de empresa en fincas, haciendas y salones de Cajicá, con sonido, iluminación, artistas y operación técnica." },
+    { "q": "¿Cómo resuelven la energía en una finca de Cajicá?", "a": "En la visita o el diagnóstico técnico revisamos qué circuitos tiene el lugar. Si la energía disponible no alcanza para sonido, luces y video, proponemos una planta eléctrica dimensionada para el evento." },
+    { "q": "¿Pueden montar el evento en una carpa al aire libre?", "a": "Sí. Coordinamos con el proveedor de carpa la ubicación de tarima, cabina y cableado, y protegemos los equipos de la lluvia, que en la Sabana puede llegar sin aviso." }
+  ],
+  "local-tabio": [
+    { "q": "¿La Kasa Crea es de Tabio?", "a": "Sí. Nuestra base está en Tabio desde 2013. Aquí producimos el festival La Kasa x La Ventana y tenemos nuestro espacio de trabajo." },
+    { "q": "¿Qué ventajas tiene contratar una productora local en Tabio?", "a": "Menos tiempo y costo de transporte, posibilidad de visita técnica rápida y conocimiento de fincas, accesos y clima de la zona. Si algo falta el día del evento, estamos cerca." },
+    { "q": "¿Hacen eventos pequeños en Tabio?", "a": "Sí. Desde sonido con micrófono para una reunión o una celebración familiar hasta producción completa para festivales. El paquete Kasa Técnica Esencial está pensado para eventos pequeños." }
+  ],
+  "local-la-calera": [
+    { "q": "¿Producen eventos en La Calera?", "a": "Sí. Hacemos bodas, celebraciones y encuentros de empresa en fincas, hoteles y espacios campestres de La Calera, con música en vivo, DJ, sonido e iluminación." },
+    { "q": "¿Qué hay que tener en cuenta por el clima de La Calera?", "a": "La Calera está más alta que Bogotá: las noches son frías, puede haber viento y neblina. Planeamos protección de equipos, cableado seguro en terreno húmedo y horarios de montaje con margen." },
+    { "q": "¿El acceso a la finca afecta la cotización?", "a": "Sí. Las vías de montaña y los accesos estrechos o empinados pueden exigir vehículos más pequeños, más viajes o más personal de carga. Por eso pedimos la ubicación exacta antes de cerrar el precio." }
+  ],
+  "local-sopo": [
+    { "q": "¿Hacen eventos en haciendas de Sopó?", "a": "Sí. Producimos bodas, días de familia y celebraciones corporativas en haciendas y fincas de Sopó, con artistas, sonido, iluminación y operación técnica." },
+    { "q": "¿Pueden montar el día anterior?", "a": "Si el lugar lo permite, sí. Para producciones con tarima, iluminación o video en Sopó solemos recomendar montaje anticipado para hacer pruebas con calma." },
+    { "q": "¿Cómo manejan los eventos de día al aire libre?", "a": "Para jornadas de día, como días de familia, diseñamos sonido que cubra zonas abiertas sin molestar a los vecinos, protegemos los equipos del sol y la lluvia, y planeamos la iluminación para la transición a la noche si el evento sigue." }
+  ]
+}

@@ -1,0 +1,36 @@
+# lakasacrea.com · sitio nuevo (preview estática → WordPress)
+
+Preview: https://werockagencia.github.io/lakasacrea-web/ (noindex, solo para revisión con La Kasa Crea).
+
+## Cómo se trabaja
+```bash
+npm install
+npm run preview      # build para GitHub Pages en docs/ (base /lakasacrea-web/, noindex)
+node serve.mjs       # http://localhost:4321/lakasacrea-web/
+npm run build        # build de producción (base "/", indexable) → docs/
+```
+`docs/` es el resultado; se edita siempre `src/`.
+
+## Estructura
+| Carpeta | Qué es | En WordPress será |
+|---|---|---|
+| `src/layout.html` | Documento base, metas, JSON-LD | `header.php`/`footer.php` o `templates/index.html` del tema de bloques |
+| `src/partials/*.html` | Header, footer, banda CTA, iconos | `parts/*.html` (template parts) |
+| `src/pages/**.html` | Una página = una URL real | Páginas de WP (contenido) o plantillas `page-<slug>.html` |
+| `src/components.mjs` | Bloques con datos (paquetes, roster, FAQ, catálogo, configurador, formulario) | Bloques/patrones con loops de CPT |
+| `src/data/*.json` | Paquetes, artistas, equipos, FAQs | CPT `paquete`, `artista`, `equipo`, `faq` (+ ACF para la ficha de 12 campos del artista) |
+| `src/assets/css/main.css` | Tokens en `:root` + componentes | `theme.json` (colores, tipografías) + `style.css` |
+| `src/assets/js/main.js` | Interacción y medición | Se encola igual (`wp_enqueue_script`) |
+
+Front matter de cada página (`---json … ---`): `path`, `title`, `description`, `h1`, `crumb`, `crumbs`, `og`, `schema`. En WP: título SEO y meta en Rank Math, schema propio por plantilla.
+
+## Reglas de contenido
+1. Los documentos de Juano mandan (Catálogo, Guía de implementación web, Kit de Red de Aliados).
+2. Nada inventado: clientes, cifras, testimonios, inventario y precios solo con confirmación. Lo pendiente va en `.note-pending`.
+3. Precios "desde" solo cuando los paquetes estén costeados.
+4. No declarar exclusividad/representación de artistas sin acuerdo firmado. Marcar equipos propios vs. aliados.
+
+## Migración (fase 2)
+- Tema a medida en Hostinger, staging primero. Limpiar WordPress actual: borrar `/lakasacrea2/`, `/hello-world/`, productos vencidos, ocultar `/author/*`, quitar WooCommerce del sitio comercial.
+- Redirecciones 301: `redirects.csv`.
+- Medición y leads: `MEDICION.md` e `integraciones/apps-script-leads.gs`.
