@@ -1,0 +1,111 @@
+<div class="plano" id="plano" aria-label="Plano de montaje interactivo">
+  <div class="plano-head"><b>Plano de montaje · vista superior</b><b>La Kasa Crea · Esc. referencial</b></div>
+  <div class="plano-tabs" role="tablist" aria-label="Tipo de evento">
+    <button role="tab" aria-selected="true" aria-controls="plano-panel" data-scene="boda">Boda</button>
+    <button role="tab" aria-selected="false" aria-controls="plano-panel" data-scene="empresa">Empresa</button>
+    <button role="tab" aria-selected="false" aria-controls="plano-panel" data-scene="festival">Festival</button>
+    <button role="tab" aria-selected="false" aria-controls="plano-panel" data-scene="venue">Venue</button>
+  </div>
+  <div class="plano-body" id="plano-panel" role="tabpanel">
+    <div class="plano-svg">
+      <svg viewBox="0 0 420 320" role="img" aria-labelledby="plano-title">
+        <title id="plano-title">Plano de montaje de un evento producido por La Kasa Crea</title>
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#17150f" stroke-opacity=".18" stroke-width="2"/></pattern>
+        </defs>
+
+        <!-- BODA · hacienda · 150 -->
+        <g class="scene is-active" data-scene="boda">
+          <rect class="area" x="12" y="12" width="396" height="296" rx="8"/>
+          <text class="tag" x="22" y="30">SALÓN DE HACIENDA</text>
+          <circle class="area" cx="210" cy="165" r="62"/>
+          <text class="tag" x="192" y="168">PISTA</text>
+          <g data-i="1" class="acc"><rect class="shape" x="168" y="34" width="84" height="30" rx="3"/><text x="181" y="53">CABINA DJ</text></g>
+          <g data-i="2"><rect class="shape" x="112" y="38" width="24" height="24"/><rect class="shape" x="284" y="38" width="24" height="24"/></g>
+          <g data-i="3" class="fill"><rect class="shape" x="196" y="68" width="28" height="14"/></g>
+          <g data-i="4"><circle class="shape" cx="30" cy="80" r="6"/><circle class="shape" cx="30" cy="160" r="6"/><circle class="shape" cx="30" cy="240" r="6"/><circle class="shape" cx="390" cy="80" r="6"/><circle class="shape" cx="390" cy="160" r="6"/><circle class="shape" cx="390" cy="240" r="6"/><circle class="shape" cx="120" cy="292" r="6"/><circle class="shape" cx="300" cy="292" r="6"/></g>
+          <g class="fill" aria-hidden="true"><circle class="shape" cx="80" cy="230" r="13" style="fill:url(#hatch);stroke:#17150f;stroke-width:1.2"/><circle class="shape" cx="120" cy="250" r="13" style="fill:url(#hatch);stroke:#17150f;stroke-width:1.2"/><circle class="shape" cx="300" cy="250" r="13" style="fill:url(#hatch);stroke:#17150f;stroke-width:1.2"/><circle class="shape" cx="340" cy="230" r="13" style="fill:url(#hatch);stroke:#17150f;stroke-width:1.2"/></g>
+          <text class="tag" x="60" y="275">MESAS</text>
+          <g data-i="5"><rect class="shape" x="170" y="262" width="80" height="16" rx="2"/><circle class="shape" cx="210" cy="252" r="5"/></g>
+          <text class="tag" x="174" y="294">MESA PRINCIPAL</text>
+          <g data-i="6" class="fill"><rect class="shape" x="336" y="266" width="56" height="26" rx="3"/><text x="346" y="283">MEZCLA</text></g>
+          <path class="cable" d="M364 266 V120 H252"/>
+        </g>
+
+        <!-- EMPRESA · salón · 300 -->
+        <g class="scene" data-scene="empresa">
+          <rect class="area" x="12" y="12" width="396" height="296" rx="8"/>
+          <text class="tag" x="22" y="300">SALÓN DE EVENTOS</text>
+          <g data-i="6"><line x1="120" y1="20" x2="300" y2="20" stroke="#17150f" stroke-width="1.5"/><circle class="shape" cx="135" cy="20" r="5"/><circle class="shape" cx="175" cy="20" r="5"/><circle class="shape" cx="210" cy="20" r="5"/><circle class="shape" cx="245" cy="20" r="5"/><circle class="shape" cx="285" cy="20" r="5"/></g>
+          <g data-i="1" class="fill"><rect class="shape" x="120" y="30" width="180" height="58" rx="3"/><text x="188" y="80">TARIMA</text></g>
+          <g data-i="2"><rect class="shape" x="198" y="44" width="24" height="16"/></g>
+          <g data-i="3" class="acc"><rect class="shape" x="34" y="34" width="70" height="12"/><rect class="shape" x="316" y="34" width="70" height="12"/><text x="42" y="62">LED</text><text x="356" y="62">LED</text></g>
+          <g data-i="4"><rect class="shape" x="100" y="72" width="16" height="22"/><rect class="shape" x="304" y="72" width="16" height="22"/></g>
+          <rect class="hatch" x="70" y="118" width="280" height="122"/>
+          <text class="tag" x="180" y="182">300 PERSONAS</text>
+          <g data-i="5" class="fill"><rect class="shape" x="178" y="258" width="64" height="30" rx="3"/><text x="187" y="277">FOH+VIDEO</text></g>
+          <path class="cable" d="M210 258 V92"/>
+        </g>
+
+        <!-- FESTIVAL · aire libre · 800 -->
+        <g class="scene" data-scene="festival">
+          <text class="tag" x="18" y="306">AIRE LIBRE · TABIO</text>
+          <rect class="area" x="84" y="14" width="252" height="104" rx="2"/>
+          <g data-i="7"><circle class="shape" cx="110" cy="14" r="5"/><circle class="shape" cx="160" cy="14" r="5"/><circle class="shape" cx="210" cy="14" r="5"/><circle class="shape" cx="260" cy="14" r="5"/><circle class="shape" cx="310" cy="14" r="5"/></g>
+          <g data-i="1" class="fill"><rect class="shape" x="92" y="24" width="236" height="86" rx="2"/></g>
+          <g data-i="2"><circle class="shape" cx="210" cy="52" r="15"/><rect class="shape" x="142" y="40" width="22" height="16"/><rect class="shape" x="256" y="40" width="22" height="16"/><rect class="shape" x="290" y="66" width="28" height="12"/></g>
+          <g data-i="3" class="acc"><path class="shape" d="M160 104 l14 -12 l14 12z"/><path class="shape" d="M203 104 l14 -12 l14 12z"/><path class="shape" d="M246 104 l14 -12 l14 12z"/></g>
+          <g data-i="4" class="acc"><rect class="shape" x="46" y="30" width="26" height="56"/><rect class="shape" x="348" y="30" width="26" height="56"/><rect class="shape" x="44" y="92" width="30" height="18"/><rect class="shape" x="346" y="92" width="30" height="18"/></g>
+          <rect class="hatch" x="40" y="140" width="340" height="104"/>
+          <text class="tag" x="182" y="196">800 PERSONAS</text>
+          <g data-i="5"><rect class="shape" x="70" y="186" width="18" height="18"/><rect class="shape" x="332" y="186" width="18" height="18"/></g>
+          <g data-i="6" class="fill"><rect class="shape" x="174" y="258" width="72" height="40" rx="3"/><text x="194" y="282">FOH</text></g>
+          <path class="cable" d="M210 258 V112"/>
+        </g>
+
+        <!-- VENUE · hotel o restaurante · 80 -->
+        <g class="scene" data-scene="venue">
+          <rect class="area" x="12" y="12" width="396" height="296" rx="8"/>
+          <text class="tag" x="22" y="300">HOTEL O RESTAURANTE</text>
+          <g data-i="1" class="fill"><rect class="shape" x="28" y="28" width="120" height="64" rx="3"/></g>
+          <g data-i="2" class="acc"><circle class="shape" cx="62" cy="58" r="9"/><circle class="shape" cx="92" cy="58" r="9"/><circle class="shape" cx="122" cy="58" r="9"/></g>
+          <g data-i="3"><rect class="shape" x="24" y="104" width="18" height="18"/><rect class="shape" x="158" y="30" width="18" height="18"/></g>
+          <g data-i="4"><circle class="shape" cx="210" cy="24" r="5"/><circle class="shape" cx="290" cy="24" r="5"/><circle class="shape" cx="24" cy="200" r="5"/><circle class="shape" cx="24" cy="260" r="5"/><circle class="shape" cx="210" cy="296" r="5"/></g>
+          <g aria-hidden="true"><circle cx="120" cy="170" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/><circle cx="180" cy="210" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/><circle cx="240" cy="160" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/><circle cx="110" cy="250" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/><circle cx="250" cy="250" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/><circle cx="190" cy="120" r="12" fill="url(#hatch)" stroke="#17150f" stroke-width="1.2"/></g>
+          <rect x="336" y="40" width="40" height="230" rx="3" fill="#e0d7c4" stroke="#17150f" stroke-width="1.4"/>
+          <text class="tag" x="342" y="160">BARRA</text>
+        </g>
+      </svg>
+      <div class="plano-tip" aria-hidden="true"></div>
+    </div>
+    <div class="plano-side">
+      <span class="meta" data-out="meta">Boda · 150 invitados · Hacienda en la Sabana</span>
+      <h3 data-out="title">Ceremonia, cena y pista en un solo montaje</h3>
+      <ul data-out="list">
+        <li data-i="1"><b>01</b>Cabina con DJ curado para cóctel, cena y pista</li>
+        <li data-i="2"><b>02</b>Cabinas de sonido a los dos lados de la pista</li>
+        <li data-i="3"><b>03</b>Subwoofer para que la pista se sienta</li>
+        <li data-i="4"><b>04</b>Luces de ambiente sobre muros y estructura</li>
+        <li data-i="5"><b>05</b>Micrófono inalámbrico para votos y discursos</li>
+        <li data-i="6"><b>06</b>Técnico operando la mezcla toda la noche</li>
+      </ul>
+      <a class="pkg-pill" data-out="pkg" href="{{base}}paquetes/#dj-experience">Kasa DJ Experience</a>
+      <a class="btn btn--sm" data-out="cta" href="{{wa:WR-WEB-PLANO|Hola, vi el plano de montaje de una boda en la web. Quiero algo así. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="plano"><span>Cotizar este montaje</span></a>
+    </div>
+  </div>
+  <div class="plano-foot"><span>Pasa el cursor por cada elemento</span><span>Cada montaje se diseña según el lugar y el rider</span></div>
+</div>
+<script type="application/json" id="plano-data">{
+  "boda": { "meta": "Boda · 150 invitados · Hacienda en la Sabana", "title": "Ceremonia, cena y pista en un solo montaje", "pkg": ["Kasa DJ Experience", "paquetes/#dj-experience"],
+    "items": ["Cabina con DJ curado para cóctel, cena y pista", "Cabinas de sonido a los dos lados de la pista", "Subwoofer para que la pista se sienta", "Luces de ambiente sobre muros y estructura", "Micrófono inalámbrico para votos y discursos", "Técnico operando la mezcla toda la noche"],
+    "wa": "Hola, vi el plano de montaje de una boda en la web. Quiero algo así. Fecha: __. Lugar: __. Invitados: __." },
+  "empresa": { "meta": "Lanzamiento o convención · 300 personas · Salón", "title": "Que el mensaje se vea y se escuche hasta la última fila", "pkg": ["Kasa Producción Integral", "paquetes/#produccion-integral"],
+    "items": ["Tarima para presentadores y show", "Atril con micrófono para discursos", "Pantallas LED a los lados de la tarima", "Sistema de sonido cubriendo todo el salón", "Consola de sonido y video al fondo del salón", "Iluminación de escenario en estructura"],
+    "wa": "Hola, vi el plano de montaje de un evento de empresa en la web. Quiero algo así. Fecha: __. Lugar: __. Asistentes: __." },
+  "festival": { "meta": "Festival o concierto · 800 personas · Aire libre", "title": "Escenario completo, como en La Kasa x La Ventana", "pkg": ["Kasa Producción Integral", "paquetes/#produccion-integral"],
+    "items": ["Tarima principal con estructura", "Backline: batería, amplificadores y teclado según rider", "Monitores de piso para los músicos", "Sistema principal y subwoofers a los lados", "Torres de refuerzo para el fondo del público", "Consola FOH en carpa técnica", "Iluminación de escenario en la estructura"],
+    "wa": "Hola, vi el plano de montaje de un festival en la web. Quiero producir algo así. Fecha: __. Lugar: __. Asistentes: __." },
+  "venue": { "meta": "Programación · 80 personas · Hotel o restaurante", "title": "Música en vivo que acompaña sin tapar la conversación", "pkg": ["Kasa Live Experience", "paquetes/#live-experience"],
+    "items": ["Tarima baja o espacio definido para el show", "Formato acústico o DJ según la noche", "Sonido compacto, volumen para conversar", "Luz cálida de ambiente"],
+    "wa": "Hola, tengo un venue y quiero programación musical con La Kasa Crea. Lugar: __. Días: __. Capacidad: __." }
+}</script>

@@ -17,95 +17,135 @@
 }
 ---
 <section class="hero">
-  <div class="hero-media" aria-hidden="true">{{img:hero-laser|Show de luces láser de La Kasa Crea sobre el público|100vw|eager hero-src}}</div>
-  <canvas class="led-field" data-src=".hero-src" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="label">Booking artístico + producción técnica · Bogotá y Cundinamarca</p>
-    <h1 class="led-in"><span class="line">El talento correcto.</span> <span class="line led-solid">La producción perfecta.</span></h1>
-    <p class="lead">Conectamos artistas, música y producción técnica para crear experiencias memorables. Diseñamos soluciones para eventos corporativos, bodas, festivales y celebraciones, integrando curaduría artística, sonido, iluminación y operación técnica.</p>
-    <div class="hero-actions">
-      <a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="hero"><span class="dot"></span><span>Cotiza tu evento</span></a>
-      <a class="btn btn--ghost" href="{{base}}booking-artistas/"><span>Explora el booking</span></a>
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <p class="label">Booking y producción técnica · Sabana de Bogotá</p>
+      <h1>El talento correcto. La producción <span class="led-solid">perfecta.</span></h1>
+      <p class="lead">Conectamos artistas, música y producción técnica para bodas, eventos de empresa, festivales y venues. Un solo equipo, del artista al último cable.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="hero"><span>Cotiza tu evento</span></a>
+        <a class="btn btn--ghost" href="{{base}}booking-artistas/"><span>Explora el booking</span></a>
+      </div>
+      <div class="hero-meta"><span>Desde <b>2013</b> en Tabio</span><span><b>5</b> ediciones de La Kasa x La Ventana</span><span>Bogotá y Cundinamarca</span></div>
     </div>
-    <div class="hero-meta"><span>Desde <b>2013</b> en Tabio</span><span><b>5</b> ediciones del festival La Kasa x La Ventana</span><span>Del artista <b>al último cable</b></span></div>
+    <div class="reveal">{{> plano}}</div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
-  <span>Booking</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video</span><span>Streaming</span>
-  <span>Booking</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video</span><span>Streaming</span>
+  <span>Booking de artistas</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video y pantallas</span><span>Streaming</span>
+  <span>Booking de artistas</span><span>Sonido</span><span>Iluminación</span><span>Backline</span><span>DJs</span><span>Bandas en vivo</span><span>Tarimas</span><span>Video y pantallas</span><span>Streaming</span>
 </div></div>
 
 <section class="section">
-  <img class="watermark" src="{{base}}assets/img/logo-192.webp" width="192" height="192" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Qué hacemos</p><h2 class="led-in">Creamos el escenario.</h2></div>
-      <p class="lead">Conectamos el talento. Producimos la experiencia. Somos una sola cabeza para lo artístico y lo técnico: equipos propios, una red de artistas, técnicos y proveedores aliados, y acompañamiento desde la planeación hasta la operación.</p>
+      <div><p class="label">Qué hacemos</p><h2>Creamos el escenario. Conectamos el talento. <span class="led-solid">Producimos la experiencia.</span></h2></div>
+      <p class="lead">Casi todos te mandan el artista o el sonido, y tú coordinas el resto. En La Kasa las dos cosas salen del mismo equipo: quien elige la música también resuelve su rider, su tarima y su luz.</p>
     </div>
-    {{component:lineas}}
+    <div class="duo reveal">
+      <div class="talento">
+        <span class="kicker">01 · El talento correcto</span>
+        <h3>Booking y curaduría artística</h3>
+        <div class="polaroids">
+          <figure class="polaroid">{{img:cantante-azul|Cantante en vivo en un evento de La Kasa Crea|(min-width:960px) 15vw, 30vw}}<figcaption>Voz en vivo</figcaption></figure>
+          <figure class="polaroid">{{img:dj-cabina|DJ en cabina animando la pista|(min-width:960px) 15vw, 30vw}}<figcaption>DJ set</figcaption></figure>
+          <figure class="polaroid">{{img:acordeon|Acordeonero tocando en tarima|(min-width:960px) 15vw, 30vw}}<figcaption>Banda</figcaption></figure>
+        </div>
+        <p>DJs, solistas, dúos, tríos y bandas: tropical, salsa, son cubano, rock, pop y vallenato. Te proponemos opciones, confirmamos disponibilidad y acompañamos el show.</p>
+        <a class="btn btn--sm" href="{{base}}booking-artistas/"><span>Ver booking</span></a>
+      </div>
+      <div class="produccion">
+        <span class="kicker">02 · La producción perfecta</span>
+        <h3>Producción técnica y alquiler</h3>
+        <ul class="spec-sheet">
+          <li><b>Sonido</b><i></i><em>sistemas por aforo, monitores, consolas</em></li>
+          <li><b>Iluminación</b><i></i><em>ambiente, escenario, efectos</em></li>
+          <li><b>Backline</b><i></i><em>batería, amplis, teclados según rider</em></li>
+          <li><b>Video</b><i></i><em>pantallas, proyección, visuales</em></li>
+          <li><b>Tarimas</b><i></i><em>estructuras y escenarios</em></li>
+          <li><b>Streaming</b><i></i><em>transmisión y sonido directo</em></li>
+          <li><b>Alquiler</b><i></i><em>equipos listos para tu producción</em></li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn--sm" href="{{base}}produccion-tecnica/"><span>Ver producción</span></a>
+          <a class="btn btn--sm btn--ghost" href="{{base}}alquiler/"><span>Alquiler de equipos</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section section--alt">
-  <div class="dots-bg" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
+  <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Paquetes Kasa</p><h2 class="led-in">Elige cómo <span class="led-solid">arrancar.</span></h2></div>
-      <p class="lead">Cuatro puntos de partida que ajustamos a tu evento. Cada paquete se personaliza según fecha, duración, lugar, aforo, artistas, rider, personal, transporte y montaje.</p>
+      <div><p class="label">Paquetes Kasa</p><h2>Cuatro puntos de partida, <span class="led-solid">cero plantillas.</span></h2></div>
+      <p class="lead">Cada paquete se ajusta a tu fecha, lugar, número de invitados, artistas y rider. Elige el que más se parece a tu evento y lo armamos contigo.</p>
     </div>
     {{component:paquetes}}
     <p style="margin-top:28px"><a class="link-arrow" href="{{base}}paquetes/">Comparar los 4 paquetes {{> icon-arrow}}</a></p>
   </div>
 </section>
 
-<section class="section" id="arma-tu-evento">
+<section class="section">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Arma tu evento</p><h2 class="led-in">Cuatro clics y <span class="led-solid">listo.</span></h2></div>
-      <p class="lead">Cuéntanos qué tipo de evento tienes, cuántas personas van y qué necesitas. Te mostramos el paquete que mejor encaja y nos lo envías por WhatsApp con todo el detalle.</p>
+      <div><p class="label">Para quién</p><h2>Cada evento tiene <span class="led-solid">su propia música.</span></h2></div>
+      <p class="lead">Bodas en haciendas de la Sabana, fiestas de empresa, festivales al aire libre y venues que quieren programación con criterio.</p>
     </div>
-    {{component:configurador}}
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="wrap">
-    <div class="sec-head"><p class="label">Para quién</p><h2 class="led-in">Cada evento tiene <span class="led-solid">su música.</span></h2></div>
     {{component:segmentos}}
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap two-col two-col--wide">
-    <div>
-      <p class="label">Prueba de fuego</p>
-      <h2 class="led-in">Diez años haciendo <span class="led-solid">festival.</span></h2>
-      <p class="lead" style="margin-top:24px">Desde 2015 producimos La Kasa x La Ventana, un festival independiente en Tabio con artistas de Colombia y del mundo. Lo que aprendimos montando escenarios en una finca es lo que llevamos a cada boda, fiesta de empresa y venue.</p>
-      <p><a class="btn btn--ghost" href="{{base}}experiencias/la-kasa-x-la-ventana/"><span>Conoce el festival</span></a></p>
+<section class="section section--bone">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Un día con La Kasa</p><h2>Así se ve una boda <span class="led-solid">desde la técnica.</span></h2></div>
+      <p class="lead">Mientras tú te preparas, nosotros montamos, probamos y dejamos todo sonando. Este es un cronograma de ejemplo; el tuyo lo diseñamos con tu planner y el lugar.</p>
     </div>
-    <div class="media-frame reveal">{{img:festival-tarima|Tarima del festival La Kasa x La Ventana con artista en vivo|(min-width:900px) 45vw, 100vw}}</div>
-  </div>
-  <div class="wrap" style="margin-top:56px">
-    <div class="stats">
-      <div class="stat reveal"><b class="led-solid">2013</b><span>Nace La Kasa Crea en Tabio</span></div>
-      <div class="stat reveal"><b class="led-solid">5</b><span>Ediciones del festival</span></div>
-      <div class="stat reveal"><b class="led-solid">17</b><span>Artistas en el cartel 2025</span></div>
-      <div class="stat reveal"><b class="led-solid">65</b><span>Propuestas artísticas en la convocatoria 2025</span></div>
-    </div>
+    <ol class="runshow">
+      <li class="reveal"><time>08:00</time><span class="knot"></span><h3>Llegada y descargue</h3><p>Revisamos puntos de corriente, rutas de montaje y horarios del lugar.</p></li>
+      <li class="reveal"><time>09:30</time><span class="knot"></span><h3>Montaje</h3><p>Sonido, cabina, luces de ambiente y micrófonos para la ceremonia.</p></li>
+      <li class="reveal"><time>13:00</time><span class="knot"></span><h3>Prueba de sonido</h3><p>Con el artista o el DJ, antes de que llegue el primer invitado.</p></li>
+      <li class="reveal"><time>16:00</time><span class="knot"></span><h3>Ceremonia y cóctel</h3><p>Formato acústico y volumen pensado para conversar.</p></li>
+      <li class="reveal"><time>21:00</time><span class="knot"></span><h3>Pista</h3><p>DJ o banda, luz de fiesta y un técnico pendiente de cada canción.</p></li>
+      <li class="reveal"><time>02:00</time><span class="knot"></span><h3>Desmontaje</h3><p>Salimos sin dejar rastro y a la hora que pide el lugar.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="wrap">{{component:galeria}}</div>
+<section class="section">
+  <div class="topo" aria-hidden="true" style="opacity:.08"></div>
+  <div class="wrap two-col two-col--wide" style="align-items:center">
+    <div class="posters">
+      <figure class="reveal"><img src="{{base}}assets/img/cartel-2015-1600.webp" width="1000" height="890" alt="Cartel del festival La Kasa x La Ventana en Tabio, edición 2015" loading="lazy"><figcaption>Cartel 2015</figcaption></figure>
+      <figure class="reveal"><div class="photo">{{img:festival-tarima|Artista en la tarima del festival La Kasa x La Ventana 2025|(min-width:900px) 20vw, 45vw}}</div><figcaption>Tarima 2025</figcaption></figure>
+      <figure class="reveal"><img src="{{base}}assets/img/cartel-2018-1600.webp" width="981" height="886" alt="Cartel del festival La Kasa x La Ventana en Conexión, edición 2018" loading="lazy"><figcaption>Cartel 2018</figcaption></figure>
+    </div>
+    <div>
+      <p class="label">Prueba de fuego</p>
+      <h2>Diez años haciendo <span class="led-solid">festival en Tabio.</span></h2>
+      <p class="lead" style="margin-top:20px">Desde 2015 producimos La Kasa x La Ventana, un festival independiente con artistas de Colombia y del mundo. Lo que aprendimos montando escenarios en una finca lo llevamos a cada boda, fiesta de empresa y venue.</p>
+      <a class="btn btn--ghost" href="{{base}}experiencias/la-kasa-x-la-ventana/"><span>Conoce el festival</span></a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="stats reveal">
+      <div class="stat"><b>2013</b><span>La Kasa Crea nace en Tabio</span></div>
+      <div class="stat"><b>5</b><span>ediciones del festival</span></div>
+      <div class="stat"><b>17</b><span>artistas en el cartel 2025</span></div>
+      <div class="stat"><b>65</b><span>propuestas artísticas en la convocatoria 2025</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="section section--bone">
   <div class="wrap two-col">
     <div class="sticky">
       <p class="label">Preguntas frecuentes</p>
-      <h2>Lo que nos preguntan antes de cotizar.</h2>
-      <p style="margin-top:20px"><a class="link-arrow" style="color:var(--gold)" href="{{base}}preguntas-frecuentes/">Ver todas las preguntas {{> icon-arrow}}</a></p>
+      <h2>Lo que nos preguntan <span class="led-solid">antes de cotizar.</span></h2>
+      <p style="margin-top:20px"><a class="link-arrow" href="{{base}}preguntas-frecuentes/">Ver todas las preguntas {{> icon-arrow}}</a></p>
     </div>
     {{component:faq|general}}
   </div>

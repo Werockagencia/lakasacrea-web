@@ -83,7 +83,7 @@ export const components = {
       ${ctx.data.artistas.formatos.map((f) => `<button class="filter" aria-pressed="false" data-filter="${f.id}">${f.nombre}</button>`).join('')}
     </div>`;
     return `${filters}<div class="roster" id="roster-grid">${R.map((a) => `
-      <article class="artist reveal" data-cat="${a.formato}" id="artista-${a.slug}">
+      <article class="artist reveal${a.ejemplo ? ' is-example' : ''}" data-cat="${a.formato}" id="artista-${a.slug}">
         <div class="artist-media">${ctx.img(a.img, a.ejemplo ? 'Imagen de referencia' : a.nombre, { sizes: '(min-width:1100px) 25vw, (min-width:640px) 50vw, 100vw' })}<span class="chip ${a.ejemplo ? 'chip--warn' : 'chip--acid'}">${a.vinculo}</span></div>
         <div class="artist-body">
           <h3>${a.nombre}</h3>
@@ -97,7 +97,12 @@ export const components = {
           </dl>
           ${waBtn(ctx, 'Solicitar disponibilidad', `Hola, quiero consultar la disponibilidad de ${a.nombre}. Fecha: __. Lugar: __. Tipo de evento: __.`, 'WR-WEB-ART', 'btn--sm')}
         </div>
-      </article>`).join('')}</div>`;
+      </article>`).join('')}
+      <article class="artist artist--cta reveal" data-cat="cta">
+        <h3>¿No sabes a quién llevar?</h3>
+        <p>Cuéntanos el evento, el público y el ambiente que quieres. Te proponemos opciones con disponibilidad para tu fecha.</p>
+        ${waBtn(ctx, 'Recomiéndame un artista', 'Hola, quiero que me recomienden un artista para mi evento. Tipo de evento: __. Fecha: __. Lugar: __. Asistentes: __. Estilo: __.', 'WR-WEB-ART')}
+      </article></div>`;
   },
 
   // cartel festival 2025
