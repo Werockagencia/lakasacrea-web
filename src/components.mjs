@@ -71,30 +71,56 @@ export const components = {
       </a>`).join('')}</div>`;
   },
 
-  // roster con filtros. Ficha de 12 campos de la Guía.
+  // buscador de artistas (pedido de Juano, dic 2026): datos del evento + formatos + géneros → filtra el roster y arma el WhatsApp
+  buscador(ctx) {
+    const F = ctx.data.artistas.filtros;
+    const chips = (name, vals) => vals.map((v) => `<label class="opt"><input type="checkbox" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
+    return `<form class="config buscador" id="buscador-artistas" onsubmit="return false" aria-label="Buscador de artistas">
+      <div class="config-steps">
+        <fieldset><legend>01 · Cuéntanos un poco más</legend>
+          <div class="form" style="gap:12px">
+            <div class="field"><label for="b-tipo">Tipo de evento</label><select id="b-tipo" name="tipo"><option value="">Elige una opción</option>${F.tipoEvento.map((t) => `<option>${t}</option>`).join('')}</select></div>
+            <div class="field"><label for="b-fecha">Fecha</label><input id="b-fecha" name="fecha" type="date"></div>
+            <div class="field"><label for="b-lugar">Lugar</label><input id="b-lugar" name="lugar" type="text" placeholder="Ej: hacienda en Chía"></div>
+            <div class="field"><label for="b-inv">Número de invitados</label><select id="b-inv" name="invitados"><option value="">Elige una opción</option>${F.invitados.map((t) => `<option>${t}</option>`).join('')}</select></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>02 · Formato</legend><div class="opts">${chips('formato', F.formatos)}</div></fieldset>
+        <fieldset style="margin:0"><legend>03 · Géneros musicales</legend><div class="opts">${chips('genero', F.generos)}</div></fieldset>
+      </div>
+      <div class="config-out" aria-live="polite">
+        <p class="label">Tu búsqueda</p>
+        <p class="result-name" data-b="count">${ctx.data.artistas.roster.length} artistas</p>
+        <p data-b="summary" class="config-summary">Elige formato y géneros: filtramos el roster aquí abajo.</p>
+        <p style="margin:0">También ofrecemos <strong>shows especiales y personalizados</strong>. Si no ves lo que buscas, te proponemos opciones con disponibilidad para tu fecha.</p>
+        <a class="btn" data-b="send" href="${ctx.esc(ctx.waLink('WR-WEB-BUSCA', 'Hola, busco música para mi evento.'))}" target="_blank" rel="noopener" data-cta="buscador"><span>Enviar mi búsqueda</span></a>
+        <a class="link-arrow" href="#roster">Ver artistas ↓</a>
+      </div>
+    </form>`;
+  },
+
+  // roster. Ficha de 12 campos de la Guía; data-formatos/data-generos para el buscador.
   roster(ctx, arg, page) {
     const R = ctx.data.artistas.roster.filter((a) => !arg || a.formato === arg);
     page.schemaExtra.push({
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'Roster de artistas La Kasa Crea',
-      itemListElement: R.filter((a) => !a.ejemplo).map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': a.integrantes === '1' ? 'Person' : 'MusicGroup', name: a.nombre, genre: a.genero, description: a.bio } })),
+      itemListElement: R.filter((a) => !a.ejemplo).map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': a.integrantes === '1' ? 'Person' : 'MusicGroup', name: a.nombre, ...(a.genero !== 'Por confirmar' ? { genre: a.genero } : {}), description: a.bio, ...(a.pagina ? { url: ctx.site.prodUrl + '/' + a.pagina } : {}) } })),
     });
-    const filters = arg ? '' : `<div class="filters" role="toolbar" aria-label="Filtrar por formato" data-filter-group="#roster-grid">
-      <button class="filter" aria-pressed="true" data-filter="all">Todos</button>
-      ${ctx.data.artistas.formatos.map((f) => `<button class="filter" aria-pressed="false" data-filter="${f.id}">${f.nombre}</button>`).join('')}
-    </div>`;
-    return `${filters}<div class="roster" id="roster-grid">${R.map((a) => `
-      <article class="artist reveal${a.ejemplo ? ' is-example' : ''}" data-cat="${a.formato}" id="artista-${a.slug}">
-        <div class="artist-media">${ctx.img(a.img, a.ejemplo ? 'Imagen de referencia' : a.nombre, { sizes: '(min-width:1100px) 25vw, (min-width:640px) 50vw, 100vw' })}<span class="chip ${a.ejemplo ? 'chip--warn' : 'chip--acid'}">${a.vinculo}</span></div>
+    const pend = (v) => (v === 'Por confirmar' ? `<span class="is-pend">Por confirmar</span>` : v);
+    return `<div class="roster" id="roster-grid">${R.map((a) => `
+      <article class="artist reveal${a.ejemplo ? ' is-example' : ''}" data-cat="${a.formato}" data-formatos="${(a.formatos || []).join('|')}" data-generos="${(a.generos || []).join('|')}" id="artista-${a.slug}">
+        <div class="artist-media">${a.video ? `<video src="${ctx.BASE}assets/video/${a.video}" poster="${ctx.BASE}assets/img/${a.img}-800.webp" muted loop playsinline preload="none" aria-label="Video de ${a.nombre} en vivo"></video><button class="play" type="button" aria-label="Reproducir video de ${a.nombre}">▶</button>` : ctx.img(a.img, a.nombre, { sizes: '(min-width:1100px) 25vw, (min-width:640px) 50vw, 100vw' })}<span class="chip chip--acid">${a.vinculo}</span></div>
         <div class="artist-body">
-          <h3>${a.nombre}</h3>
+          <h3>${a.pagina ? `<a href="${ctx.BASE}${a.pagina}">${a.nombre}</a>` : a.nombre}</h3>
           <dl class="spec">
-            <dt>Género</dt><dd>${a.genero}</dd>
-            <dt>Formato</dt><dd>${a.formatoDetalle} · ${a.integrantes} ${a.integrantes === '1' ? 'persona' : 'integrantes'}</dd>
-            <dt>Duración</dt><dd>${a.duracion}</dd>
-            <dt>Rider</dt><dd>${a.rider}</dd>
+            <dt>Género</dt><dd>${pend(a.genero)}</dd>
+            <dt>Formato</dt><dd>${a.formatoDetalle} · ${a.integrantes} ${a.integrantes === '1' ? 'persona' : 'músicos'}</dd>
+            ${a.instrumentos ? `<dt>Instrumentos</dt><dd>${a.instrumentos}</dd>` : ''}
+            <dt>Duración</dt><dd>${pend(a.duracion)}</dd>
             <dt>Ideal</dt><dd>${a.ideal}</dd>
             <dt>Tarifa</dt><dd>${a.tarifa}</dd>
           </dl>
+          ${a.pagina ? `<a class="link-arrow" href="${ctx.BASE}${a.pagina}">Ver ficha completa</a>` : ''}
           ${waBtn(ctx, 'Solicitar disponibilidad', `Hola, quiero consultar la disponibilidad de ${a.nombre}. Fecha: __. Lugar: __. Tipo de evento: __.`, 'WR-WEB-ART', 'btn--sm')}
         </div>
       </article>`).join('')}

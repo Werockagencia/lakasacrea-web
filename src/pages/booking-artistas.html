@@ -2,54 +2,76 @@
 {
   "path": "/booking-artistas/",
   "title": "Booking de artistas para eventos en Bogotá | La Kasa Crea",
-  "description": "DJs, bandas, solistas y shows especiales para bodas, eventos corporativos, festivales y venues en Bogotá y Cundinamarca. Curaduría, rider técnico y acompañamiento.",
+  "description": "DJs, selectores, solistas, dúos, tríos y grupos musicales para bodas, empresas, festivales y venues en Bogotá y Cundinamarca. Busca por formato y género.",
   "h1": "Booking de artistas",
   "crumb": "Booking de artistas",
-  "og": "banda-escenario",
+  "og": "noche-caribe",
   "schema": [
-    { "@type": "Service", "name": "Booking de artistas y curaduría musical", "serviceType": "Booking de artistas", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "areaServed": "Bogotá y Cundinamarca", "description": "Selección, contratación y acompañamiento de DJs, bandas, solistas y shows especiales para eventos." }
+    { "@type": "Service", "name": "Booking de artistas y curaduría musical", "serviceType": "Booking de artistas", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "areaServed": "Bogotá y Cundinamarca", "description": "Conectamos y encontramos el artista que tu evento necesita: DJs, selectores, solistas, dúos, tríos, grupos musicales y shows especiales." }
   ]
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">01 · El talento correcto para cada escenario</p>
-    <h1 class="led-in">Booking de artistas y <span class="led-solid">curaduría musical</span></h1>
-    <p class="answer"><strong>¿Qué hacemos?</strong> Encontramos el artista que tu evento necesita: DJs, solistas, dúos, tríos y bandas de tropical, salsa, son cubano, rock, pop y vallenato, además de shows especiales. Confirmamos disponibilidad, resolvemos el rider técnico y acompañamos la presentación en Bogotá y Cundinamarca.</p>
-    <div class="hero-actions" style="margin-top:28px">
-      <a class="btn" href="{{wa:WR-WEB-ART|Hola, quiero que me recomienden un artista para mi evento. Tipo de evento: __. Fecha: __. Lugar: __. Asistentes: __. Estilo que me gusta: __.}}" target="_blank" rel="noopener" data-cta="recomiendame"><span class="dot"></span><span>Recomiéndame un artista</span></a>
-      <a class="btn btn--ghost" href="#roster"><span>Ver el roster</span></a>
+    <h1>Booking de artistas y <span class="led-solid">curaduría musical</span></h1>
+    <p class="answer"><strong>¿Qué hacemos?</strong> Conectamos y encontramos el artista que tu evento necesita: DJs, selectores, solistas, dúos, tríos y grupos musicales de crossover, electrónica, salsa, son cubano, rock, pop, tropical, folclor y músicas del mundo, entre otros. También ofrecemos shows especiales y personalizados.</p>
+    <div class="entradas">
+      <a class="entrada entrada--cliente" href="#buscador" data-cta="entrada-cliente">
+        <small>Para clientes</small>
+        <strong>¿Buscas música para tu evento?</strong>
+        <span>Cuéntanos el evento, filtra por formato y género, y te proponemos artistas con disponibilidad para tu fecha.</span>
+        <em>Buscar artista ↓</em>
+      </a>
+      <a class="entrada" href="#postula" data-cta="entrada-artista">
+        <small>Para artistas</small>
+        <strong>¿Tienes un proyecto artístico?</strong>
+        <span>Si te interesa ser parte de nuestra plataforma, cuéntanos quién eres y envíanos tu material.</span>
+        <em>Quiero ser parte ↓</em>
+      </a>
     </div>
-    <div class="page-hero-media reveal">{{img:banda-escenario|Banda en vivo con iluminación morada en un evento de La Kasa Crea|100vw|eager}}</div>
+    <figure style="margin:40px 0 0">
+      <div class="page-hero-media reveal" style="margin-top:0">{{img:noche-caribe|El Negro Novoa y el Team Latino en vivo en la Noche Caribe Tabio 2025|100vw|eager}}</div>
+      <figcaption class="photo-credit">Noche Caribe Tabio 2025 · El Negro Novoa y el Team Latino · Foto: Santiago Romero</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="sec-head"><p class="label">Formatos</p><h2 class="led-in">Del cóctel a la <span class="led-solid">pista.</span></h2></div>
-    {{component:formatos}}
-  </div>
-</section>
-
-<section class="section section--alt" id="roster">
+<section class="section section--alt" id="buscador">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Roster</p><h2 class="led-in">Artistas para tu evento</h2></div>
+      <div><p class="label">Buscador de artistas</p><h2>Conectamos el artista que <span class="led-solid">tu evento necesita.</span></h2></div>
+      <p class="lead">Cuéntanos un poco más: tipo de evento, fecha, lugar y número de invitados. Elige formatos y géneros y te mostramos quién encaja. Con un clic nos llega tu búsqueda por WhatsApp.</p>
+    </div>
+    {{component:buscador}}
+  </div>
+</section>
+
+<section class="section" id="roster">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Artistas confirmados</p><h2>Talento que ya <span class="led-solid">pasó por la Kasa.</span></h2></div>
       <div>
-        <p class="lead">Cada ficha te dice género, formato, duración del show, rider y para qué tipo de evento funciona mejor. Pide disponibilidad directo desde la ficha.</p>
-        <p class="note-pending" style="margin-top:16px"><strong>Preview para Juano</strong>Las fichas marcadas "Por confirmar" son espacios de ejemplo. Aquí van los artistas que La Kasa confirme, cada uno marcado como representado, aliado o contratación puntual.</p>
+        <p class="lead">Cada ficha te dice género, formato, instrumentos y para qué tipo de evento funciona mejor. Pide disponibilidad directo desde la ficha.</p>
+        <p class="note-pending" style="margin-top:16px"><strong>Pendiente con Juano</strong>Confirmar el tipo de vínculo de cada artista (representado, aliado o contratación puntual), duración del show y rider. De Sr Moon y La Pola faltan géneros, bio corta y foto propia (hoy usamos su pieza del cartel 2025). Da Get Up: organizar material.</p>
       </div>
     </div>
     {{component:roster}}
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Formatos</p><h2>Del cóctel a <span class="led-solid">la pista.</span></h2></div>
+    {{component:formatos}}
+  </div>
+</section>
+
+<section class="section section--bone">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Cómo funciona</p><h2 class="led-in">Cuatro pasos, <span class="led-solid">cero enredos.</span></h2></div>
-      <p class="lead">Tú nos cuentas el evento. Nosotros nos encargamos de encontrar al artista, negociar condiciones y que todo suene como tiene que sonar.</p>
+      <div><p class="label">Cómo funciona</p><h2>Cuatro pasos, <span class="led-solid">cero enredos.</span></h2></div>
+      <p class="lead">Tú nos cuentas el evento. Nosotros encontramos al artista, negociamos condiciones y resolvemos la técnica para que todo suene como tiene que sonar.</p>
     </div>
     <ol class="steps">
       <li class="reveal"><h3>Brief</h3><p>Nos cuentas el tipo de evento, el público, el estilo musical, el horario y el presupuesto.</p></li>
@@ -60,29 +82,35 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--alt" id="postula">
   <div class="wrap two-col">
-    <div>
-      <p class="label">Booking + técnica</p>
-      <h2 class="led-in">El artista y su <span class="led-solid">sonido</span>, en un solo lugar.</h2>
+    <div class="sticky">
+      <p class="label">Para artistas</p>
+      <h2>¿Tienes un proyecto artístico? <span class="led-solid">Súmate a la plataforma.</span></h2>
+      <p class="lead" style="margin-top:18px">Buscamos DJs, selectores, solistas, dúos, tríos, grupos y shows con propuesta propia. Revisamos cada perfil y te contactamos cuando haya un evento que encaje con tu música.</p>
+      <p class="form-note">Enviar tu perfil no garantiza contratación ni exclusividad.</p>
     </div>
-    <div>
-      <p class="lead">La mayoría de agencias te mandan el artista y te dejan solo con el rider. Nosotros también hacemos la producción técnica: sonido, backline e iluminación según lo que pide cada show. Un solo responsable, una sola factura.</p>
-      <p><a class="link-arrow" href="{{base}}produccion-tecnica/">Ver producción técnica {{> icon-arrow}}</a></p>
-      <ul class="pill-list" style="margin-top:24px">
-        <li><a href="{{base}}bodas/">Música para bodas</a></li>
-        <li><a href="{{base}}eventos-corporativos/">DJ para eventos corporativos</a></li>
-        <li><a href="{{base}}venues/">Programación para venues</a></li>
-        <li><a href="{{base}}paquetes/#live-experience">Kasa Live Experience</a></li>
-        <li><a href="{{base}}paquetes/#dj-experience">Kasa DJ Experience</a></li>
-      </ul>
-    </div>
+    <form class="form" id="form-artistas" data-quote data-endpoint="" data-code="WR-WEB-ARTISTA" data-intro="Hola, tengo un proyecto artístico y me interesa ser parte de la plataforma de La Kasa Crea." novalidate>
+      <div class="field"><label for="a-nombre">Nombre artístico</label><input id="a-nombre" name="nombre" data-label="Nombre artístico" required></div>
+      <div class="field"><label for="a-contacto">Persona de contacto</label><input id="a-contacto" name="contacto" data-label="Contacto" required autocomplete="name"></div>
+      <div class="field"><label for="a-tel">WhatsApp</label><input id="a-tel" name="telefono" type="tel" data-label="WhatsApp" required autocomplete="tel" inputmode="tel"></div>
+      <div class="field"><label for="a-ciudad">Ciudad</label><input id="a-ciudad" name="ciudad" data-label="Ciudad" required></div>
+      <div class="field"><label for="a-formato">Formato</label><select id="a-formato" name="formato" data-label="Formato" required><option value="">Elige una opción</option><option>DJ</option><option>Selector/a</option><option>Solista</option><option>Dúo</option><option>Trío</option><option>Grupo musical</option><option>Show especial</option></select></div>
+      <div class="field"><label for="a-genero">Géneros</label><input id="a-genero" name="genero" data-label="Géneros" placeholder="Ej: son cubano, salsa, bolero" required></div>
+      <div class="field full"><label for="a-links">Links a tu música y video</label><input id="a-links" name="links" data-label="Links" placeholder="Instagram, YouTube, Spotify, SoundCloud" required></div>
+      <div class="field full"><label for="a-desc">Cuéntanos de tu proyecto</label><textarea id="a-desc" name="descripcion" data-label="Proyecto" placeholder="Trayectoria, eventos donde has tocado, número de integrantes, si tienes rider técnico"></textarea></div>
+      <label class="check full"><input type="checkbox" name="consentimiento" value="Sí" data-label="Autoriza tratamiento de datos" required> Autorizo a La Kasa Crea a usar estos datos para contactarme sobre oportunidades de booking.</label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <button class="btn" type="submit"><span>Enviar mi perfil</span></button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
   </div>
 </section>
 
 <section class="section section--bone">
   <div class="wrap two-col">
-    <div class="sticky"><p class="label">Preguntas</p><h2>Booking, sin misterio.</h2></div>
+    <div class="sticky"><p class="label">Preguntas</p><h2>Booking, <span class="led-solid">sin misterio.</span></h2></div>
     {{component:faq|booking}}
   </div>
 </section>

@@ -149,6 +149,40 @@
     $('.config-send', out).addEventListener('click', () => track('configurator_complete'));
   }
 
+  /* ---------- buscador de artistas ---------- */
+  const busca = $('#buscador-artistas');
+  if (busca) {
+    const grid = $('#roster-grid');
+    const cards = grid ? $$('.artist[data-formatos]', grid) : [];
+    const out = (k) => $(`[data-b="${k}"]`, busca);
+    const checked = (n) => $$(`input[name="${n}"]:checked`, busca).map((i) => i.value);
+    const v = (n) => (busca.elements[n] ? busca.elements[n].value.trim() : '');
+    const update = () => {
+      const fs = checked('formato'), gs = checked('genero');
+      let n = 0;
+      cards.forEach((c) => {
+        const cf = c.dataset.formatos.split('|').filter(Boolean), cg = c.dataset.generos.split('|').filter(Boolean);
+        const ok = (!fs.length || fs.some((f) => cf.includes(f))) && (!gs.length || gs.some((g) => cg.includes(g)));
+        c.hidden = !ok; if (ok) n++;
+      });
+      out('count').textContent = n === 1 ? '1 artista' : `${n} artistas`;
+      const parts = [v('tipo') && `Evento: ${v('tipo')}`, v('fecha') && `Fecha: ${v('fecha')}`, v('lugar') && `Lugar: ${v('lugar')}`, v('invitados') && `Invitados: ${v('invitados')}`, fs.length && `Formato: ${fs.join(', ')}`, gs.length && `Géneros: ${gs.join(', ')}`].filter(Boolean);
+      out('summary').textContent = parts.length ? parts.join(' · ') : 'Elige formato y géneros: filtramos el roster aquí abajo.';
+      const text = 'Hola, busco música para mi evento con La Kasa Crea.\n' + (parts.length ? parts.join('\n') : 'Tipo de evento: __. Fecha: __. Lugar: __. Invitados: __.') + (n === 0 ? '\nNo vi un artista con ese perfil en la web, ¿me recomiendan opciones?' : '');
+      out('send').href = waUrl(text, 'WR-WEB-BUSCA');
+    };
+    busca.addEventListener('input', update); busca.addEventListener('change', update); update();
+    out('send').addEventListener('click', () => track('artist_search', { formatos: checked('formato').join('|'), generos: checked('genero').join('|') }));
+  }
+
+  /* ---------- videos de artistas: reproducir al tocar ---------- */
+  $$('.artist-media video, .media-video video').forEach((vid) => {
+    const btn = vid.parentElement.querySelector('.play');
+    const toggle = () => { if (vid.paused) { vid.muted = false; vid.play(); btn && (btn.hidden = true); track('video_play', { src: vid.currentSrc }); } else { vid.pause(); btn && (btn.hidden = false); } };
+    btn && btn.addEventListener('click', toggle);
+    vid.addEventListener('click', toggle);
+  });
+
   /* ---------- formularios (cotización y aliados) ---------- */
   $$('form[data-quote]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
