@@ -48,10 +48,77 @@
     else if (a.href.startsWith('mailto:')) track('email_click');
   });
 
-  /* ---------- header y menú ---------- */
+  /* ---------- scroll suave (Lenis) ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    lenis = new window.Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="#"]'); if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.pathname !== location.pathname || !url.hash) return;
+      const t = document.getElementById(decodeURIComponent(url.hash.slice(1))); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); history.replaceState(null, '', url.hash);
+    });
+  }
+
+  /* ---------- header: se esconde al bajar, vuelve al subir ---------- */
   const header = $('.site-header');
-  const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);
+  let lastY = scrollY;
+  const onScroll = () => {
+    if (!header) return;
+    const y = scrollY;
+    header.classList.toggle('is-scrolled', y > 24);
+    header.classList.toggle('is-hidden', y > 400 && y > lastY + 4 && !document.body.classList.contains('nav-open'));
+    if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
+    lastY = y;
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- parallax suave en imágenes ---------- */
+  const para = $$('[data-speed]');
+  if (para.length && !reduce) {
+    const tick = () => {
+      const vh = innerHeight;
+      para.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.transform = `translate3d(0, ${(-p * parseFloat(el.dataset.speed) * 100).toFixed(2)}%, 0)`;
+      });
+    };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+  }
+
+  /* ---------- hero: fotos que rotan con crédito ---------- */
+  const slides = $$('.hero-slide');
+  if (slides.length > 1) {
+    const dots = $$('.hero-dots button'); const cap = $('[data-hero-caption]');
+    let cur = 0, timer;
+    const go = (n) => {
+      slides[cur].classList.remove('is-on'); dots[cur] && dots[cur].removeAttribute('aria-current');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('is-on'); dots[cur] && dots[cur].setAttribute('aria-current', 'true');
+      if (cap) cap.textContent = slides[cur].dataset.caption || '';
+      clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(cur + 1), 6000);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    if (!reduce) timer = setTimeout(() => go(1), 6000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!reduce) timer = setTimeout(() => go(cur + 1), 6000); });
+  }
+
+  /* ---------- contadores ---------- */
+  const counters = $$('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduce) {
+    const co = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const el = e.target, end = parseInt(el.dataset.count, 10), start = end > 1000 ? end - 40 : 0, t0 = performance.now(), d = 1400;
+      const step = (t) => { const k = Math.min(1, (t - t0) / d); const v = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    counters.forEach((c) => co.observe(c));
+  }
   const toggle = $('.nav-toggle'); const nav = $('#nav');
   toggle && toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';

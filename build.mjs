@@ -136,6 +136,9 @@ for (const p of pages) {
 
 // ---------- assets ----------
 fs.cpSync(path.join(SRC, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+// apps estáticas (ej. /crm/): se copian tal cual; los datos privados (data/) nunca se publican
+const STATIC = path.join(ROOT, 'static');
+if (fs.existsSync(STATIC)) fs.cpSync(STATIC, OUT, { recursive: true, filter: (src) => !/(^|[\\/])data([\\/]|$)/.test(path.relative(STATIC, src)) });
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `  <url><loc>${s.loc}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>${s.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.prodUrl}/sitemap.xml\n`);

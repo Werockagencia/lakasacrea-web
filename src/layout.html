@@ -7,7 +7,7 @@
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="robots" content="{{ROBOTS}}">
 <link rel="canonical" href="{{CANONICAL}}">
-<meta name="theme-color" content="#f3eee3">
+<meta name="theme-color" content="#12110e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="La Kasa Crea">
@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{base}}assets/img/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="{{base}}assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="{{base}}assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/css/fonts.css">
 <link rel="stylesheet" href="{{base}}assets/css/main.css">
 {{JSONLD}}
 <!-- GA4/GTM: se activa en producción con el ID de La Kasa Crea (ver docs/MEDICION.md). Eventos ya emitidos a dataLayer. -->
@@ -36,6 +36,7 @@
 </main>
 {{> footer}}
 <a class="wa-float" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-cta="flotante">{{> icon-wa}}</a>
+<script src="{{base}}assets/js/vendor/lenis.min.js" defer></script>
 <script src="{{base}}assets/js/main.js" defer></script>
 </body>
 </html>
