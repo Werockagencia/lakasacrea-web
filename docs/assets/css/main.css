@@ -438,7 +438,7 @@ figure > .page-hero-media img { object-position: 50% 72%; }
 
 /* ---------- banda CTA con foto ---------- */
 .cta-band { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 12vw, 180px) 0; background: var(--night); color: var(--cream); }
-.cta-band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/chaman-bola-1600.webp') center 40% / cover no-repeat; transform: scale(1.05); }
+.cta-band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/pista-laser-1600.webp') center 45% / cover no-repeat; transform: scale(1.05); }
 .cta-band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 17, 14, .9) 0%, rgba(18, 17, 14, .55) 60%, rgba(18, 17, 14, .35) 100%); }
 .cta-band h2 { max-width: 15ch; font-size: clamp(38px, 5.4vw, 84px); line-height: .95; }
 .cta-band p { font-size: 19px; max-width: 54ch; margin: 22px 0 32px; color: rgba(239, 233, 220, .85); }
@@ -776,7 +776,7 @@ td:first-child { color: var(--fg); font-weight: 500; }
 
 /* ---------- banda CTA ---------- */
 .cta-band::before { transition: transform 1.6s var(--ease); }
-@media (max-width: 700px) { .cta-band::before { background-image: url('../img/chaman-bola-800.webp'); } }
+@media (max-width: 700px) { .cta-band::before { background-image: url('../img/pista-laser-800.webp'); } }
 .cta-band h2 { max-width: 16ch; }
 
 /* ---------- footer ---------- */
