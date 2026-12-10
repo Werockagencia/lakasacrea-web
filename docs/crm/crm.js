@@ -149,7 +149,9 @@ const LS_UI = 'lakasa-crm-ui-v1';
 const S = { prospectos: [], oportunidades: [], ajustes: null, seed: null };
 const UI = Object.assign({ pView: 'tabla', oView: 'lista', pSort: { k: 'prioridad', d: 1 }, oSort: { k: 'fecha_registro', d: -1 } }, readJSON(LS_UI));
 const saveUI = () => { try { localStorage.setItem(LS_UI, JSON.stringify(UI)); } catch (e) { /* sin espacio */ } };
-const FP = { q: '', tipo: '', segmento: '', municipio: '', prioridad: '', etapa: '', canal: '' };
+const FP = { q: '', tipo: '', segmento: '', municipio: '', prioridad: '', etapa: '', canal: '', contacto: '' };
+const CONTACTO = [['tel', 'Con teléfono o WhatsApp'], ['email', 'Con correo'], ['ig', 'Con Instagram'], ['sin', 'Sin datos de contacto']];
+const TIPO_CHIPS = [['', 'Todos'], ['venue', 'Venues y lugares'], ['hotel', 'Hoteles'], ['wedding_planner', 'Wedding planners'], ['fotografo', 'Fotógrafos'], ['agencia_btl', 'Agencias BTL'], ['productora', 'Productoras'], ['corporativo', 'Empresas'], ['otro', 'Otros']];
 const FO = { q: '', etapa: '', tipo_evento: '', registrado_por: '' };
 const defAjustes = () => ({ key: 'main', meta_semanal: 15, registrado_por: 'We Rock', firma: '', plantillas: {}, ultima_copia: null, seed_descartada: false });
 const findP = (id) => S.prospectos.find((p) => p.id === id);
@@ -489,6 +491,7 @@ function renderProspectos() {
   const munis = [...new Set([...S.prospectos.map((p) => p.municipio).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'es'));
   $('#main').innerHTML = `
   ${pageHead('Base unificada de aliados', 'Prospectos', '', `${viewToggle('pView', UI.pView, ['tabla', 'Tabla', 'list'], ['kanban', 'Kanban', 'board'])}<button type="button" class="btn" data-action="new-p">${ic('plus')}Nuevo prospecto</button>`)}
+  <div class="tchips" role="group" aria-label="Filtrar por tipo">${TIPO_CHIPS.map(([k, l]) => { const n = k ? S.prospectos.filter((p) => p.tipo === k).length : S.prospectos.length; return (k && !n) ? '' : `<button type="button" class="tchip" data-action="tipo-chip" data-val="${k}" aria-pressed="${FP.tipo === k}">${l}<span>${n}</span></button>`; }).join('')}</div>
   <div class="toolbar" role="search">
     <label class="search">${ic('search')}<span class="sr-only">Buscar prospectos</span><input type="search" data-filter="p:q" value="${esc(FP.q)}" placeholder="Buscar nombre, contacto, código…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
     <div class="filters">
@@ -498,6 +501,7 @@ function renderProspectos() {
       <label><span class="sr-only">Prioridad</span><select data-filter="p:prioridad">${opts(PRIORIDADES.map((x) => [x, `Prioridad ${x}`]), FP.prioridad, 'Toda prioridad')}</select></label>
       <label><span class="sr-only">Etapa</span><select data-filter="p:etapa">${opts(ETAPAS_P, FP.etapa, 'Todas las etapas')}</select></label>
       <label><span class="sr-only">Canal</span><select data-filter="p:canal">${opts(CANALES, FP.canal, 'Todos los canales')}</select></label>
+      <label><span class="sr-only">Datos de contacto</span><select data-filter="p:contacto">${opts(CONTACTO, FP.contacto, 'Cualquier dato de contacto')}</select></label>
     </div>
   </div>
   <div id="results" class="results"></div>`;
@@ -507,6 +511,7 @@ function filteredP() {
   const q = norm(FP.q);
   return S.prospectos.filter((p) => (!FP.tipo || p.tipo === FP.tipo) && (!FP.segmento || p.segmento === FP.segmento) && (!FP.municipio || p.municipio === FP.municipio)
     && (!FP.prioridad || p.prioridad === FP.prioridad) && (!FP.etapa || p.etapa === FP.etapa) && (!FP.canal || p.canal_sugerido === FP.canal)
+    && (!FP.contacto || (FP.contacto === 'tel' ? !!p.telefono : FP.contacto === 'email' ? !!p.email : FP.contacto === 'ig' ? !!p.instagram : !(p.telefono || p.email || p.instagram)))
     && (!q || norm([p.nombre, p.municipio, p.contacto_nombre, p.codigo_ref, p.instagram, p.descripcion, p.notas, p.email, p.telefono, TIPOS[p.tipo], p.proxima_accion].join(' ')).includes(q)));
 }
 function sortList(list, sort, kind) {
@@ -1307,6 +1312,7 @@ async function onAction(btn, e) {
     case 'import-csv': $('#file-csv').click(); break;
     case 'load-seed': if (S.seed) confirmImport(S.seed, 'Base inicial · data/prospectos.json'); break;
     case 'view': UI[btn.dataset.v] = btn.dataset.val; saveUI(); $$(`[data-v="${btn.dataset.v}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b === btn))); refresh(); break;
+    case 'tipo-chip': FP.tipo = btn.dataset.val || ''; render(); break;
     case 'clear-filters': { const F = kind === 'o' ? FO : FP; Object.keys(F).forEach((k) => { F[k] = ''; }); render(); break; }
     case 'copy-ref': if (rec) copyText(refLink(rec.codigo_ref), 'Link de referido copiado.'); break;
     case 'copy-code': if (rec) copyText(DR.kind === 'p' ? rec.codigo_ref : rec.codigo_fuente, 'Código copiado.'); break;
@@ -1362,7 +1368,7 @@ function bind() {
     if (e.key === '/' && !t.closest('input, textarea, select, [contenteditable]')) { const s = $('[data-filter$=":q"]'); if (s) { e.preventDefault(); s.focus(); s.select(); } }
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && t.id === 'dw-ax') { e.preventDefault(); $('#dw-addact').requestSubmit(); }
   });
-  const onFilter = (el) => { const [kind, k] = el.dataset.filter.split(':'); (kind === 'p' ? FP : FO)[k] = el.value; if (kind === 'p') updateProspectos(); else updateOportunidades(); };
+  const onFilter = (el) => { const [kind, k] = el.dataset.filter.split(':'); (kind === 'p' ? FP : FO)[k] = el.value; if (kind === 'p' && k === 'tipo') return render(); if (kind === 'p') updateProspectos(); else updateOportunidades(); };
   const debFilter = debounce(onFilter, 120);
   document.addEventListener('input', (e) => {
     const el = e.target;

@@ -500,3 +500,11 @@ a.kpi:hover { border-color: var(--ink); transform: translateY(-1px); }
   .side, .mtop, .bnav, .toasts, .phead-actions, .toolbar { display: none !important; }
   .app { display: block; }
 }
+/* filtros rápidos por tipo de prospecto */
+.tchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+.tchip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(23, 21, 15, .18); background: #fbf8f1; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s; }
+.tchip span { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: rgba(23, 21, 15, .07); }
+.tchip:hover { border-color: #17150f; }
+.tchip[aria-pressed="true"] { background: #17150f; color: #f3eee3; border-color: #17150f; }
+.tchip[aria-pressed="true"] span { background: #c8d400; color: #17150f; }
+@media (max-width: 700px) { .tchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; } .tchip { flex-shrink: 0; } }
