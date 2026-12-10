@@ -41,7 +41,7 @@ export function img(name, alt, opts = {}) {
   const big = imgMeta[`${name}-1600.webp`];
   const small = imgMeta[`${name}-800.webp`];
   if (!big) throw new Error('Imagen no encontrada: ' + name);
-  return `<img src="${BASE}assets/img/${name}-1600.webp" srcset="${BASE}assets/img/${name}-800.webp ${small.w}w, ${BASE}assets/img/${name}-1600.webp ${big.w}w" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${pos ? ` style="object-position:${esc(pos)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img src="${BASE}assets/img/${name}-1600.webp" srcset="${BASE}assets/img/${name}-800.webp ${small.w}w, ${BASE}assets/img/${name}-1600.webp ${big.w}w${imgMeta[name + '-2400.webp'] ? `, ${BASE}assets/img/${name}-2400.webp ${imgMeta[name + '-2400.webp'].w}w` : ''}" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${pos ? ` style="object-position:${esc(pos)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 const ctx = { site, data, BASE, waLink, img, esc };
 

@@ -438,7 +438,7 @@ figure > .page-hero-media img { object-position: 50% 72%; }
 
 /* ---------- banda CTA con foto ---------- */
 .cta-band { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 12vw, 180px) 0; background: var(--night); color: var(--cream); }
-.cta-band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/pista-laser-1600.webp') center 45% / cover no-repeat; transform: scale(1.05); }
+.cta-band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/pista-laser-1600.webp') center 45% / cover no-repeat; background-image: image-set(url('../img/pista-laser-1600.webp') 1x, url('../img/pista-laser-2400.webp') 2x); transform: scale(1.05); }
 .cta-band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 17, 14, .9) 0%, rgba(18, 17, 14, .55) 60%, rgba(18, 17, 14, .35) 100%); }
 .cta-band h2 { max-width: 15ch; font-size: clamp(38px, 5.4vw, 84px); line-height: .95; }
 .cta-band p { font-size: 19px; max-width: 54ch; margin: 22px 0 32px; color: rgba(239, 233, 220, .85); }
@@ -810,3 +810,5 @@ td:first-child { color: var(--fg); font-weight: 500; }
 @media (max-width: 1120px) {
   .nav .nav-mobile-cta .btn { width: 100%; font-family: var(--f-body); font-size: 16px; font-weight: 600; padding: 14px 24px; border: 0; border-radius: 999px; background: var(--lime) !important; color: var(--ink); }
 }
+/* páginas donde el video es protagonista: fondo desenfocado (material de video, no foto) */
+.page-video-hero .page-hero--photo .ph-media img { filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.12); }
