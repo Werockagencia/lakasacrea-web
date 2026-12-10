@@ -1,7 +1,8 @@
 ---json
 {
   "path": "/alquiler/",
-  "title": "Alquiler de sonido, iluminación y backline en Bogotá | La Kasa Crea",
+  "hero": {"img":"pista-gobos","alt":"Sistema de sonido e iluminación con gobos proyectados en el techo durante un evento","pos":"50% 30%"},
+  "title": "Alquiler de sonido, luces y backline en Bogotá | La Kasa Crea",
   "description": "Alquiler de sonido, micrófonos, iluminación, backline, equipos de DJ y grabación en Bogotá y Cundinamarca. Equipos propios y de aliados, con o sin técnico.",
   "h1": "Alquiler de equipos",
   "crumb": "Alquiler de equipos",
@@ -15,12 +16,11 @@
   <div class="wrap">
     <p class="label">03 · Equipos listos para tu producción</p>
     <h1 class="led-in">Alquiler de equipos <span class="led-solid">para eventos</span></h1>
-    <p class="answer"><strong>En corto:</strong> alquilamos sonido y microfonería, iluminación y control, backline e instrumentos, equipos de DJ y de grabación, para eventos, espectáculos, grabaciones y producciones en Bogotá y Cundinamarca. Ponemos a disposición equipos propios y, cuando el proyecto lo requiere, complementamos con equipos de proveedores aliados. Disponibilidad, cantidades y condiciones se confirman en cada cotización.</p>
+    <p class="answer"><strong>En corto:</strong> alquilamos sonido y microfonería, iluminación y control, backline e instrumentos, equipos de DJ y de grabación para eventos, espectáculos, grabaciones y producciones en Bogotá y Cundinamarca. Trabajamos con equipos propios y, cuando el proyecto lo requiere, con equipos de proveedores aliados. Disponibilidad, cantidades y condiciones se confirman en cada cotización.</p>
     <div class="hero-actions" style="margin-top:28px">
-      <a class="btn" href="#catalogo"><span class="dot"></span><span>Armar mi cotización</span></a>
+      <a class="btn" href="#catalogo"><span class="dot"></span><span>Arma tu cotización</span></a>
       <a class="btn btn--ghost" href="{{wa:WR-WEB-ALQ|Hola, quiero consultar disponibilidad y tarifa de alquiler. Fecha y horario: __. Lugar: __. Tipo de evento: __. Aforo: __. Equipos que necesito: __. ¿Requiero transporte, montaje y operación?: __.}}" target="_blank" rel="noopener" data-cta="alq-hero"><span>Consultar disponibilidad y tarifa</span></a>
     </div>
-    <div class="page-hero-media reveal">{{img:pista-gobos|Sistema de sonido e iluminación con gobos proyectados en el techo durante un evento|100vw|eager}}</div>
   </div>
 </section>
 
@@ -55,13 +55,13 @@
       <a class="card reveal" href="{{base}}alquiler/grabacion/">
         <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="18" y="4" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v10M16 44h16"/></svg>
         <h3>Grabación y sonido directo</h3>
-        <p>Grabadora Zoom H6, sistemas inalámbricos y micrófonos Rode, boompole. Equipos propios.</p>
+        <p>Grabadora Zoom H6, sistema inalámbrico y micrófonos Rode, y boompole. Equipos propios.</p>
         <span class="link-arrow">Equipos de grabación {{> icon-arrow}}</span>
       </a>
       <article class="card reveal">
         <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 24c6-10 12 10 18 0s12 10 18 0"/><circle cx="6" cy="24" r="2"/><circle cx="42" cy="24" r="2"/></svg>
         <h3>Accesorios y cableado</h3>
-        <p>Cables, extensiones, bases, soportes y complementos técnicos para que el montaje quede completo. Los sumamos a la cotización según el equipo.</p>
+        <p>Cables, extensiones, bases, soportes y complementos técnicos para completar el montaje. Los sumamos a la cotización según el equipo.</p>
       </article>
     </div>
   </div>
@@ -79,6 +79,8 @@
     {{component:alquiler}}
   </div>
 </section>
+
+{{component:banda|chaman-consola|Consola digital de sonido operando durante un evento|Equipos listos *para tu producción.*|Solo el equipo, o con transporte, montaje y técnico.}}
 
 <section class="section">
   <div class="wrap two-col two-col--wide">

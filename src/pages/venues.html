@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/venues/",
+  "hero": {"img":"chaman-terraza","alt":"Público en una terraza iluminada durante una noche de música","pos":"50% 45%"},
   "title": "Música en vivo y técnica para venues y hoteles | La Kasa Crea",
   "description": "Programación musical recurrente y soporte técnico para hoteles, bares, restaurantes, haciendas y espacios culturales en Bogotá y la Sabana. Visita técnica.",
   "h1": "Venues y espacios aliados",
@@ -12,24 +13,22 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">Venues y espacios aliados</p>
     <h1 class="led-in">Tu espacio, con <span class="led-solid">música todo el año</span></h1>
-    <p class="answer"><strong>En corto:</strong> hacemos programación musical recurrente, sesiones en vivo y soporte técnico para hoteles, bares, restaurantes, haciendas y espacios culturales en Bogotá y la Sabana. Y si tu espacio recibe eventos, nos volvemos tu proveedor recomendado: conocemos el lugar, tenemos su ficha técnica y tus clientes reciben una solución lista.</p>
+    <p class="answer"><strong>En corto:</strong> hacemos programación musical recurrente, sesiones en vivo y soporte técnico para hoteles, bares, restaurantes, haciendas y espacios culturales en Bogotá y la Sabana. Si tu espacio recibe eventos, podemos ser tu proveedor recomendado: conocemos el lugar, tenemos su ficha técnica y tus clientes reciben una solución lista.</p>
     <div class="hero-actions" style="margin-top:28px">
-      <a class="btn" href="{{wa:WR-WEB-VEN|Hola, tengo un venue y quiero hablar de programación musical o alianza técnica. Nombre del espacio: __. Tipo: hotel / bar / restaurante / hacienda / espacio cultural. Ciudad: __.}}" target="_blank" rel="noopener" data-cta="ven-hero"><span class="dot"></span><span>Diseñar una propuesta para mi evento</span></a>
+      <a class="btn" href="{{wa:WR-WEB-VEN|Hola, tengo un venue y quiero hablar de programación musical o alianza técnica. Nombre del espacio: __. Tipo: hotel / bar / restaurante / hacienda / espacio cultural. Ciudad: __.}}" target="_blank" rel="noopener" data-cta="ven-hero"><span class="dot"></span><span>Solicitar propuesta para mi espacio</span></a>
       <a class="btn btn--ghost" href="#alianza"><span>Ver la alianza</span></a>
     </div>
-    <div class="page-hero-media reveal">{{img:vientos|Sección de vientos tocando en vivo en un espacio iluminado|100vw|eager}}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Programación recurrente</p><h2 class="led-in">Una agenda que <span class="led-solid">trae gente.</span></h2></div>
-      <p class="lead">La música en vivo le da a tu espacio una razón para volver. Armamos un calendario con curaduría según tu público, tu horario y tu presupuesto, y nos encargamos de que suene bien cada fecha.</p>
+      <div><p class="label">Programación recurrente</p><h2 class="led-in">Una agenda <span class="led-solid">para tu público.</span></h2></div>
+      <p class="lead">La música en vivo le da a tu público una razón para volver. Armamos un calendario con curaduría según tu público, tu horario y tu presupuesto, y nos encargamos de que suene bien cada fecha.</p>
     </div>
     <div class="cards cards--3">
       <article class="card reveal">
@@ -51,7 +50,9 @@
   </div>
 </section>
 
-<section class="section section--alt" id="alianza">
+{{component:banda|vientos|Sección de vientos tocando en vivo|Programación con criterio, *fecha tras fecha.*|Curaduría, artistas y soporte técnico para tu espacio.}}
+
+<section class="section section--bone" id="alianza">
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div><p class="label">La alianza</p><h2 class="led-in">Proveedor <span class="led-solid">recomendado.</span></h2></div>
@@ -92,7 +93,7 @@
 <section class="section section--alt">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Paquetes para venues</p><h2 class="led-in">El punto de <span class="led-solid">partida.</span></h2></div>
+      <div><p class="label">Punto de partida</p><h2 class="led-in">Paquetes <span class="led-solid">para venues.</span></h2></div>
       <p class="lead">Kasa Live Experience para música en vivo, Kasa DJ Experience para noches de pista y Kasa Técnica Esencial para resolver el sonido de tus eventos.</p>
     </div>
     {{component:paquetes}}

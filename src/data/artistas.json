@@ -4,7 +4,7 @@
     "tipoEvento": ["Boda", "Evento corporativo", "Fiesta privada", "Festival o concierto", "Venue, hotel o restaurante", "Evento cultural"],
     "invitados": ["Hasta 50", "50 a 150", "150 a 300", "300 a 800", "Más de 800"],
     "formatos": ["DJs", "Selectores", "Solistas", "Dúos", "Tríos", "Grupos musicales"],
-    "generos": ["Crossover", "Electrónica", "Salsa", "Son cubano", "Rock", "Pop", "Tropical", "Folklore", "Músicas del mundo"]
+    "generos": ["Crossover", "Electrónica", "Salsa", "Son cubano", "Rock", "Pop", "Tropical", "Vallenato", "Folklore", "Músicas del mundo"]
   },
   "formatos": [
     { "id": "djs", "nombre": "DJs y selectores", "desc": "Sets curados para cóctel, cena y pista: electrónica, crossover y selección en vinilo según el público.", "img": "dj-cabina" },

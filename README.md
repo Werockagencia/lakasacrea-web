@@ -22,7 +22,13 @@ npm run build        # build de producción (base "/", indexable) → docs/
 | `src/assets/css/main.css` | Tokens en `:root` + componentes | `theme.json` (colores, tipografías) + `style.css` |
 | `src/assets/js/main.js` | Interacción y medición | Se encola igual (`wp_enqueue_script`) |
 
-Front matter de cada página (`---json … ---`): `path`, `title`, `description`, `h1`, `crumb`, `crumbs`, `og`, `schema`. En WP: título SEO y meta en Rank Math, schema propio por plantilla.
+Front matter de cada página (`---json … ---`): `path`, `title`, `description`, `h1`, `crumb`, `crumbs`, `og`, `schema`, `hero`. En WP: título SEO y meta en Rank Math, schema propio por plantilla.
+
+## Sistema visual de páginas interiores
+- **Hero fotográfico**: `"hero": { "img", "alt", "pos", "credit" }` en el front matter. El build inyecta la foto (única imagen `eager` + `fetchpriority`), las migas y el crédito dentro de la primera `<section class="page-hero">`. En WP: imagen destacada + campos ACF (posición y crédito).
+- **Ritmo de secciones**: `.section` (oscuro, retícula de puntos), `.section--alt` (oscuro cálido, curvas de nivel), `.section--bone` (papel) y banda fotográfica `{{component:banda|img|alt|Frase con *acento*|línea de apoyo}}`. Todas las secciones se apilan con borde superior redondeado.
+- **Movimiento**: `main.js` agrega `.reveal` a títulos, tarjetas, pasos, tablas e imágenes de las páginas interiores (escalonado), y respeta `prefers-reduced-motion`. Sin JS todo queda visible (`<noscript>`).
+- **Formularios**: validación en línea con mensajes en español, foco en el primer error y estado de éxito con enlace de respaldo a WhatsApp.
 
 ## Reglas de contenido
 1. Los documentos de Juano mandan (Catálogo, Guía de implementación web, Kit de Red de Aliados).

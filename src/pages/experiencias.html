@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/experiencias/",
+  "hero": {"img":"chaman-luces","alt":"Pista llena con iluminación de ambiente en un evento","pos":"50% 55%"},
   "title": "Experiencias: bodas, empresas, festivales y venues | La Kasa Crea",
   "description": "Soluciones artísticas y técnicas para bodas, eventos corporativos, festivales y venues en Bogotá y Cundinamarca. Casos reales, empezando por nuestro festival.",
   "h1": "Experiencias",
@@ -12,7 +13,6 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">05 · Soluciones para diferentes escenarios</p>
     <h1 class="led-in">Experiencias que <span class="led-solid">conectan</span></h1>
@@ -33,7 +33,7 @@
         <h3>Personaliza tu boda con artistas en vivo</h3>
         <p>Diseñamos propuestas musicales y técnicas que acompañan cada momento de la celebración: ceremonia, cóctel y fiesta.</p>
         <p><a class="link-arrow" href="{{base}}bodas/">Ver bodas {{> icon-arrow}}</a></p>
-        <a class="btn btn--sm" href="{{wa:WR-WEB-BODA|Hola, quiero diseñar una propuesta para mi boda. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="exp-bodas"><span class="dot"></span><span>Diseñar una propuesta para mi evento</span></a>
+        <a class="btn btn--sm" href="{{wa:WR-WEB-BODA|Hola, quiero diseñar una propuesta para mi boda. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="exp-bodas"><span class="dot"></span><span>Diseñar una propuesta para mi boda</span></a>
       </article>
       <article class="card reveal">
         <div class="media-frame">{{img:pista-laser|Pista con iluminación láser en un evento nocturno|(min-width:700px) 50vw, 100vw}}</div>
@@ -57,7 +57,7 @@
         <h3>Música todo el año en tu espacio</h3>
         <p>Programación musical y soporte técnico para hoteles, restaurantes, bares, haciendas y espacios de eventos.</p>
         <p><a class="link-arrow" href="{{base}}venues/">Ver venues {{> icon-arrow}}</a></p>
-        <a class="btn btn--sm" href="{{wa:WR-WEB-VEN|Hola, quiero diseñar una propuesta de programación o soporte técnico para mi espacio. Espacio: __. Ciudad: __.}}" target="_blank" rel="noopener" data-cta="exp-ven"><span class="dot"></span><span>Diseñar una propuesta para mi evento</span></a>
+        <a class="btn btn--sm" href="{{wa:WR-WEB-VEN|Hola, quiero diseñar una propuesta de programación o soporte técnico para mi espacio. Espacio: __. Ciudad: __.}}" target="_blank" rel="noopener" data-cta="exp-ven"><span class="dot"></span><span>Diseñar una propuesta para mi espacio</span></a>
       </article>
     </div>
   </div>
@@ -87,7 +87,9 @@
   </div>
 </section>
 
-<section class="section">
+{{component:banda|banda-festival|Banda en vivo bajo una estructura de tarima al aire libre|Experiencias *que conectan.*|Booking artístico y producción técnica para cada tipo de evento.}}
+
+<section class="section is-example">
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div><p class="label">Próximos casos</p><h2 class="led-in">Bodas, empresas <span class="led-solid">y venues.</span></h2></div>

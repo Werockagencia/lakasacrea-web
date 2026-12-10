@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/eventos-corporativos/",
+  "hero": {"img":"pista-laser","alt":"Pista de baile con iluminación láser en un evento nocturno","pos":"50% 40%"},
   "title": "Eventos corporativos en Bogotá: show y técnica | La Kasa Crea",
   "description": "Fiestas de fin de año, lanzamientos, convenciones y días de familia en Bogotá y Cundinamarca. Artistas, sonido, luces y video, y proveedor para agencias BTL.",
   "h1": "Eventos corporativos",
@@ -12,16 +13,14 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">Corporativo y agencias</p>
-    <h1 class="led-in">Eventos de empresa que <span class="led-solid">la gente recuerda</span></h1>
+    <h1 class="led-in">Show y técnica para <span class="led-solid">eventos de empresa</span></h1>
     <p class="answer"><strong>En corto:</strong> producimos fiestas de fin de año, lanzamientos, convenciones, días de familia, eventos de bienestar y activaciones de marca en Bogotá y Cundinamarca. Ponemos el show (DJ, banda o artista invitado) y la técnica (sonido, iluminación, video, tarima y personal) con un solo responsable. También trabajamos como proveedor de agencias BTL, productoras y wedding planners.</p>
     <div class="hero-actions" style="margin-top:28px">
       <a class="btn" href="{{wa:WR-WEB-CORP|Hola, quiero diseñar una propuesta para un evento de empresa. Tipo de evento: __. Fecha: __. Lugar: __. Asistentes: __. Empresa: __.}}" target="_blank" rel="noopener" data-cta="corp-hero"><span class="dot"></span><span>Diseñar una propuesta para mi evento</span></a>
       <a class="btn btn--ghost" href="#agencias"><span>Soy agencia o productora</span></a>
     </div>
-    <div class="page-hero-media reveal">{{img:pista-laser|Pista de baile con iluminación láser en un evento nocturno|100vw|eager}}</div>
   </div>
 </section>
 
@@ -35,7 +34,7 @@
       <a class="card reveal" href="{{base}}eventos-corporativos/fiestas-fin-de-ano/">
         <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/><path d="M12 40h24M18 44h12"/></svg>
         <h3>Fiestas de fin de año</h3>
-        <p>La fecha más pedida del calendario. DJ o banda, sonido de pista, luces, discursos y premiaciones sin cortes.</p>
+        <p>El cierre del año con tu equipo. DJ o banda, sonido de pista, luces, discursos y premiaciones sin cortes.</p>
         <span class="link-arrow">Ver guía de fin de año {{> icon-arrow}}</span>
       </a>
       <article class="card reveal">
@@ -72,7 +71,7 @@
     <div>
       <p class="label">Bienestar y cultura</p>
       <h2 class="led-in">La fiesta también es <span class="led-solid">cultura.</span></h2>
-      <p class="lead" style="margin-top:24px">Un buen evento interno no es un gasto suelto: es un momento en el que la gente siente que la empresa la reconoce. Por eso muchas áreas de gestión humana usan la fiesta de fin de año, el día de familia o una jornada de bienestar como parte de su estrategia de cultura y retención.</p>
+      <p class="lead" style="margin-top:24px">Un evento interno es un momento en el que la gente siente que la empresa la reconoce. Por eso la fiesta de fin de año, el día de familia o una jornada de bienestar pueden hacer parte de la estrategia de cultura y retención de gestión humana.</p>
       <p>Nuestro trabajo es que ese momento se sienta cuidado: música pensada para tu gente, sonido claro para los mensajes de la dirección y una producción que no se note porque todo funciona.</p>
     </div>
     <div class="media-frame reveal">{{img:pista-humo|Pista con humo e iluminación de colores durante una celebración|(min-width:900px) 45vw, 100vw}}</div>
@@ -109,15 +108,17 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--bone">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Paquetes para empresas</p><h2 class="led-in">El punto de <span class="led-solid">partida.</span></h2></div>
+      <div><p class="label">Punto de partida</p><h2 class="led-in">Paquetes <span class="led-solid">para empresas.</span></h2></div>
       <p class="lead">Para una reunión con discursos basta Kasa Técnica Esencial. Para la fiesta de fin de año, Kasa DJ Experience o Kasa Live Experience. Para convenciones y lanzamientos grandes, Kasa Producción Integral.</p>
     </div>
     {{component:paquetes}}
   </div>
 </section>
+
+{{component:banda|luces-pista|Banda en tarima con iluminación de colores y público|El show y la técnica, *con un solo responsable.*|Artistas, sonido, iluminación, video, tarima y personal.}}
 
 <section class="section">
   <div class="wrap">

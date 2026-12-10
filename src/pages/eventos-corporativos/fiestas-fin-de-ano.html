@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/eventos-corporativos/fiestas-fin-de-ano/",
+  "hero": {"img":"chaman-bola","alt":"Bola de espejos iluminando una pista de baile llena","pos":"50% 35%"},
   "title": "Fiestas de fin de año para empresas en Bogotá | La Kasa Crea",
   "description": "Organiza la fiesta de fin de año de tu empresa: checklist de fecha, aforo, lugar, show, sonido y luces, y cuándo reservar. DJ, bandas y técnica en Bogotá.",
   "h1": "Fiestas de fin de año",
@@ -21,16 +22,14 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">Temporada de fin de año</p>
     <h1 class="led-in">Fiestas de fin de año <span class="led-solid">para empresas</span></h1>
-    <p class="answer"><strong>En corto:</strong> para que la fiesta de fin de año de tu empresa salga bien necesitas definir seis cosas: fecha, número de asistentes, lugar, show, sonido y luces, y tiempos. Reserva idealmente entre 2 y 4 meses antes, porque los viernes y sábados de finales de noviembre y de diciembre se llenan primero. Nosotros ponemos el artista y toda la técnica en Bogotá y Cundinamarca.</p>
+    <p class="answer"><strong>En corto:</strong> para que la fiesta de fin de año de tu empresa salga bien necesitas definir seis cosas: fecha, número de asistentes, lugar, show, sonido y luces, y tiempos. Recomendamos reservar entre 2 y 4 meses antes, sobre todo para viernes y sábados de finales de noviembre y de diciembre. Nosotros ponemos el artista y toda la técnica en Bogotá y Cundinamarca.</p>
     <div class="hero-actions" style="margin-top:28px">
       <a class="btn" href="{{wa:WR-WEB-CORP|Hola, quiero cotizar la fiesta de fin de año de mi empresa. Fecha: __. Lugar: __. Asistentes: __. Show que nos interesa: DJ / banda / artista invitado.}}" target="_blank" rel="noopener" data-cta="fda-hero"><span class="dot"></span><span>Diseñar una propuesta para mi evento</span></a>
       <a class="btn btn--ghost" href="#checklist"><span>Ver el checklist</span></a>
     </div>
-    <div class="page-hero-media reveal">{{img:pista-gobos|Pista de baile con proyecciones de luz durante una fiesta|100vw|eager}}</div>
   </div>
 </section>
 
@@ -38,7 +37,7 @@
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div><p class="label">Checklist</p><h2 class="led-in">Seis cosas que <span class="led-solid">definir primero.</span></h2></div>
-      <p class="lead">Con estas respuestas te podemos cotizar en serio. Si te falta alguna, no pasa nada: la resolvemos contigo.</p>
+      <p class="lead">Con estas respuestas podemos cotizar con precisión. Si te falta alguna, no pasa nada: la resolvemos contigo.</p>
     </div>
     <ol class="steps steps--6">
       <li class="reveal"><h3>Fecha y horario</h3><p>Día, hora de inicio y hora de cierre. Ten una fecha alterna: si tu primera opción está tomada, ganas tiempo.</p></li>
@@ -55,16 +54,16 @@
   <div class="wrap two-col">
     <div>
       <p class="label">Cuándo reservar</p>
-      <h2 class="led-in">Diciembre se va <span class="led-solid">rápido.</span></h2>
-      <p class="lead" style="margin-top:22px">En temporada de fin de año todos buscan lo mismo al mismo tiempo: artistas, equipos y técnicos. Estos son los tiempos que recomendamos.</p>
+      <h2 class="led-in">Reserva <span class="led-solid">con tiempo.</span></h2>
+      <p class="lead" style="margin-top:22px">En temporada de fin de año aumenta la demanda de artistas, equipos y técnicos. Estos son los tiempos que recomendamos.</p>
     </div>
     <div class="table-wrap reveal">
       <table>
         <caption>Recomendaciones generales. La disponibilidad real se confirma en cada cotización.</caption>
         <thead><tr><th>Tipo de fiesta</th><th>Reserva ideal</th><th>Por qué</th></tr></thead>
         <tbody>
-          <tr><td>Fiesta con banda o artista invitado</td><td>3 a 4 meses antes</td><td>Los artistas con más demanda cierran agenda de diciembre con tiempo.</td></tr>
-          <tr><td>Fiesta con DJ, sonido y luces</td><td>2 a 3 meses antes</td><td>Los viernes y sábados de diciembre se reservan primero.</td></tr>
+          <tr><td>Fiesta con banda o artista invitado</td><td>3 a 4 meses antes</td><td>La agenda de artistas para diciembre se define con anticipación.</td></tr>
+          <tr><td>Fiesta con DJ, sonido y luces</td><td>2 a 3 meses antes</td><td>Da margen para asegurar un viernes o sábado de diciembre.</td></tr>
           <tr><td>Producción con tarima, video o pantallas</td><td>3 meses o más</td><td>Requiere visita técnica, diseño y proveedores coordinados.</td></tr>
           <tr><td>Reunión o cierre con discursos</td><td>2 a 4 semanas antes</td><td>Sonido y micrófonos se resuelven rápido si hay disponibilidad.</td></tr>
         </tbody>
@@ -73,15 +72,17 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--bone">
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div><p class="label">Paquetes recomendados</p><h2 class="led-in">Elige cómo <span class="led-solid">celebrar.</span></h2></div>
-      <p class="lead">Kasa DJ Experience es el más pedido para fiestas de fin de año. Si quieres música en vivo, Kasa Live Experience. Para eventos grandes con tarima y video, Kasa Producción Integral.</p>
+      <p class="lead">Para una fiesta con pista, Kasa DJ Experience. Si quieres música en vivo, Kasa Live Experience. Para eventos grandes con tarima y video, Kasa Producción Integral.</p>
     </div>
     {{component:paquetes}}
   </div>
 </section>
+
+{{component:banda|pista-humo|Personas bailando en una pista con humo e iluminación de colores|Sonido claro para los discursos. *Pista para celebrar.*|DJ o banda, luces y un técnico pendiente de toda la noche.}}
 
 <section class="section section--alt">
   <div class="wrap two-col">
@@ -95,7 +96,7 @@
         <li>Banda de música tropical para que baile todo el mundo</li>
         <li>Premiaciones con música de entrada y luz de escenario</li>
         <li>Video del año en pantalla antes del show</li>
-        <li>Artista sorpresa a media noche</li>
+        <li>Artista sorpresa a medianoche</li>
         <li>Transmisión para sedes que no pueden asistir</li>
       </ul>
       <p style="margin-top:24px"><a class="link-arrow" href="{{base}}booking-artistas/">Ver artistas y formatos {{> icon-arrow}}</a></p>
@@ -118,10 +119,10 @@
 <section class="cta-band">
   <div class="wrap">
     <p class="label">Temporada de fin de año</p>
-    <h2>Aparta tu fecha antes que otros.</h2>
-    <p>Mándanos fecha, lugar y número de asistentes. Revisamos disponibilidad de artistas y equipos y te enviamos la propuesta.</p>
+    <h2>Revisemos tu fecha de fin de año.</h2>
+    <p>Envíanos fecha, lugar y número de asistentes. Revisamos disponibilidad de artistas y equipos y te enviamos la propuesta.</p>
     <div class="cta-actions">
-      <a class="btn" href="{{wa:WR-WEB-CORP|Hola, quiero apartar fecha para la fiesta de fin de año de mi empresa. Fecha: __. Lugar: __. Asistentes: __.}}" target="_blank" rel="noopener" data-cta="fda-cta"><span class="dot"></span><span>Consultar mi fecha</span></a>
+      <a class="btn" href="{{wa:WR-WEB-CORP|Hola, quiero consultar disponibilidad para la fiesta de fin de año de mi empresa. Fecha: __. Lugar: __. Asistentes: __.}}" target="_blank" rel="noopener" data-cta="fda-cta"><span class="dot"></span><span>Consultar mi fecha</span></a>
       <a class="btn btn--ghost" href="{{base}}contacto/"><span>Prefiero el formulario</span></a>
     </div>
   </div>

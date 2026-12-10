@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/paquetes/",
+  "hero": {"img":"dj-cabina","alt":"DJ en cabina durante un evento","pos":"50% 55%"},
   "title": "Paquetes de artistas y producción para eventos | La Kasa Crea",
   "description": "Los 4 paquetes Kasa: Técnica Esencial, DJ Experience, Live Experience y Producción Integral. Compara qué incluye cada uno y cotízalo a la medida de tu evento.",
   "h1": "Paquetes Kasa",
@@ -17,11 +18,10 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">04 · Soluciones y paquetes</p>
     <h1 class="led-in">Una propuesta a la medida <span class="led-solid">de tu evento</span></h1>
-    <p class="answer"><strong>En corto:</strong> los paquetes Kasa son cuatro puntos de partida para construir tu cotización. Kasa Técnica Esencial si necesitas que todo se escuche bien. Kasa DJ Experience si tu evento termina en pista. Kasa Live Experience si quieres música en vivo. Kasa Producción Integral si necesitas artistas, técnica y proveedores coordinados por una sola cabeza. Todos se personalizan.</p>
+    <p class="answer"><strong>En corto:</strong> los paquetes Kasa son cuatro puntos de partida para tu cotización: Kasa Técnica Esencial si necesitas que todo se escuche bien, Kasa DJ Experience si tu evento termina en pista, Kasa Live Experience si quieres música en vivo y Kasa Producción Integral si necesitas artistas, técnica y proveedores coordinados por un solo equipo. Todos se personalizan.</p>
     <div class="hero-actions" style="margin-top:28px">
       <a class="btn" href="#comparar"><span class="dot"></span><span>Comparar paquetes</span></a>
       <a class="btn btn--ghost" href="#arma-tu-evento"><span>No sé cuál elegir</span></a>
@@ -29,7 +29,7 @@
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--bone">
   <div class="wrap">
     {{component:paquetes|detalle}}
   </div>
@@ -60,7 +60,7 @@
           <tr><th scope="row">Montaje, pruebas y desmontaje</th><td>Incluido</td><td>Incluido</td><td>Incluido</td><td>Incluido</td></tr>
           <tr><th scope="row">Gestión de rider y condiciones del artista</th><td>No aplica</td><td>Cabina según el DJ</td><td>Incluido</td><td>Incluido</td></tr>
           <tr><th scope="row">Planeación, diseño técnico y cronograma</th><td>Opcional</td><td>Opcional</td><td>Coordinación de horarios</td><td>Incluido</td></tr>
-          <tr><th scope="row">Ideal para</th><td>Hasta 100 personas</td><td>Bodas y fiestas de 50 a 300 personas</td><td>Bodas, cocteles, eventos de marca y venues</td><td>Eventos de 300 personas en adelante</td></tr>
+          <tr><th scope="row">Ideal para</th><td>Hasta 100 personas</td><td>Bodas y fiestas de 50 a 300 personas</td><td>Bodas, cócteles, eventos de marca y venues</td><td>Eventos de 300 personas en adelante</td></tr>
           <tr><th scope="row">Precio</th><td>A la medida</td><td>A la medida</td><td>A la medida</td><td>A la medida</td></tr>
         </tbody>
       </table>
@@ -74,7 +74,7 @@
     <div>
       <p class="label">Cómo se calcula el precio</p>
       <h2 class="led-in">Cada paquete <span class="led-solid">se personaliza.</span></h2>
-      <p class="lead" style="margin-top:22px">No hay dos eventos iguales, por eso no publicamos un precio fijo. La cotización final depende de estos factores:</p>
+      <p class="lead" style="margin-top:22px">Cada evento es distinto, por eso no publicamos un precio fijo. La cotización final depende de estos factores:</p>
       <ul class="pill-list" style="margin-top:22px">
         <li>Fecha</li><li>Duración</li><li>Ubicación</li><li>Aforo</li><li>Artistas</li><li>Rider</li><li>Personal</li><li>Transporte</li><li>Montaje</li><li>Desmontaje</li><li>Disponibilidad</li>
       </ul>
@@ -87,7 +87,7 @@
 <section class="section section--alt" id="arma-tu-evento">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div><p class="label">Arma tu evento</p><h2 class="led-in">¿No sabes cuál? <span class="led-solid">Te ayudamos.</span></h2></div>
+      <div><p class="label">Arma tu evento</p><h2 class="led-in">¿No sabes cuál elegir? <span class="led-solid">Te ayudamos.</span></h2></div>
       <p class="lead">Elige tipo de evento, asistentes, lugar y lo que necesitas. Te mostramos el paquete que mejor encaja y nos lo envías por WhatsApp con todo el detalle.</p>
     </div>
     {{component:configurador}}

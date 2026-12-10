@@ -101,11 +101,12 @@
       cur = (n + slides.length) % slides.length;
       slides[cur].classList.add('is-on'); dots[cur] && dots[cur].setAttribute('aria-current', 'true');
       if (cap) cap.textContent = slides[cur].dataset.caption || '';
-      clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(cur + 1), 6000);
+      clearTimeout(timer); if (!reduce && auto) timer = setTimeout(() => go(cur + 1), 6000);
     };
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    let auto = true;
+    dots.forEach((d, i) => d.addEventListener('click', () => { auto = false; go(i); clearTimeout(timer); }));
     if (!reduce) timer = setTimeout(() => go(1), 6000);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!reduce) timer = setTimeout(() => go(cur + 1), 6000); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!reduce && auto) timer = setTimeout(() => go(cur + 1), 6000); });
   }
 
   /* ---------- contadores ---------- */
@@ -120,16 +121,35 @@
     counters.forEach((c) => co.observe(c));
   }
   const toggle = $('.nav-toggle'); const nav = $('#nav');
-  toggle && toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', open); nav.classList.toggle('is-open', open); document.body.classList.toggle('nav-open', open);
-  });
+  const setNav = (open) => {
+    toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    nav.classList.toggle('is-open', open); document.body.classList.toggle('nav-open', open);
+    if (lenis) open ? lenis.stop() : lenis.start();
+  };
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setNav(false); toggle.focus(); } });
+    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
+  }
   const here = location.pathname;
   $$('#nav a').forEach((a) => { const p = new URL(a.href).pathname; if ((p !== BASE && here.startsWith(p)) || (p === BASE && here === BASE)) a.setAttribute('aria-current', 'page'); });
 
   /* ---------- aparición suave ---------- */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
-  $$('.reveal').forEach((el) => (reduce || !io ? el.classList.add('is-in') : io.observe(el)));
+  // En páginas interiores se anima sin tocar el HTML: títulos, tarjetas, pasos, tablas, imágenes.
+  $$('main :is(.section, .cta-band) :is(.label, h2, .lead, .card, .steps > li, .table-wrap, .media-frame, .pill-list, .stats, .faq > details, .config, form.form, .timeline > li, .gallery > figure, .note, .media-video)').forEach((el) => {
+    if (el.classList.contains('reveal') || el.querySelector('.reveal')) return;
+    if (el.parentElement.closest('.reveal, .plano, .config, form, .card, .sticky')) return;
+    el.classList.add('reveal');
+  });
+  $$('.reveal').forEach((el) => {
+    if (reduce || !io) return el.classList.add('is-in');
+    const sib = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    const i = Math.min(sib.indexOf(el), 6);
+    if (i > 0) { el.style.transitionDelay = i * 70 + 'ms'; el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true }); }
+    io.observe(el);
+  });
 
   /* ---------- plano de montaje ---------- */
   const plano = $('#plano');
@@ -145,7 +165,7 @@
     };
     const show = (s) => {
       scene = s; const d = data[s];
-      $$('.plano-tabs [role="tab"]', plano).forEach((b) => b.setAttribute('aria-selected', b.dataset.scene === s));
+      $$('.plano-tabs [role="tab"]', plano).forEach((b) => { b.setAttribute('aria-selected', b.dataset.scene === s); b.tabIndex = b.dataset.scene === s ? 0 : -1; });
       $$('.scene', plano).forEach((g) => g.classList.toggle('is-active', g.dataset.scene === s));
       out('meta').textContent = d.meta; out('title').textContent = d.title;
       out('list').innerHTML = d.items.map((t, i) => `<li data-i="${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('');
@@ -250,21 +270,49 @@
     vid.addEventListener('click', toggle);
   });
 
-  /* ---------- formularios (cotización y aliados) ---------- */
+  /* ---------- formularios (cotización, artistas y aliados) ---------- */
+  const msgFor = (el) => {
+    const v = el.validity;
+    if (v.valueMissing) return el.type === 'checkbox' ? 'Marca esta casilla para continuar.' : el.tagName === 'SELECT' ? 'Elige una opción.' : 'Completa este campo.';
+    if (v.typeMismatch && el.type === 'email') return 'Escribe un correo válido, por ejemplo nombre@correo.com.';
+    if (v.typeMismatch || v.patternMismatch) return 'Revisa el formato de este campo.';
+    return 'Revisa este campo.';
+  };
+  const setError = (el, msg) => {
+    const box = el.closest('.field, .check') || el.parentElement;
+    let err = box.querySelector('.field-error');
+    if (!msg) { el.removeAttribute('aria-invalid'); box.classList.remove('has-error'); if (err) box.removeChild(err); return; }
+    if (!err) { err = document.createElement('p'); err.className = 'field-error'; err.id = 'err-' + (el.id || el.name); box.appendChild(err); }
+    err.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', err.id); box.classList.add('has-error');
+  };
   $$('form[data-quote]').forEach((form) => {
+    const fields = () => $$('input, select, textarea', form).filter((el) => el.willValidate && el.type !== 'hidden');
+    const recheck = (e) => { if (e.target.getAttribute && e.target.getAttribute('aria-invalid')) setError(e.target, e.target.validity.valid ? '' : msgFor(e.target)); };
+    form.addEventListener('input', recheck); form.addEventListener('change', recheck);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!form.reportValidity()) return;
-      const fd = new FormData(form); const st = $('.form-status', form);
+      const st = $('.form-status', form);
+      const all = fields(); const bad = all.filter((el) => !el.validity.valid);
+      all.forEach((el) => setError(el, el.validity.valid ? '' : msgFor(el)));
+      if (bad.length) {
+        if (st) { st.className = 'form-status is-error'; st.textContent = bad.length === 1 ? 'Falta 1 campo por completar.' : 'Faltan ' + bad.length + ' campos por completar.'; }
+        bad[0].focus(); return;
+      }
+      const fd = new FormData(form);
       const fcode = form.dataset.code || 'WR-WEB-FORM';
       fd.set('codigo', code || fcode); fd.set('pagina', location.pathname);
       const skip = ['codigo', 'pagina', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', '_hp'];
       const lines = [form.dataset.intro || 'Hola, quiero cotizar un evento con La Kasa Crea.'];
-      for (const [k, v] of fd.entries()) if (v && !skip.includes(k)) lines.push(`${form.querySelector(`[name="${k}"]`)?.dataset.label || k}: ${v}`);
+      for (const [k, v] of fd.entries()) if (v && !skip.includes(k)) lines.push(((form.querySelector('[name="' + k + '"]') || {}).dataset || {}).label ? form.querySelector('[name="' + k + '"]').dataset.label + ': ' + v : k + ': ' + v);
       track('form_submit', { form: form.id });
       if (form.dataset.endpoint && !fd.get('_hp')) { try { await fetch(form.dataset.endpoint, { method: 'POST', body: fd, mode: 'no-cors' }); } catch {} }
-      if (st) st.textContent = 'Abriendo WhatsApp con tu solicitud…';
-      location.href = waUrl(lines.join('\n'), fcode);
+      const url = waUrl(lines.join('\n'), fcode);
+      if (st) {
+        st.className = 'form-status is-ok'; st.textContent = 'Listo. Abrimos WhatsApp con tu solicitud para que la envíes. ';
+        const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '¿No se abrió? Ábrelo aquí.'; a.dataset.cta = 'form-fallback';
+        st.appendChild(a);
+      }
+      location.href = url;
     });
   });
 })();

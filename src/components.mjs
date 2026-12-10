@@ -136,6 +136,19 @@ export const components = {
     return `<div class="lineup">${ctx.data.artistas.festival2025.map((a) => `<figure class="reveal">${ctx.img(a.img, `${a.nombre} en La Kasa x La Ventana 2025`, { sizes: '(min-width:1200px) 16vw, (min-width:700px) 25vw, 50vw' })}<figcaption>${a.nombre}</figcaption></figure>`).join('')}</div>`;
   },
 
+  // banda fotográfica con frase. arg = "img|alt|Frase con *acento*|línea de apoyo"
+  banda(ctx, arg) {
+    const [name, alt, quote, cite] = (arg || '').split('|');
+    const q = ctx.esc(quote || '').replace(/\*([^*]+)\*/, '<span class="led-solid">$1</span>');
+    return `<section class="photo-band photo-band--sm" aria-label="${ctx.esc((quote || '').replace(/\*/g, ''))}">
+  <div class="pb-img" data-speed="0.14">${ctx.img(name, alt || '', { sizes: '100vw' })}</div>
+  <div class="wrap">
+    <p class="pb-quote reveal">${q}</p>
+    ${cite ? `<p class="pb-cite reveal">${ctx.esc(cite)}</p>` : ''}
+  </div>
+</section>`;
+  },
+
   // galería: arg = lista "img:caption,img:caption"
   galeria(ctx, arg) {
     const items = (arg || 'luces-pista:Producción técnica,dj-cabina:DJ,banda-escenario:Banda en vivo,pista-humo:Pista,show-cueva:Show en espacio natural,festival-tarima:Festival').split(',').map((s) => s.split(':'));
@@ -209,13 +222,13 @@ export const components = {
       ${sel('asistentes', 'Número de asistentes', ['Hasta 50', '50 a 150', '150 a 300', '300 a 800', 'Más de 800'])}
       ${sel('servicio', 'Servicio de interés', ['Booking de artistas', 'Sonido', 'Iluminación', 'Backline', 'Producción integral', 'Otro'])}
       ${sel('presupuesto', 'Presupuesto estimado (opcional)', ['Menos de $3.000.000', '$3.000.000 a $8.000.000', '$8.000.000 a $20.000.000', 'Más de $20.000.000', 'Aún no lo sé'], false)}
-      <div class="field full"><label for="f-descripcion">Cuéntanos tu evento</label><textarea id="f-descripcion" name="descripcion" data-label="Descripción" placeholder="Qué imaginas, horarios, referencias, artistas que te gustan…"></textarea></div>
+      <div class="field full"><label for="f-descripcion">Cuéntanos tu evento <span class="opt-tag">(opcional)</span></label><textarea id="f-descripcion" name="descripcion" data-label="Descripción" placeholder="Qué imaginas, horarios, referencias, artistas que te gustan…"></textarea></div>
       ${sel('origen', '¿Cómo nos conociste?', ['Google', 'Instagram', 'LinkedIn', 'Recomendación de un cliente', 'Un venue o wedding planner', 'Festival La Kasa x La Ventana', 'Otro'])}
       <div class="field" style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp">No llenar</label><input id="f-hp" name="_hp" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="utm_source" data-utm="utm_source"><input type="hidden" name="utm_medium" data-utm="utm_medium"><input type="hidden" name="utm_campaign" data-utm="utm_campaign"><input type="hidden" name="utm_content" data-utm="utm_content">
       <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
         <button class="btn" type="submit"><span class="dot"></span><span>Cotiza tu evento</span></button>
-        <p class="form-note" style="margin:0">Al enviar se abre WhatsApp con tu solicitud y la recibimos también en ${ctx.site.email}.</p>
+        <p class="form-note" style="margin:0">Los campos sin la marca (opcional) son obligatorios. Al enviar se abre WhatsApp con tu solicitud y la recibimos también en ${ctx.site.email}.</p>
         <p class="form-status" role="status"></p>
       </div>
     </form>`;

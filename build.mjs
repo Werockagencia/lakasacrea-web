@@ -37,11 +37,11 @@ export function waLink(code = 'WR-WEB', text) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t)}`;
 }
 export function img(name, alt, opts = {}) {
-  const { sizes = '100vw', cls = '', eager = false } = opts;
+  const { sizes = '100vw', cls = '', eager = false, pos = '' } = opts;
   const big = imgMeta[`${name}-1600.webp`];
   const small = imgMeta[`${name}-800.webp`];
   if (!big) throw new Error('Imagen no encontrada: ' + name);
-  return `<img src="${BASE}assets/img/${name}-1600.webp" srcset="${BASE}assets/img/${name}-800.webp ${small.w}w, ${BASE}assets/img/${name}-1600.webp ${big.w}w" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img src="${BASE}assets/img/${name}-1600.webp" srcset="${BASE}assets/img/${name}-800.webp ${small.w}w, ${BASE}assets/img/${name}-1600.webp ${big.w}w" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${pos ? ` style="object-position:${esc(pos)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 const ctx = { site, data, BASE, waLink, img, esc };
 
@@ -110,11 +110,27 @@ for (const p of pages) {
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: site.prodUrl + c.path })),
   });
   const page = { ...p, prodUrl, schemaExtra: [] };
+  const crumbsHtml = url === '/' ? '' : `<nav class="crumbs wrap" aria-label="Migas de pan"><ol>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${BASE}${c.path.slice(1)}">${esc(c.name)}</a></li>`).join('')}</ol></nav>`;
   let body = render(p.body, page);
+  // Hero fotográfico interior: front matter "hero": { img, alt, pos, credit } (en WP: imagen destacada + campos ACF).
+  // La foto, las migas y el crédito se inyectan en la primera <section class="page-hero">.
+  let crumbsOut = crumbsHtml;
+  if (p.hero && /<section class="page-hero"/.test(body)) {
+    const h = p.hero;
+    body = body.replace(/<section class="page-hero"([^>]*)>/, (_, rest) =>
+      `<section class="page-hero page-hero--photo"${rest}>
+  <div class="ph-media">${img(h.img, h.alt || '', { sizes: '100vw', eager: true, pos: h.pos })}</div>
+  ${crumbsHtml}`);
+    const end = body.indexOf('</section>');
+    body = body.slice(0, end) + (h.credit ? `  <p class="ph-credit wrap"><span>${esc(h.credit)}</span></p>
+` : '') + body.slice(end);
+    // títulos largos (guías): escala menor
+    body = body.replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/, (m, at, inner) => inner.replace(/<[^>]+>/g, '').length > 46 ? (/class="/.test(at) ? m.replace('class="', 'class="h1--long ') : '<h1 class="h1--long"' + at + '>' + inner + '</h1>') : m);
+    crumbsOut = '';
+  }
   for (const s of p.schema || []) schemas.push({ '@context': 'https://schema.org', ...s });
   schemas.push(...page.schemaExtra);
   const ogImage = site.prodUrl + '/assets/img/og-' + (p.og || 'hero-laser') + '.jpg';
-  const crumbsHtml = url === '/' ? '' : `<nav class="crumbs wrap" aria-label="Migas de pan"><ol>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${BASE}${c.path.slice(1)}">${esc(c.name)}</a></li>`).join('')}</ol></nav>`;
   let html = render(layout, page)
     .replace(/{{TITLE}}/g, esc(p.title))
     .replace(/{{DESCRIPTION}}/g, esc(p.description))
@@ -123,7 +139,7 @@ for (const p of pages) {
     .replace('{{ROBOTS}}', PREVIEW || p.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
     .replace('{{BODYCLASS}}', p.bodyClass || '')
     .replace('{{PREVIEWATTR}}', PREVIEW ? ' data-preview="1"' : '')
-    .replace('{{CRUMBS}}', crumbsHtml)
+    .replace('{{CRUMBS}}', crumbsOut)
     .replace('{{JSONLD}}', schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n'))
     .replace('{{CONTENT}}', body);
   if (/\{\{[^}]+\}\}/.test(html)) console.warn('⚠ placeholder sin resolver en', p.path, html.match(/\{\{[^}]+\}\}/)[0]);

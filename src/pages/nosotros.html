@@ -1,6 +1,7 @@
 ---json
 {
   "path": "/nosotros/",
+  "hero": {"img":"estudio-grabacion","alt":"Grupo musical en tarima con la sesión de grabación abierta en un computador","pos":"50% 60%"},
   "title": "Nosotros: productora de eventos en Tabio | La Kasa Crea",
   "description": "Creamos el escenario, conectamos el talento y producimos la experiencia. Conoce a La Kasa Crea, su fundador, su proceso de seis pasos y su base en Tabio.",
   "h1": "Nosotros",
@@ -13,7 +14,6 @@
 }
 ---
 <section class="page-hero">
-  <div class="dots-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="label">Quiénes somos</p>
     <h1 class="led-in">Creamos el escenario. <span class="led-solid">Conectamos el talento.</span> Producimos la experiencia.</h1>
@@ -22,7 +22,6 @@
       <a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="nosotros-hero"><span class="dot"></span><span>Cotiza tu evento</span></a>
       <a class="btn btn--ghost" href="#proceso"><span>Ver cómo trabajamos</span></a>
     </div>
-    <div class="page-hero-media reveal">{{img:estudio-grabacion|Consola y equipos en un estudio de grabación|100vw|eager}}</div>
   </div>
 </section>
 
@@ -50,6 +49,8 @@
   </div>
 </section>
 
+{{component:banda|chaman-terraza|Público en una terraza iluminada durante un evento|El talento correcto. *La producción perfecta.*|Booking artístico y producción técnica con un solo equipo.}}
+
 <section class="section section--alt" id="proceso">
   <div class="wrap">
     <div class="sec-head sec-head--split">
@@ -67,7 +68,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--bone">
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div><p class="label">Lo que podemos comprobar</p><h2 class="led-in">Hechos, <span class="led-solid">no adjetivos.</span></h2></div>
