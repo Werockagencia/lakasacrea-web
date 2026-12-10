@@ -133,7 +133,12 @@
     matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
   }
   const here = location.pathname;
-  $$('#nav a').forEach((a) => { const p = new URL(a.href).pathname; if ((p !== BASE && here.startsWith(p)) || (p === BASE && here === BASE)) a.setAttribute('aria-current', 'page'); });
+  $$('#nav li a').forEach((a) => {
+    const p = new URL(a.href).pathname;
+    const kids = (a.dataset.section || '').split(' ').filter(Boolean).map((k) => BASE + k);
+    if (here === p) a.setAttribute('aria-current', 'page');
+    else if (p !== BASE && (here.startsWith(p) || kids.some((k) => here.startsWith(k)))) a.setAttribute('aria-current', 'true');
+  });
 
   /* ---------- aparición suave ---------- */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;

@@ -5,12 +5,16 @@
 - Líneas: booking y curaduría artística (DJs, solistas, dúos, tríos, bandas; tropical, salsa, son cubano, rock, pop, vallenato; shows especiales); producción técnica (sonido, iluminación, backline, video, tarimas, streaming, sonido directo); alquiler de equipos.
 - Paquetes: Kasa Técnica Esencial, Kasa DJ Experience, Kasa Live Experience, Kasa Producción Integral. Precios a la medida según fecha, lugar, aforo, artistas y rider.
 - Segmentos: bodas, eventos corporativos y agencias, festivales y cultura, venues.
+- Públicos: personas que organizan un evento o quieren contratar un artista; artistas que quieren registrarse (acompañamiento técnico y promocional); profesionales del sector (wedding planners, venues, hoteles, agencias).
 - Cobertura: Bogotá, Chía, Cajicá, Tabio, Tenjo, Sopó, La Calera, Cota, Zipaquirá y Cundinamarca.
 - Contacto: WhatsApp +57 316 873 2945 · contacto@lakasacrea.com
 
 ## Páginas
 - [Inicio](https://lakasacrea.com/)
-- [Booking de artistas](https://lakasacrea.com/booking-artistas/)
+- [Artistas: contratar o registrarse como artista](https://lakasacrea.com/artistas/)
+- [Contratar artistas (booking)](https://lakasacrea.com/booking-artistas/)
+- [Producción de eventos](https://lakasacrea.com/produccion-de-eventos/)
+- [Para profesionales: planners, venues, hoteles y agencias](https://lakasacrea.com/profesionales/)
 - [Producción técnica](https://lakasacrea.com/produccion-tecnica/)
 - [Alquiler de equipos](https://lakasacrea.com/alquiler/)
 - [Paquetes](https://lakasacrea.com/paquetes/)
@@ -22,5 +26,10 @@
 - [Precio de la música para bodas en Bogotá](https://lakasacrea.com/guias/precio-musica-boda-bogota/)
 - [Precio de pantallas LED en Bogotá](https://lakasacrea.com/guias/precio-pantalla-led-bogota/)
 - [Cómo elegir productora de eventos en Bogotá](https://lakasacrea.com/guias/como-elegir-productora-eventos-bogota/)
+- [La Kasa: quiénes somos](https://lakasacrea.com/nosotros/)
+- [Cotiza tu evento (cotizador paso a paso)](https://lakasacrea.com/cotiza/)
+- [Artistas: contratar o inscribirse](https://lakasacrea.com/artistas/)
+- [Producción de eventos](https://lakasacrea.com/produccion-de-eventos/)
+- [Para profesionales: planners, venues, hoteles y agencias](https://lakasacrea.com/profesionales/)
 - [Contacto](https://lakasacrea.com/contacto/)
 - [Preguntas frecuentes](https://lakasacrea.com/preguntas-frecuentes/)

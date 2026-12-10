@@ -1,0 +1,333 @@
+<!-- Cotizador inteligente "Cotiza tu evento". Autocontenido: trae su CSS y su JS.
+     En WordPress: template part + assets encolados solo donde se use.
+     Formatos, géneros y rangos de invitados salen de src/data/artistas.json → filtros (mantener sincronizados).
+     data-endpoint: URL /exec del Apps Script de leads (mismo de integraciones/apps-script-leads.gs). -->
+<link rel="stylesheet" href="{{base}}assets/css/cotizador.css">
+<div class="cz" id="cotizador" data-wa="{{site.whatsapp}}" data-base="{{base}}" data-endpoint="" data-code="WR-WEB-COTIZA">
+  <noscript><p class="cz-noscript">Para usar el cotizador necesitas activar JavaScript. También puedes <a href="{{wa:WR-WEB-COTIZA}}">escribirnos por WhatsApp</a> y te ayudamos de una vez.</p></noscript>
+
+  <div class="cz-top">
+    <div class="cz-top-row">
+      <p class="cz-count" id="cz-count"><b>Paso 1 de 6</b><span>¿Quién eres?</span></p>
+      <button type="button" class="cz-reset" id="cz-reset" hidden>Empezar de nuevo</button>
+    </div>
+    <div class="cz-progress" role="progressbar" aria-labelledby="cz-count" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span></span></div>
+  </div>
+
+  <div class="cz-grid">
+    <form class="cz-main" id="cz-form" novalidate autocomplete="on">
+
+      <!-- 1 · QUIÉN -->
+      <section class="cz-step is-active" data-step="quien" aria-labelledby="cz-h-quien">
+        <h3 class="cz-h" id="cz-h-quien" tabindex="-1">¿Quién <em>eres?</em></h3>
+        <p class="cz-sub">Así te hacemos solo las preguntas que te sirven. Son menos de dos minutos.</p>
+        <div class="cz-opts cz-opts--2" role="radiogroup" aria-labelledby="cz-h-quien" data-group="quien">
+          <label class="cz-opt"><input type="radio" name="quien" value="Voy a hacer un evento" data-k="persona">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg>
+            <span class="cz-opt-t">Voy a hacer un evento</span><span class="cz-opt-d">Boda, cumpleaños, aniversario o una fiesta con mi gente.</span></label>
+          <label class="cz-opt"><input type="radio" name="quien" value="Soy empresa o agencia" data-k="empresa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l9-4v22M14 13h13v14M5 27h22M9 12v.01M9 17v.01M9 22v.01M19 18v.01M23 18v.01M19 23v.01M23 23v.01"/></svg>
+            <span class="cz-opt-t">Soy empresa o agencia</span><span class="cz-opt-d">Lanzamientos, convenciones, fiestas de fin de año o eventos de marca.</span></label>
+          <label class="cz-opt"><input type="radio" name="quien" value="Soy wedding planner, venue u hotel" data-k="planner">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v18H6zM6 13h20M11 5v6M21 5v6M11 19l3 3 7-6"/></svg>
+            <span class="cz-opt-t">Soy wedding planner, venue u hotel</span><span class="cz-opt-d">Necesito un aliado de música y técnica para mis clientes o mi lugar.</span></label>
+          <label class="cz-opt cz-opt--alt"><input type="radio" name="quien" value="Soy artista y quiero ser parte" data-k="artista">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24V8l14-3v16M12 24a4 4 0 1 1-4-4 4 4 0 0 1 4 4zM26 21a4 4 0 1 1-4-4 4 4 0 0 1 4 4z"/></svg>
+            <span class="cz-opt-t">Soy artista y quiero ser parte</span><span class="cz-opt-d">Tengo un proyecto musical y quiero tocar en los eventos de La Kasa.</span></label>
+        </div>
+      </section>
+
+      <!-- 2 · QUÉ -->
+      <section class="cz-step" data-step="evento" aria-labelledby="cz-h-evento">
+        <h3 class="cz-h" id="cz-h-evento" tabindex="-1">¿Qué vas a <em>celebrar?</em></h3>
+        <p class="cz-sub">Elige lo que más se parezca. Si no encaja en ninguna, usa "Otro" y nos cuentas al final.</p>
+        <div class="cz-opts cz-opts--3" role="radiogroup" aria-labelledby="cz-h-evento" data-group="evento">
+          <label class="cz-opt"><input type="radio" name="evento" value="Boda" data-k="boda">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M13 8l3-4 3 4-3 3z"/></svg>
+            <span class="cz-opt-t">Boda</span><span class="cz-opt-d">Ceremonia, cóctel, cena y pista.</span></label>
+          <label class="cz-opt"><input type="radio" name="evento" value="Fiesta o celebración privada" data-k="fiesta">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l6-16 10 10zM18 6v3M24 8l-2 2M27 14h-3M14 5l1 2M26 20l-2-1"/></svg>
+            <span class="cz-opt-t">Fiesta o celebración privada</span><span class="cz-opt-d">Cumpleaños, aniversarios, grados, quince años.</span></label>
+          <label class="cz-opt"><input type="radio" name="evento" value="Evento de empresa" data-k="empresa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h24v14H4zM16 21v5M10 27h12M9 16l4-4 4 3 6-5"/></svg>
+            <span class="cz-opt-t">Evento de empresa</span><span class="cz-opt-d">Lanzamiento, convención, fiesta de fin de año.</span></label>
+          <label class="cz-opt"><input type="radio" name="evento" value="Festival o concierto" data-k="festival">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M7 26V12l9-6 9 6v14M11 26v-7h10v7M16 6V3"/></svg>
+            <span class="cz-opt-t">Festival o concierto</span><span class="cz-opt-d">Público amplio, tarima y varios artistas.</span></label>
+          <label class="cz-opt"><input type="radio" name="evento" value="Programación para mi venue u hotel" data-k="venue">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V11l11-6 11 6v16M5 27h22M13 27v-8h6v8M11 14h.01M16 14h.01M21 14h.01"/></svg>
+            <span class="cz-opt-t">Programación para mi venue u hotel</span><span class="cz-opt-d">Música en vivo o DJ de forma recurrente.</span></label>
+          <label class="cz-opt"><input type="radio" name="evento" value="Otro tipo de evento" data-k="otro">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="24" cy="16" r="2"/></svg>
+            <span class="cz-opt-t">Otro</span><span class="cz-opt-d">Evento cultural, feria, activación o algo distinto.</span></label>
+        </div>
+      </section>
+
+      <!-- 3 · CUÁNDO, DÓNDE, CUÁNTOS -->
+      <section class="cz-step" data-step="detalles" aria-labelledby="cz-h-detalles">
+        <h3 class="cz-h" id="cz-h-detalles" tabindex="-1">¿Cuándo, dónde y <em>cuántos?</em></h3>
+        <p class="cz-sub">Con datos aproximados nos basta. Si algo no lo sabes todavía, déjalo así.</p>
+
+        <div class="cz-block">
+          <div class="cz-row2">
+            <div class="cz-field">
+              <label for="cz-fecha">Fecha del evento</label>
+              <input type="date" id="cz-fecha" name="fecha">
+            </div>
+            <label class="cz-check cz-check--inline"><input type="checkbox" name="fecha_nd" value="Aún no tengo fecha"><span>Aún no sé la fecha</span></label>
+          </div>
+        </div>
+
+        <fieldset class="cz-block" data-group="lugar">
+          <legend>¿Dónde será?</legend>
+          <div class="cz-chips">
+            <label class="cz-chip"><input type="radio" name="lugar" value="Bogotá"><span>Bogotá</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Chía"><span>Chía</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Cajicá"><span>Cajicá</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Tabio"><span>Tabio</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Tenjo"><span>Tenjo</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Sopó"><span>Sopó</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="La Calera"><span>La Calera</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Cota"><span>Cota</span></label>
+            <label class="cz-chip"><input type="radio" name="lugar" value="Otro lugar" data-k="otro"><span>Otro</span></label>
+          </div>
+          <div class="cz-field cz-field--tight">
+            <label for="cz-lugar-detalle" id="cz-lugar-detalle-l">Nombre del lugar o zona <span class="cz-optional">(opcional)</span></label>
+            <input type="text" id="cz-lugar-detalle" name="lugar_detalle" placeholder="Ej: una hacienda vía Tabio, un salón en el norte" autocomplete="off">
+          </div>
+        </fieldset>
+
+        <fieldset class="cz-block" data-group="invitados">
+          <legend>¿Cuántas personas esperas?</legend>
+          <div class="cz-chips">
+            <label class="cz-chip"><input type="radio" name="invitados" value="Hasta 50" data-k="0"><span>Hasta 50</span></label>
+            <label class="cz-chip"><input type="radio" name="invitados" value="50 a 150" data-k="1"><span>50 a 150</span></label>
+            <label class="cz-chip"><input type="radio" name="invitados" value="150 a 300" data-k="2"><span>150 a 300</span></label>
+            <label class="cz-chip"><input type="radio" name="invitados" value="300 a 800" data-k="3"><span>300 a 800</span></label>
+            <label class="cz-chip"><input type="radio" name="invitados" value="Más de 800" data-k="4"><span>Más de 800</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cz-block" data-group="espacio">
+          <legend>¿Cómo es el espacio? <span class="cz-optional">(opcional)</span></legend>
+          <div class="cz-chips">
+            <label class="cz-chip"><input type="radio" name="espacio" value="Salón" data-k="salon"><span>Salón</span></label>
+            <label class="cz-chip"><input type="radio" name="espacio" value="Hacienda o finca" data-k="finca"><span>Hacienda o finca</span></label>
+            <label class="cz-chip"><input type="radio" name="espacio" value="Aire libre" data-k="aire"><span>Aire libre</span></label>
+            <label class="cz-chip"><input type="radio" name="espacio" value="Hotel o restaurante" data-k="hotel"><span>Hotel o restaurante</span></label>
+            <label class="cz-chip"><input type="radio" name="espacio" value="Aún no sé" data-k="nose"><span>Aún no sé</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cz-block" data-group="horario">
+          <legend>¿En qué horario? <span class="cz-optional">(opcional)</span></legend>
+          <div class="cz-chips">
+            <label class="cz-chip"><input type="radio" name="horario" value="De día"><span>De día</span></label>
+            <label class="cz-chip"><input type="radio" name="horario" value="Tarde y noche"><span>Tarde y noche</span></label>
+            <label class="cz-chip"><input type="radio" name="horario" value="Solo de noche"><span>Solo de noche</span></label>
+            <label class="cz-chip"><input type="radio" name="horario" value="Todo el día"><span>Todo el día</span></label>
+            <label class="cz-chip"><input type="radio" name="horario" value="Aún no sé"><span>Aún no sé</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- 4 · QUÉ NECESITAS -->
+      <section class="cz-step" data-step="necesidades" aria-labelledby="cz-h-necesidades">
+        <h3 class="cz-h" id="cz-h-necesidades" tabindex="-1">¿Qué <em>necesitas?</em></h3>
+        <p class="cz-sub">Marca todo lo que aplique. Si no tienes claro lo técnico, elige "Producción completa" y nosotros lo resolvemos.</p>
+
+        <fieldset class="cz-block" data-group="musica">
+          <legend>La música</legend>
+          <div class="cz-opts cz-opts--3 cz-opts--sm">
+            <label class="cz-opt"><input type="checkbox" name="musica" value="Artista o banda en vivo" data-k="live">
+              <span class="cz-opt-t">Artista o banda en vivo</span><span class="cz-opt-d">Solistas, dúos, tríos o grupos.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="musica" value="DJ" data-k="dj">
+              <span class="cz-opt-t">DJ</span><span class="cz-opt-d">Para el cóctel, la cena y la pista.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="musica" value="No sé, recomiéndenme" data-k="rec">
+              <span class="cz-opt-t">No sé, recomiéndenme</span><span class="cz-opt-d">Te proponemos opciones según tu evento.</span></label>
+          </div>
+          <div class="cz-more" id="cz-musica-mas" hidden>
+            <p class="cz-legend2" id="cz-l-formatos">¿Algún formato en mente? <span class="cz-optional">(opcional)</span></p>
+            <div class="cz-chips cz-chips--sm" role="group" aria-labelledby="cz-l-formatos">
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="DJs"><span>DJs</span></label>
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="Selectores"><span>Selectores</span></label>
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="Solistas"><span>Solistas</span></label>
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="Dúos"><span>Dúos</span></label>
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="Tríos"><span>Tríos</span></label>
+              <label class="cz-chip"><input type="checkbox" name="formatos" value="Grupos musicales"><span>Grupos musicales</span></label>
+            </div>
+            <p class="cz-legend2" id="cz-l-generos">¿Qué música te gusta para ese día? <span class="cz-optional">(opcional)</span></p>
+            <div class="cz-chips cz-chips--sm" role="group" aria-labelledby="cz-l-generos">
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Crossover"><span>Crossover</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Electrónica"><span>Electrónica</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Salsa"><span>Salsa</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Son cubano"><span>Son cubano</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Rock"><span>Rock</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Pop"><span>Pop</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Tropical"><span>Tropical</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Vallenato"><span>Vallenato</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Folklore"><span>Folklore</span></label>
+              <label class="cz-chip"><input type="checkbox" name="generos" value="Músicas del mundo"><span>Músicas del mundo</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="cz-block" data-group="tecnica">
+          <legend>La parte técnica</legend>
+          <label class="cz-opt cz-opt--wide cz-opt--integral"><input type="checkbox" name="integral" value="Producción completa" data-k="integral">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></svg>
+            <span class="cz-opt-t">Producción completa: encárguense de todo</span><span class="cz-opt-d">Definimos contigo sonido, luces, tarima y lo que haga falta según el lugar y la música.</span></label>
+          <p class="cz-or" id="cz-l-tecnica">O elige solo lo que necesitas</p>
+          <div class="cz-opts cz-opts--3 cz-opts--sm" role="group" aria-labelledby="cz-l-tecnica" id="cz-tecnica-opts">
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Sonido" data-k="sonido">
+              <span class="cz-opt-t">Sonido</span><span class="cz-opt-d">Parlantes, micrófonos y un técnico que lo opera.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Iluminación" data-k="luces">
+              <span class="cz-opt-t">Iluminación</span><span class="cz-opt-d">Luces de ambiente, de pista o de escenario.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Pantallas y video" data-k="video">
+              <span class="cz-opt-t">Pantallas y video</span><span class="cz-opt-d">Pantalla LED o proyección para presentaciones y visuales.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Tarima" data-k="tarima">
+              <span class="cz-opt-t">Tarima</span><span class="cz-opt-d">El escenario para el show o los presentadores.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Backline (instrumentos y amplificadores)" data-k="backline">
+              <span class="cz-opt-t">Backline</span><span class="cz-opt-d">Los instrumentos y amplificadores que usan los músicos: batería, teclado, amplificadores.</span></label>
+            <label class="cz-opt"><input type="checkbox" name="tecnica" value="Streaming o grabación" data-k="streaming">
+              <span class="cz-opt-t">Streaming o grabación</span><span class="cz-opt-d">Transmisión en vivo o registro del evento.</span></label>
+          </div>
+        </fieldset>
+        <p class="cz-error cz-error--step" id="cz-err-necesidades" role="alert" hidden></p>
+      </section>
+
+      <!-- 5 · MONTAJE -->
+      <section class="cz-step" data-step="montaje" aria-labelledby="cz-h-montaje">
+        <h3 class="cz-h" id="cz-h-montaje" tabindex="-1">Tu <em>montaje</em></h3>
+        <p class="cz-sub">Así se vería tu evento desde arriba con lo que nos contaste. Prende y apaga elementos para ver cómo cambia.</p>
+
+        <div class="cz-toggles" role="group" aria-label="Ajusta tu montaje">
+          <button type="button" class="cz-tg" data-tg="musica:dj" aria-pressed="false">DJ</button>
+          <button type="button" class="cz-tg" data-tg="musica:live" aria-pressed="false">Música en vivo</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:sonido" aria-pressed="false">Sonido</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:luces" aria-pressed="false">Luces</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:video" aria-pressed="false">Pantallas</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:tarima" aria-pressed="false">Tarima</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:backline" aria-pressed="false">Instrumentos (backline)</button>
+          <button type="button" class="cz-tg" data-tg="tecnica:streaming" aria-pressed="false">Streaming</button>
+          <button type="button" class="cz-tg cz-tg--all" data-tg="integral:integral" aria-pressed="false">Producción completa</button>
+        </div>
+
+        <div class="cz-plano" id="cz-plano">
+          <div class="cz-plano-head"><b>Plano de montaje · vista superior</b><b>La Kasa Crea · Esc. referencial</b></div>
+          <div class="cz-plano-body">
+            <div class="cz-plano-svg">
+              <div data-out="svg"></div>
+              <div class="cz-plano-tip" aria-hidden="true"></div>
+            </div>
+            <div class="cz-plano-side">
+              <span class="cz-plano-meta" data-out="meta"></span>
+              <p class="cz-plano-title" data-out="title"></p>
+              <p class="cz-plano-lbl">Esto es lo que llevaríamos</p>
+              <ol data-out="list"></ol>
+            </div>
+          </div>
+          <div class="cz-plano-foot"><span>Pasa el cursor por cada elemento</span><span>El montaje final se diseña según tu lugar</span></div>
+        </div>
+
+        <div class="cz-pkg" id="cz-pkg">
+          <div>
+            <p class="cz-pkg-lbl">Tu punto de partida</p>
+            <p class="cz-pkg-name" data-out="pkg-name"></p>
+            <p class="cz-pkg-desc" data-out="pkg-desc"></p>
+          </div>
+          <div class="cz-pkg-side">
+            <a class="cz-link" data-out="pkg-link" href="{{base}}paquetes/" target="_blank" rel="noopener">Ver qué incluye el paquete<span class="sr-only"> (se abre en otra pestaña)</span></a>
+            <p class="cz-pkg-note">Es una sugerencia para arrancar. La propuesta final y su valor se ajustan a tu fecha, tu lugar y tu música.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · DATOS -->
+      <section class="cz-step" data-step="contacto" aria-labelledby="cz-h-contacto">
+        <h3 class="cz-h" id="cz-h-contacto" tabindex="-1">Tus <em>datos</em></h3>
+        <p class="cz-sub">Último paso. Al enviar se abre WhatsApp con el resumen listo para que nos lo mandes.</p>
+        <div class="cz-fields">
+          <div class="cz-field"><label for="cz-nombre">Tu nombre</label><input type="text" id="cz-nombre" name="nombre" required autocomplete="name"></div>
+          <div class="cz-field"><label for="cz-whatsapp">WhatsApp</label><input type="tel" id="cz-whatsapp" name="whatsapp" required autocomplete="tel" inputmode="tel" placeholder="Ej: 300 123 4567"></div>
+          <div class="cz-field"><label for="cz-correo">Correo <span class="cz-optional">(opcional)</span></label><input type="email" id="cz-correo" name="correo" autocomplete="email"></div>
+          <div class="cz-field"><label for="cz-empresa"><span data-out="empresa-label">Empresa</span> <span class="cz-optional">(opcional)</span></label><input type="text" id="cz-empresa" name="empresa" autocomplete="organization"></div>
+          <div class="cz-field"><label for="cz-presupuesto">Presupuesto estimado <span class="cz-optional">(opcional)</span></label>
+            <select id="cz-presupuesto" name="presupuesto"><option value="">Prefiero no decirlo todavía</option><option>Menos de $3.000.000</option><option>$3.000.000 a $8.000.000</option><option>$8.000.000 a $20.000.000</option><option>Más de $20.000.000</option><option>Aún no lo sé</option></select></div>
+          <div class="cz-field"><label for="cz-origen">¿Cómo nos conociste? <span class="cz-optional">(opcional)</span></label>
+            <select id="cz-origen" name="origen"><option value="">Elige una opción</option><option>Google</option><option>Instagram</option><option>LinkedIn</option><option>Recomendación de un cliente</option><option>Un venue o wedding planner</option><option>Festival La Kasa x La Ventana</option><option>Otro</option></select></div>
+          <div class="cz-field cz-full"><label for="cz-comentarios">¿Algo más que debamos saber? <span class="cz-optional">(opcional)</span></label><textarea id="cz-comentarios" name="comentarios" rows="3" placeholder="Lo que imaginas, artistas que te gustan, horarios, dudas…"></textarea></div>
+          <div class="cz-hp" aria-hidden="true"><label for="cz-hp">No llenar</label><input id="cz-hp" name="_hp" tabindex="-1" autocomplete="off"></div>
+          <label class="cz-check cz-full"><input type="checkbox" name="consentimiento" value="Sí" required><span>Autorizo a La Kasa Crea a usar estos datos para contactarme sobre mi cotización.</span></label>
+        </div>
+      </section>
+
+      <!-- ARTISTA -->
+      <section class="cz-step" data-step="artista" aria-labelledby="cz-h-artista">
+        <h3 class="cz-h" id="cz-h-artista" tabindex="-1">Cuéntanos de tu <em>proyecto</em></h3>
+        <p class="cz-sub">Revisamos cada perfil y te escribimos cuando haya un evento que encaje con tu música.</p>
+        <ul class="cz-value">
+          <li><b>Booking</b><span>Te conectamos con bodas, eventos de empresa, festivales y venues que buscan tu formato.</span></li>
+          <li><b>Acompañamiento técnico</b><span>Revisamos tu rider (la lista de lo que necesitas para tocar) y resolvemos sonido y backline (instrumentos y amplificadores).</span></li>
+          <li><b>Apoyo promocional</b><span>Contenido y difusión para dar a conocer tu proyecto.</span></li>
+        </ul>
+        <div class="cz-fields">
+          <div class="cz-field"><label for="cz-a-nombre">Nombre artístico</label><input type="text" id="cz-a-nombre" name="a_nombre" required></div>
+          <div class="cz-field"><label for="cz-a-formato">Formato</label>
+            <select id="cz-a-formato" name="a_formato" required><option value="">Elige una opción</option><option>DJ</option><option>Selector o selectora</option><option>Solista</option><option>Dúo</option><option>Trío</option><option>Grupo musical</option><option>Show especial</option></select></div>
+          <div class="cz-field"><label for="cz-a-generos">Géneros</label><input type="text" id="cz-a-generos" name="a_generos" required placeholder="Ej: son cubano, salsa, bolero"></div>
+          <div class="cz-field"><label for="cz-a-ciudad">Ciudad</label><input type="text" id="cz-a-ciudad" name="a_ciudad" required autocomplete="address-level2"></div>
+          <div class="cz-field cz-full"><label for="cz-a-links">Links a tu música y video</label><input type="text" id="cz-a-links" name="a_links" required placeholder="Instagram, YouTube, Spotify, SoundCloud"></div>
+          <div class="cz-field"><label for="cz-a-contacto">Persona de contacto <span class="cz-optional">(opcional)</span></label><input type="text" id="cz-a-contacto" name="a_contacto" autocomplete="name"></div>
+          <div class="cz-field"><label for="cz-a-whatsapp">WhatsApp</label><input type="tel" id="cz-a-whatsapp" name="a_whatsapp" required autocomplete="tel" inputmode="tel" placeholder="Ej: 300 123 4567"></div>
+          <div class="cz-field cz-full"><label for="cz-a-desc">Cuéntanos más <span class="cz-optional">(opcional)</span></label><textarea id="cz-a-desc" name="a_desc" rows="3" placeholder="Trayectoria, dónde has tocado, cuántos integrantes, si ya tienes rider"></textarea></div>
+          <label class="cz-check cz-full"><input type="checkbox" name="a_consentimiento" value="Sí" required><span>Autorizo a La Kasa Crea a usar estos datos para contactarme sobre oportunidades de booking.</span></label>
+          <p class="cz-fine cz-full">Enviar tu perfil no garantiza contratación ni exclusividad.</p>
+        </div>
+      </section>
+
+      <!-- ÉXITO -->
+      <section class="cz-step cz-done" data-step="listo" aria-labelledby="cz-h-listo">
+        <svg class="cz-done-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg>
+        <h3 class="cz-h" id="cz-h-listo" tabindex="-1">Listo, <em data-out="done-name">ya casi</em></h3>
+        <p class="cz-sub" data-out="done-sub">Abrimos WhatsApp con tu resumen. Solo falta que oprimas enviar en el chat.</p>
+        <p class="cz-done-actions">
+          <a class="btn" data-out="done-wa" href="{{wa:WR-WEB-COTIZA}}" target="_blank" rel="noopener" data-cta="cotizador-fallback"><span>Abrir WhatsApp de nuevo</span></a>
+          <button type="button" class="cz-btn-ghost" id="cz-copy">Copiar mi resumen</button>
+        </p>
+        <ol class="cz-next">
+          <li><b>Recibimos tu mensaje</b><span>Llega con todo lo que nos contaste, así no tienes que repetirlo.</span></li>
+          <li><b data-out="next-2t">Revisamos tu fecha y tu lugar</b><span data-out="next-2d">Confirmamos disponibilidad de artistas y equipos para ese día.</span></li>
+          <li><b data-out="next-3t">Te respondemos con una propuesta</b><span data-out="next-3d">Ajustada a tu evento, por el mismo chat de WhatsApp.</span></li>
+        </ol>
+        <p class="cz-done-foot"><button type="button" class="cz-linkbtn" id="cz-edit">Corregir mis respuestas</button><button type="button" class="cz-linkbtn" id="cz-again">Empezar otra cotización</button></p>
+      </section>
+    </form>
+
+    <div class="cz-bar" id="cz-bar">
+      <button type="button" class="cz-bar-sum" id="cz-sum-toggle" aria-expanded="false" aria-controls="cz-sheet" aria-haspopup="dialog">
+        <span class="cz-bar-sum-t">Tu resumen</span><span class="cz-bar-sum-d" data-out="sum-line">Aún sin respuestas</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>
+      </button>
+      <div class="cz-nav">
+        <button type="button" class="cz-btn-ghost" id="cz-back" hidden>Atrás</button>
+        <p class="cz-status" id="cz-status" role="alert"></p>
+        <button type="button" class="btn" id="cz-next"><span>Continuar</span></button>
+      </div>
+    </div>
+
+    <aside class="cz-side" id="cz-side" aria-labelledby="cz-side-h">
+      <div class="cz-brief">
+        <div class="cz-brief-head"><b id="cz-side-h" data-out="side-h">Tu evento hasta ahora</b><button type="button" class="cz-side-close" id="cz-side-close" aria-label="Cerrar resumen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+        <div class="cz-brief-mini" data-out="mini" aria-hidden="true"></div>
+        <dl class="cz-brief-list" data-out="brief"></dl>
+        <p class="cz-brief-empty" data-out="brief-empty">Aquí vas a ver tus respuestas a medida que avanzas.</p>
+        <p class="cz-brief-foot">Cotizar no te compromete a nada.</p>
+      </div>
+      <p class="cz-help">¿Prefieres hablar con alguien? <a data-out="help-wa" href="{{wa:WR-WEB-COTIZA}}" target="_blank" rel="noopener" data-cta="cotizador-ayuda">Escríbenos por WhatsApp</a></p>
+    </aside>
+  </div>
+  <dialog class="cz-sheet" id="cz-sheet" aria-labelledby="cz-side-h"></dialog>
+  <p class="sr-only" id="cz-live" aria-live="polite"></p>
+</div>
+<script src="{{base}}assets/js/cotizador.js" defer></script>

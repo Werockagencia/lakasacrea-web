@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/lakasacrea-web/assets/css/main.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-line>span{transform:none!important}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","EntertainmentBusiness"],"@id":"https://lakasacrea.com/#negocio","name":"La Kasa Crea","slogan":"El talento correcto. La producción perfecta.","description":"Booking de artistas, producción técnica (sonido, iluminación, backline, video, tarimas) y alquiler de equipos para eventos en Bogotá y Cundinamarca.","url":"https://lakasacrea.com/","logo":"https://lakasacrea.com/assets/img/icon-512.png","image":"https://lakasacrea.com/assets/img/og-hero-laser.jpg","telephone":"+573168732945","email":"contacto@lakasacrea.com","foundingDate":"2013","founder":{"@type":"Person","name":"Juan Esteban Forero R","jobTitle":"CEO y fundador"},"address":{"@type":"PostalAddress","addressLocality":"Tabio","addressRegion":"Cundinamarca","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Bogotá"},{"@type":"City","name":"Chía"},{"@type":"City","name":"Cajicá"},{"@type":"City","name":"Tabio"},{"@type":"City","name":"Tenjo"},{"@type":"City","name":"Sopó"},{"@type":"City","name":"La Calera"},{"@type":"City","name":"Cota"},{"@type":"City","name":"Zipaquirá"},{"@type":"City","name":"Guasca"},{"@type":"City","name":"Subachoque"},{"@type":"City","name":"Funza"},{"@type":"City","name":"Mosquera"},{"@type":"City","name":"Madrid"}],"sameAs":["https://www.instagram.com/lakasacrea/","https://www.facebook.com/lakasacrea","https://www.youtube.com/@lakasacrea","https://www.instagram.com/lakasaxlaventana/"],"priceRange":"$"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lakasacrea.com/"},{"@type":"ListItem","position":2,"name":"Booking de artistas","item":"https://lakasacrea.com/booking-artistas/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lakasacrea.com/"},{"@type":"ListItem","position":2,"name":"Artistas","item":"https://lakasacrea.com/artistas/"},{"@type":"ListItem","position":3,"name":"Contratar artistas","item":"https://lakasacrea.com/booking-artistas/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Booking de artistas y curaduría musical","serviceType":"Booking de artistas","provider":{"@id":"https://lakasacrea.com/#negocio"},"areaServed":"Bogotá y Cundinamarca","description":"Conectamos y encontramos el artista que tu evento necesita: DJs, selectores, solistas, dúos, tríos, grupos musicales y shows especiales."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Roster de artistas La Kasa Crea","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MusicGroup","name":"Grupo Aché","genre":"Son cubano, bolero y música tradicional del Caribe","description":"La esencia y el sabor de la música cubana. Fundado en el año 2000 por Frank Guerrero, músico nacido en La Habana.","url":"https://lakasacrea.com/booking-artistas/grupo-ache/"}},{"@type":"ListItem","position":2,"item":{"@type":"Person","name":"Da Get Up","genre":"House, deep house e indie electrónico","description":"Productor, DJ y live act colombiano. House e indie electrónico con voz propia, gira por Europa en 2022 y presencia en el cartel de La Kasa x La Ventana 2025."}},{"@type":"ListItem","position":3,"item":{"@type":"Person","name":"Sr Moon","description":"DJ y selector del cartel de La Kasa x La Ventana 2025."}},{"@type":"ListItem","position":4,"item":{"@type":"Person","name":"La Pola","description":"DJ y selectora del cartel de La Kasa x La Ventana 2025."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo funciona el booking de artistas?","acceptedAnswer":{"@type":"Answer","text":"En cuatro pasos: recibimos tu brief (evento, público, estilo y presupuesto), te proponemos artistas y confirmamos disponibilidad, revisamos condiciones y rider técnico, y acompañamos la presentación el día del evento."}},{"@type":"Question","name":"¿Qué tipo de artistas tienen?","acceptedAnswer":{"@type":"Answer","text":"DJs; solistas, dúos, tríos y bandas; géneros tropical, salsa, son cubano, rock, pop y vallenato; shows especiales e instrumentales; y programación musical para venues, hoteles y espacios culturales."}},{"@type":"Question","name":"¿Qué es un rider técnico?","acceptedAnswer":{"@type":"Answer","text":"Es el documento donde el artista detalla lo que necesita para tocar: sonido, monitores, instrumentos (backline), iluminación, camerino y tiempos de prueba. Nosotros lo revisamos y resolvemos la parte técnica para que tú no tengas que hacerlo."}}]}</script>
@@ -46,18 +46,18 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
+      <!-- data-section: rutas hijas que también marcan el ítem como activo (en WP: ancestros de la página) -->
       <ul>
         <li><a href="/lakasacrea-web/">Inicio</a></li>
-        <li><a href="/lakasacrea-web/booking-artistas/">Booking de artistas</a></li>
-        <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
-        <li><a href="/lakasacrea-web/paquetes/">Paquetes</a></li>
-        <li><a href="/lakasacrea-web/experiencias/">Experiencias</a></li>
-        <li><a href="/lakasacrea-web/nosotros/">Nosotros</a></li>
+        <li><a href="/lakasacrea-web/artistas/" data-section="booking-artistas/">Artistas</a></li>
+        <li><a href="/lakasacrea-web/produccion-de-eventos/" data-section="bodas/ eventos-corporativos/ festivales-y-cultura/ venues/ produccion-tecnica/ alquiler/ paquetes/ eventos-en/ otros-servicios/">Producción de eventos</a></li>
+        <li><a href="/lakasacrea-web/profesionales/">Para profesionales</a></li>
+        <li><a href="/lakasacrea-web/nosotros/" data-section="experiencias/ red-de-aliados/ guias/ preguntas-frecuentes/">La Kasa</a></li>
         <li><a href="/lakasacrea-web/contacto/">Contacto</a></li>
       </ul>
-      <div class="nav-mobile-cta"><a class="btn" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
+      <div class="nav-mobile-cta"><a class="btn" href="/lakasacrea-web/cotiza/" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
     </nav>
-    <a class="btn btn--sm header-cta" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
+    <a class="btn btn--sm header-cta" href="/lakasacrea-web/cotiza/" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
   </div>
 </header>
 
@@ -65,7 +65,7 @@
 <main id="contenido" tabindex="-1">
 <section class="page-hero page-hero--photo">
   <div class="ph-media"><img src="/lakasacrea-web/assets/img/noche-caribe-1600.webp" srcset="/lakasacrea-web/assets/img/noche-caribe-800.webp 800w, /lakasacrea-web/assets/img/noche-caribe-1600.webp 1600w, /lakasacrea-web/assets/img/noche-caribe-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="El Negro Novoa y el Team Latino en vivo en la Noche Caribe Tabio 2025" style="object-position:50% 62%" fetchpriority="high"></div>
-  <nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/lakasacrea-web/">Inicio</a></li><li aria-current="page">Booking de artistas</li></ol></nav>
+  <nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/lakasacrea-web/">Inicio</a></li><li><a href="/lakasacrea-web/artistas/">Artistas</a></li><li aria-current="page">Contratar artistas</li></ol></nav>
   <div class="wrap" style="position:relative">
     <p class="label">01 · El talento correcto para cada escenario</p>
     <h1>Booking de artistas y <span class="led-solid">curaduría musical</span></h1>
@@ -77,11 +77,11 @@
         <span>Cuéntanos el evento, filtra por formato y género, y te proponemos artistas con disponibilidad para tu fecha.</span>
         <em>Buscar artista ↓</em>
       </a>
-      <a class="entrada" href="#postula" data-cta="entrada-artista">
+      <a class="entrada" href="/lakasacrea-web/artistas/#eres-artista" data-cta="entrada-artista">
         <small>Para artistas</small>
         <strong>¿Tienes un proyecto artístico?</strong>
-        <span>Si te interesa ser parte de nuestra plataforma, cuéntanos quién eres y envíanos tu material.</span>
-        <em>Quiero ser parte ↓</em>
+        <span>Si te interesa ser parte de nuestra plataforma, conoce cómo te acompañamos y envíanos tu material.</span>
+        <em>Quiero ser parte →</em>
       </a>
     </div>
   </div>
@@ -247,29 +247,20 @@
   </div>
 </section>
 
-<section class="section section--alt" id="postula">
-  <div class="wrap two-col">
-    <div class="sticky">
+<section class="section section--alt section--tight" id="postula">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
       <p class="label">Para artistas</p>
       <h2>¿Tienes un proyecto artístico? <span class="led-solid">Súmate a la plataforma.</span></h2>
-      <p class="lead" style="margin-top:18px">Buscamos DJs, selectores, solistas, dúos, tríos, grupos y shows con propuesta propia. Revisamos cada perfil y te contactamos cuando haya un evento que encaje con tu música.</p>
-      <p class="form-note">Enviar tu perfil no garantiza contratación ni exclusividad.</p>
     </div>
-    <form class="form" id="form-artistas" data-quote data-endpoint="" data-code="WR-WEB-ARTISTA" data-intro="Hola, tengo un proyecto artístico y me interesa ser parte de la plataforma de La Kasa Crea." novalidate>
-      <div class="field"><label for="a-nombre">Nombre artístico</label><input id="a-nombre" name="nombre" data-label="Nombre artístico" required></div>
-      <div class="field"><label for="a-contacto">Persona de contacto</label><input id="a-contacto" name="contacto" data-label="Contacto" required autocomplete="name"></div>
-      <div class="field"><label for="a-tel">WhatsApp</label><input id="a-tel" name="telefono" type="tel" data-label="WhatsApp" required autocomplete="tel" inputmode="tel"></div>
-      <div class="field"><label for="a-ciudad">Ciudad</label><input id="a-ciudad" name="ciudad" data-label="Ciudad" required></div>
-      <div class="field"><label for="a-formato">Formato</label><select id="a-formato" name="formato" data-label="Formato" required><option value="">Elige una opción</option><option>DJ</option><option>Selector/a</option><option>Solista</option><option>Dúo</option><option>Trío</option><option>Grupo musical</option><option>Show especial</option></select></div>
-      <div class="field"><label for="a-genero">Géneros</label><input id="a-genero" name="genero" data-label="Géneros" placeholder="Ej: son cubano, salsa, bolero" required></div>
-      <div class="field full"><label for="a-links">Links a tu música y video</label><input id="a-links" name="links" data-label="Links" placeholder="Instagram, YouTube, Spotify, SoundCloud" required></div>
-      <div class="field full"><label for="a-desc">Cuéntanos de tu proyecto</label><textarea id="a-desc" name="descripcion" data-label="Proyecto" placeholder="Trayectoria, eventos donde has tocado, número de integrantes, si tienes rider técnico"></textarea></div>
-      <label class="check full"><input type="checkbox" name="consentimiento" value="Sí" data-label="Autoriza tratamiento de datos" required> Autorizo a La Kasa Crea a usar estos datos para contactarme sobre oportunidades de booking.</label>
-      <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-        <button class="btn" type="submit"><span>Enviar mi perfil</span></button>
-        <p class="form-status" role="status"></p>
+    <div>
+      <p class="lead">Buscamos DJs, selectores, solistas, dúos, tríos, grupos y shows con propuesta propia. Te acompañamos desde lo técnico (rider, sonido, backline y tarima) hasta lo promocional (contenido, difusión y conexión con eventos).</p>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn" href="/lakasacrea-web/artistas/#registro" data-cta="booking-registro-artista"><span>Registrar mi proyecto</span></a>
+        <a class="btn btn--ghost" href="/lakasacrea-web/artistas/#eres-artista"><span>Ver cómo te acompañamos</span></a>
       </div>
-    </form>
+      <p class="form-note" style="margin-top:14px">Enviar tu perfil no garantiza contratación ni exclusividad.</p>
+    </div>
   </div>
 </section>
 
@@ -301,44 +292,53 @@
     <div class="footer-grid">
       <div class="big">
         <p class="footer-slogan">El talento correcto.<br><span class="led-solid">La producción perfecta.</span></p>
-        <p style="max-width:40ch">Booking artístico y producción técnica para eventos en Bogotá y Cundinamarca.</p>
+        <p style="max-width:40ch">Artistas, sonido, luces y producción para tu evento en Bogotá y Cundinamarca.</p>
         <a class="btn" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="footer"><span class="dot"></span><span>Cotiza tu evento</span></a>
       </div>
       <div>
-        <h2>Servicios</h2>
+        <h2>Artistas</h2>
         <ul>
-          <li><a href="/lakasacrea-web/booking-artistas/">Booking de artistas</a></li>
-          <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
-          <li><a href="/lakasacrea-web/alquiler/">Alquiler de equipos</a></li>
-          <li><a href="/lakasacrea-web/paquetes/">Paquetes Kasa</a></li>
-          <li><a href="/lakasacrea-web/otros-servicios/">Estudio y grabación</a></li>
+          <li><a href="/lakasacrea-web/artistas/">Artistas</a></li>
+          <li><a href="/lakasacrea-web/booking-artistas/">Contratar un artista</a></li>
+          <li><a href="/lakasacrea-web/booking-artistas/grupo-ache/">Grupo Aché</a></li>
+          <li><a href="/lakasacrea-web/artistas/#eres-artista">¿Eres artista? Súmate</a></li>
         </ul>
       </div>
       <div>
-        <h2>Eventos</h2>
+        <h2>Producción de eventos</h2>
         <ul>
+          <li><a href="/lakasacrea-web/produccion-de-eventos/">Todo lo que hacemos</a></li>
           <li><a href="/lakasacrea-web/bodas/">Bodas</a></li>
-          <li><a href="/lakasacrea-web/eventos-corporativos/">Corporativos y agencias</a></li>
+          <li><a href="/lakasacrea-web/eventos-corporativos/">Eventos de empresa</a></li>
           <li><a href="/lakasacrea-web/festivales-y-cultura/">Festivales y cultura</a></li>
           <li><a href="/lakasacrea-web/venues/">Venues y espacios</a></li>
-          <li><a href="/lakasacrea-web/experiencias/la-kasa-x-la-ventana/">Festival La Kasa x La Ventana</a></li>
+          <li><a href="/lakasacrea-web/paquetes/">Paquetes Kasa</a></li>
+          <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
+          <li><a href="/lakasacrea-web/alquiler/">Alquiler de equipos</a></li>
           <li><a href="/lakasacrea-web/eventos-en/chia/">Chía</a> · <a href="/lakasacrea-web/eventos-en/cajica/">Cajicá</a> · <a href="/lakasacrea-web/eventos-en/tabio/">Tabio</a> · <a href="/lakasacrea-web/eventos-en/sopo/">Sopó</a> · <a href="/lakasacrea-web/eventos-en/la-calera/">La Calera</a></li>
         </ul>
       </div>
       <div>
         <h2>La Kasa</h2>
         <ul>
-          <li><a href="/lakasacrea-web/nosotros/">Nosotros</a></li>
+          <li><a href="/lakasacrea-web/nosotros/">Quiénes somos</a></li>
+          <li><a href="/lakasacrea-web/experiencias/la-kasa-x-la-ventana/">Festival La Kasa x La Ventana</a></li>
+          <li><a href="/lakasacrea-web/profesionales/">Para profesionales</a></li>
+          <li><a href="/lakasacrea-web/red-de-aliados/">Red de Aliados</a></li>
+          <li><a href="/lakasacrea-web/otros-servicios/">Estudio y grabación</a></li>
           <li><a href="/lakasacrea-web/guias/">Guías y precios</a></li>
           <li><a href="/lakasacrea-web/preguntas-frecuentes/">Preguntas frecuentes</a></li>
-          <li><a href="/lakasacrea-web/red-de-aliados/">Red de Aliados</a></li>
           <li><a href="/lakasacrea-web/contacto/">Contacto</a></li>
         </ul>
       </div>
     </div>
+    <a class="footer-partner" href="https://werock.space?utm_source=lakasacrea&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener" data-cta="werock-footer" aria-label="Estrategia, marca y sitio: We Rock. Abre en una pestaña nueva">
+      <span>Estrategia, marca y sitio</span>
+      <img src="/lakasacrea-web/assets/img/werock-logo.webp" width="240" height="147" alt="We Rock" loading="lazy">
+    </a>
     <div class="footer-bottom">
       <span>© 2026 La Kasa Crea · Tabio, Cundinamarca · <a href="mailto:contacto@lakasacrea.com">contacto@lakasacrea.com</a> · <a href="https://wa.me/573168732945">+57 316 873 2945</a></span>
-      <span><a href="https://www.instagram.com/lakasacrea/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lakasacrea" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@lakasacrea" rel="noopener">YouTube</a> · Sitio por <a href="https://werock.space" rel="noopener">We Rock</a></span>
+      <span><a href="https://www.instagram.com/lakasacrea/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lakasacrea" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@lakasacrea" rel="noopener">YouTube</a></span>
     </div>
   </div>
 </footer>

@@ -7,9 +7,9 @@ export const components = {
   // 3 líneas de negocio (Catálogo de Juano)
   lineas(ctx) {
     const L = [
-      { n: '01', t: 'Booking y curaduría artística', tag: 'El talento correcto para cada escenario', d: 'DJs, solistas, dúos, tríos y bandas. Tropical, salsa, son cubano, rock, pop y vallenato. Shows especiales y programación para venues.', href: 'booking-artistas/', img: 'cantante-azul' },
-      { n: '02', t: 'Producción técnica', tag: 'La técnica que hace posible la experiencia', d: 'Sonido, iluminación, backline, video y visuales, estructuras y tarimas, streaming y sonido directo. Del diagnóstico al desmontaje.', href: 'produccion-tecnica/', img: 'luces-pista' },
-      { n: '03', t: 'Alquiler de equipos', tag: 'Equipos listos para tu producción', d: 'Sonido y micrófonos, iluminación y control, backline e instrumentos, audiovisuales, grabación, accesorios y cableado.', href: 'alquiler/', img: 'estudio-grabacion' },
+      { n: '01', t: 'Booking y curaduría artística', tag: 'El talento correcto para cada escenario', d: 'Te ayudamos a elegir la música: DJs, solistas, dúos, tríos y grupos de varios géneros, y shows especiales. Confirmamos que estén disponibles y los acompañamos el día del evento.', href: 'booking-artistas/', img: 'cantante-azul' },
+      { n: '02', t: 'Producción técnica', tag: 'La técnica que hace posible la experiencia', d: 'Llevamos, instalamos y manejamos el sonido, las luces, las pantallas y la tarima. También el backline, que son los instrumentos y amplificadores que usan los músicos.', href: 'produccion-tecnica/', img: 'luces-pista' },
+      { n: '03', t: 'Alquiler de equipos', tag: 'Equipos listos para tu producción', d: 'Si ya tienes quién los maneje, alquila solo lo que necesitas: sonido y micrófonos, luces, instrumentos, pantallas y equipos de grabación.', href: 'alquiler/', img: 'estudio-grabacion' },
     ];
     return `<div class="lines">${L.map((l) => `
       <a class="line-card reveal" href="${ctx.BASE}${l.href}">
@@ -50,10 +50,10 @@ export const components = {
   // 4 segmentos
   segmentos(ctx) {
     const S = [
-      { t: 'Bodas y celebraciones', d: 'Personaliza tu boda con artistas en vivo. Ceremonia, cóctel y pista con un solo equipo técnico.', href: 'bodas/', img: 'pareja-baile', cta: 'Diseñar mi boda' },
-      { t: 'Corporativo y agencias', d: 'Fiestas de fin de año, lanzamientos, convenciones y activaciones. Proveedor técnico y artístico para agencias.', href: 'eventos-corporativos/', img: 'pista-laser', cta: 'Ver eventos corporativos' },
-      { t: 'Cultura y entretenimiento', d: 'Diez años produciendo La Kasa x La Ventana. Escenarios, artistas y operación para conciertos y festivales.', href: 'festivales-y-cultura/', img: 'festival-tarima', cta: 'Ver festivales' },
-      { t: 'Venues y espacios aliados', d: 'Programación musical y soporte técnico recurrente para hoteles, bares, restaurantes, haciendas y espacios culturales.', href: 'venues/', img: 'banda-escenario', cta: 'Ver venues' },
+      { t: 'Bodas y celebraciones', d: 'Personaliza tu boda con artistas en vivo. Ceremonia, cóctel y fiesta con un solo equipo. También cumpleaños y aniversarios.', href: 'bodas/', img: 'pareja-baile', cta: 'Diseñar mi boda' },
+      { t: 'Eventos de empresa', d: 'Fiestas de fin de año, lanzamientos, convenciones y activaciones de marca, con el show y la técnica en un solo equipo.', href: 'eventos-corporativos/', img: 'pista-laser', cta: 'Ver eventos corporativos' },
+      { t: 'Festivales y conciertos', d: 'Diez años produciendo La Kasa x La Ventana. Escenarios, artistas y operación para conciertos y festivales.', href: 'festivales-y-cultura/', img: 'festival-tarima', cta: 'Ver festivales' },
+      { t: 'Hoteles, restaurantes y espacios', d: 'Música en vivo todo el año y soporte técnico para hoteles, bares, restaurantes, haciendas y espacios culturales.', href: 'venues/', img: 'banda-escenario', cta: 'Ver venues' },
     ];
     return `<div class="segments">${S.map((s) => `
       <a class="seg reveal" href="${ctx.BASE}${s.href}">

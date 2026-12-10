@@ -12,6 +12,11 @@ Todo link de WhatsApp del sitio termina con un código entre corchetes, por ejem
 | `WR-WEB-ALQ` | Carrito de cotización de alquiler |
 | `WR-WEB-FORM` | Formulario de cotización |
 | `WR-WEB-BODA`, `WR-WEB-CORP`, `WR-WEB-TEC`, `WR-WEB-GUIA`, `WR-WEB-CONTACTO` | Páginas específicas |
+| `WR-WEB-EVENTOS` | Hub Producción de eventos |
+| `WR-WEB-FIESTA` | Tarjeta "Fiestas privadas" en Producción de eventos |
+| `WR-WEB-PRO` | Sección Para profesionales (planners, venues, hoteles, agencias) |
+| `WR-WEB-ARTISTA` | Registro de artistas en /artistas/ (formulario y WhatsApp) |
+| `WR-WEB-COTIZA` | Cotizador inteligente (/cotiza/ y home) |
 | `WR-LI`, `WR-IG`, `WR-GBP`, `WR-FB`, `WR-TT`, `WR-MAIL` | Se ponen solos cuando la visita llega con `?utm_source=linkedin/instagram/google/...` |
 | `WR-<ALIADO>` | Visita con `?ref=<aliado>` (ej. `?ref=VEN-HACIENDAX`) |
 

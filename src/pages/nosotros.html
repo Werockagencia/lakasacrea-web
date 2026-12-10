@@ -2,10 +2,10 @@
 {
   "path": "/nosotros/",
   "hero": {"img":"estudio-grabacion","alt":"Grupo musical en tarima con la sesión de grabación abierta en un computador","pos":"50% 60%"},
-  "title": "Nosotros: productora de eventos en Tabio | La Kasa Crea",
-  "description": "Creamos el escenario, conectamos el talento y producimos la experiencia. Conoce a La Kasa Crea, su fundador, su proceso de seis pasos y su base en Tabio.",
-  "h1": "Nosotros",
-  "crumb": "Nosotros",
+  "title": "La Kasa: quiénes somos, festival y aliados | La Kasa Crea",
+  "description": "Conoce La Kasa Crea: quiénes somos, cómo trabajamos, nuestro festival La Kasa x La Ventana y la Red de Aliados. Con base en Tabio, Cundinamarca, desde 2013.",
+  "h1": "La Kasa",
+  "crumb": "La Kasa",
   "og": "estudio-grabacion",
   "schema": [
     { "@type": "AboutPage", "name": "Nosotros · La Kasa Crea", "url": "https://lakasacrea.com/nosotros/", "inLanguage": "es-CO", "mainEntity": { "@id": "https://lakasacrea.com/#negocio" } },
@@ -15,12 +15,13 @@
 ---
 <section class="page-hero">
   <div class="wrap" style="position:relative">
-    <p class="label">Quiénes somos</p>
+    <p class="label">La Kasa · Quiénes somos</p>
     <h1 class="led-in">Creamos el escenario. <span class="led-solid">Conectamos el talento.</span> Producimos la experiencia.</h1>
-    <p class="answer"><strong>En corto:</strong> La Kasa Crea integra conocimiento artístico y técnico para acompañar eventos desde la selección del talento hasta la ejecución. Trabajamos con equipos propios y una red de artistas, técnicos y proveedores aliados, de acuerdo con las necesidades de cada proyecto. Nuestra base está en Tabio, Cundinamarca, desde 2013.</p>
+    <p class="answer"><strong>En corto:</strong> somos un equipo de Tabio, Cundinamarca, que desde 2013 pone la música y la parte técnica de los eventos: elegimos a los artistas, llevamos sonido, luces y tarima, y acompañamos todo hasta el final. Trabajamos con equipos propios y con una red de artistas, técnicos y proveedores aliados, según lo que pida cada proyecto.</p>
     <div class="hero-actions" style="margin-top:28px">
       <a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="nosotros-hero"><span class="dot"></span><span>Cotiza tu evento</span></a>
       <a class="btn btn--ghost" href="#proceso"><span>Ver cómo trabajamos</span></a>
+      <a class="btn btn--ghost" href="#la-kasa"><span>Festival y aliados</span></a>
     </div>
   </div>
 </section>
@@ -94,6 +95,52 @@
       </div>
     </div>
     {{component:lineas}}
+  </div>
+</section>
+
+<section class="section" id="la-kasa">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">También es La Kasa</p><h2 class="led-in">El festival, los casos <span class="led-solid">y la red.</span></h2></div>
+      <p class="lead">Tres lugares para conocernos mejor: el festival que producimos desde 2015, los eventos que podemos mostrar y la red de personas y empresas con las que trabajamos.</p>
+    </div>
+    <div class="cards cards--3">
+      <a class="card reveal" href="{{base}}experiencias/la-kasa-x-la-ventana/">
+        <div class="media-frame">{{img:festival-noche|Festival La Kasa x La Ventana de noche|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Festival</p>
+        <h3>La Kasa x La Ventana</h3>
+        <p>Nuestro festival independiente de música y arte en Tabio. Cinco ediciones desde 2015.</p>
+        <span class="link-arrow" style="margin-top:auto">Conocer el festival {{> icon-arrow}}</span>
+      </a>
+      <a class="card reveal" href="{{base}}experiencias/">
+        <div class="media-frame">{{img:banda-festival|Grupo en vivo en una tarima al aire libre|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Experiencias</p>
+        <h3>Casos y eventos reales</h3>
+        <p>Cómo trabajamos cada tipo de evento y los casos que podemos mostrar, empezando por nuestro festival.</p>
+        <span class="link-arrow" style="margin-top:auto">Ver experiencias {{> icon-arrow}}</span>
+      </a>
+      <a class="card reveal" href="{{base}}red-de-aliados/">
+        <div class="media-frame">{{img:banda-escenario|Banda en vivo con iluminación en tarima|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Red de Aliados</p>
+        <h3>Proveedores, técnicos y espacios</h3>
+        <p>Si ofreces servicios para eventos, regístrate para que te tengamos en cuenta en próximos proyectos.</p>
+        <span class="link-arrow" style="margin-top:auto">Ir a la Red de Aliados {{> icon-arrow}}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--tight" id="we-rock">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
+      <p class="label">Alianza con We Rock</p>
+      <h2 class="led-in">Nuestro aliado en <span class="led-solid">marketing y comunicación.</span></h2>
+    </div>
+    <div class="partner">
+      <a class="partner-logo" href="https://werock.space?utm_source=lakasacrea&amp;utm_medium=referral&amp;utm_campaign=nosotros" target="_blank" rel="noopener" data-cta="werock-nosotros" aria-label="We Rock, abre en una pestaña nueva"><img src="{{base}}assets/img/werock-logo.webp" width="240" height="147" alt="We Rock" loading="lazy"></a>
+      <p class="lead">La Kasa Crea trabaja con We Rock en marketing, comunicación y captación de clientes. Ellos nos acompañan en la estrategia, la marca y este sitio web.</p>
+      <p><a class="link-arrow" href="https://werock.space?utm_source=lakasacrea&amp;utm_medium=referral&amp;utm_campaign=nosotros" target="_blank" rel="noopener" data-cta="werock-nosotros-link">Conocer We Rock {{> icon-arrow}}</a></p>
+    </div>
   </div>
 </section>
 

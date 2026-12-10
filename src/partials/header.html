@@ -6,17 +6,17 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
+      <!-- data-section: rutas hijas que también marcan el ítem como activo (en WP: ancestros de la página) -->
       <ul>
         <li><a href="{{base}}">Inicio</a></li>
-        <li><a href="{{base}}booking-artistas/">Booking de artistas</a></li>
-        <li><a href="{{base}}produccion-tecnica/">Producción técnica</a></li>
-        <li><a href="{{base}}paquetes/">Paquetes</a></li>
-        <li><a href="{{base}}experiencias/">Experiencias</a></li>
-        <li><a href="{{base}}nosotros/">Nosotros</a></li>
+        <li><a href="{{base}}artistas/" data-section="booking-artistas/">Artistas</a></li>
+        <li><a href="{{base}}produccion-de-eventos/" data-section="bodas/ eventos-corporativos/ festivales-y-cultura/ venues/ produccion-tecnica/ alquiler/ paquetes/ eventos-en/ otros-servicios/">Producción de eventos</a></li>
+        <li><a href="{{base}}profesionales/">Para profesionales</a></li>
+        <li><a href="{{base}}nosotros/" data-section="experiencias/ red-de-aliados/ guias/ preguntas-frecuentes/">La Kasa</a></li>
         <li><a href="{{base}}contacto/">Contacto</a></li>
       </ul>
-      <div class="nav-mobile-cta"><a class="btn" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
+      <div class="nav-mobile-cta"><a class="btn" href="{{base}}cotiza/" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
     </nav>
-    <a class="btn btn--sm header-cta" href="{{wa:WR-WEB}}" target="_blank" rel="noopener" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
+    <a class="btn btn--sm header-cta" href="{{base}}cotiza/" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
   </div>
 </header>

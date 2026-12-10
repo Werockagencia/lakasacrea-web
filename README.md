@@ -30,6 +30,15 @@ Front matter de cada página (`---json … ---`): `path`, `title`, `description`
 - **Movimiento**: `main.js` agrega `.reveal` a títulos, tarjetas, pasos, tablas e imágenes de las páginas interiores (escalonado), y respeta `prefers-reduced-motion`. Sin JS todo queda visible (`<noscript>`).
 - **Formularios**: validación en línea con mensajes en español, foco en el primer error y estado de éxito con enlace de respaldo a WhatsApp.
 
+## Arquitectura por audiencias (dic 2026)
+Menú: Inicio · Artistas (`/artistas/`) · Producción de eventos (`/produccion-de-eventos/`) · Para profesionales (`/profesionales/`) · La Kasa (`/nosotros/`) · Contacto, más el botón "Cotiza tu evento" → `/cotiza/`.
+- **Artistas**: hub con dos caminos. Contratar (`/booking-artistas/` y fichas) y "¿Eres artista?" (propuesta de valor + registro en `/artistas/#registro`).
+- **Producción de eventos**: por tipo de evento (bodas, empresa, fiestas privadas, festivales, venues), paquetes (`/paquetes/`), producción técnica y alquiler.
+- **Para profesionales**: atajos, condiciones para aliados y cotización rápida para planners, venues, hoteles y agencias.
+- **La Kasa**: nosotros, festival, experiencias (`/experiencias/`) y Red de Aliados.
+- En el header, `data-section` lista las rutas hijas que marcan cada ítem como activo. Las migas de cada página hija llevan el hub como padre (`crumbs` en el front matter).
+- No cambió ninguna URL existente; solo se agregaron los hubs.
+
 ## Reglas de contenido
 1. Los documentos de Juano mandan (Catálogo, Guía de implementación web, Kit de Red de Aliados).
 2. Nada inventado: clientes, cifras, testimonios, inventario y precios solo con confirmación. Lo pendiente va en `.note-pending`.

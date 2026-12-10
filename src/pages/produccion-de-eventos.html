@@ -1,0 +1,160 @@
+---json
+{
+  "path": "/produccion-de-eventos/",
+  "hero": {"img":"pista-gobos","alt":"Pista de baile con luces de colores durante una celebración","pos":"50% 55%"},
+  "title": "Producción de eventos en Bogotá: música, sonido y luces",
+  "description": "Nos encargamos de la música, el sonido, las luces y la tarima de tu boda, fiesta, evento de empresa o festival en Bogotá y Cundinamarca. Paquetes y cotización.",
+  "h1": "Producción de eventos",
+  "crumb": "Producción de eventos",
+  "og": "pista-gobos",
+  "priority": "0.9",
+  "schema": [
+    { "@type": "Service", "name": "Producción de eventos", "serviceType": "Producción de eventos: música, sonido, iluminación y montaje", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "areaServed": ["Bogotá", "Cundinamarca"], "description": "Música en vivo, DJ, sonido, iluminación, pantallas y tarima para bodas, fiestas privadas, eventos de empresa, festivales y venues. Incluye montaje, operación y desmontaje." },
+    { "@type": "OfferCatalog", "name": "Paquetes Kasa", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Técnica Esencial", "description": "Sonido y operación técnica para eventos básicos." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa DJ Experience", "description": "DJ, sonido e iluminación." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Live Experience", "description": "Artista o banda en vivo, curaduría y soporte técnico según rider." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kasa Producción Integral", "description": "Planeación, booking, sonido, iluminación, backline, AV y proveedores." } }
+    ] }
+  ]
+}
+---
+<section class="page-hero">
+  <div class="wrap" style="position:relative">
+    <p class="label">Producción de eventos</p>
+    <h1 class="led-in">Tu evento, con música, sonido y luces <span class="led-solid">resueltos</span></h1>
+    <p class="answer"><strong>En corto:</strong> nos encargamos de la música y de todo lo técnico de tu evento. Tú nos cuentas qué celebras, cuándo, dónde y con cuántos invitados. Nosotros proponemos los artistas, llevamos el sonido, las luces, las pantallas y la tarima, lo instalamos, lo manejamos durante el evento y lo recogemos al final.</p>
+    <div class="hero-actions" style="margin-top:28px">
+      <a class="btn" href="{{base}}cotiza/" data-cta="eventos-hero-cotiza"><span class="dot"></span><span>Cotiza tu evento</span></a>
+      <a class="btn btn--ghost" href="{{wa:WR-WEB-EVENTOS|Hola, quiero hacer un evento y necesito ayuda con la música y la producción. Tipo de evento: __. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="eventos-hero"><span>Escríbenos por WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tipos">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Por tipo de evento</p><h2 class="led-in">¿Qué vas a <span class="led-solid">celebrar?</span></h2></div>
+      <p class="lead">Cada evento pide algo distinto. Elige el tuyo y mira cómo lo trabajamos.</p>
+    </div>
+    <div class="cards cards--3">
+      <article class="card reveal">
+        <div class="media-frame">{{img:pareja-baile|Pareja bailando en la pista de su boda|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Bodas</p>
+        <h3>La música de tu boda, de la ceremonia a la fiesta</h3>
+        <p>Música tranquila para la ceremonia y el cóctel, DJ o banda para bailar, micrófonos para los discursos y luces para la pista.</p>
+        <p style="margin-top:auto"><a class="link-arrow" href="{{base}}bodas/">Ver bodas {{> icon-arrow}}</a></p>
+      </article>
+      <article class="card reveal">
+        <div class="media-frame">{{img:pista-laser|Pista con luces láser en un evento nocturno|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Eventos de empresa</p>
+        <h3>Fiestas de fin de año, lanzamientos y convenciones</h3>
+        <p>Ponemos el show y la técnica: DJ, banda o artista invitado, más sonido, luces, pantallas, tarima y personal.</p>
+        <p style="margin-top:auto"><a class="link-arrow" href="{{base}}eventos-corporativos/">Ver eventos de empresa {{> icon-arrow}}</a></p>
+      </article>
+      <article class="card reveal">
+        <div class="media-frame">{{img:dj-cabina|DJ en cabina durante una fiesta|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Fiestas privadas</p>
+        <h3>Cumpleaños, aniversarios y celebraciones</h3>
+        <p>Una fiesta que termina en pista: DJ elegido para tu gente, sonido y luces. Si quieres música en vivo, también la llevamos.</p>
+        <p style="margin-top:auto;display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center">
+          <a class="btn btn--sm" href="{{wa:WR-WEB-FIESTA|Hola, quiero cotizar la música y el sonido para una fiesta privada. Qué celebro: __. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="eventos-fiesta"><span class="dot"></span><span>Cotizar mi fiesta</span></a>
+          <a class="link-arrow" href="{{base}}paquetes/#dj-experience">Ver paquete DJ {{> icon-arrow}}</a>
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="media-frame">{{img:festival-tarima|Artista en la tarima de un festival al aire libre|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Festivales y conciertos</p>
+        <h3>Escenarios para la música en vivo</h3>
+        <p>Selección de artistas, tarima, sonido, luces y coordinación, con la experiencia de producir nuestro propio festival desde 2015.</p>
+        <p style="margin-top:auto"><a class="link-arrow" href="{{base}}festivales-y-cultura/">Ver festivales y cultura {{> icon-arrow}}</a></p>
+      </article>
+      <article class="card reveal">
+        <div class="media-frame">{{img:cantante|Cantante en vivo en un espacio íntimo|(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw}}</div>
+        <p class="label">Hoteles, restaurantes y espacios</p>
+        <h3>Música todo el año en tu espacio</h3>
+        <p>Un calendario de música en vivo o DJ para tu hotel, bar, restaurante o hacienda, con el sonido resuelto en cada fecha.</p>
+        <p style="margin-top:auto"><a class="link-arrow" href="{{base}}venues/">Ver venues y espacios {{> icon-arrow}}</a></p>
+      </article>
+      <article class="card reveal">
+        <p class="label">¿Otro tipo de evento?</p>
+        <h3>Cuéntanos qué tienes en mente</h3>
+        <p>Grados, encuentros familiares, ferias, eventos culturales. Si necesita música, sonido o luces, lo armamos contigo.</p>
+        <p style="margin-top:auto"><a class="btn btn--sm btn--ghost" href="{{base}}cotiza/" data-cta="eventos-otro"><span>Usar el cotizador</span></a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bone" id="paquetes">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Paquetes Kasa</p><h2 class="led-in">Cuatro puntos de partida, <span class="led-solid">a tu medida.</span></h2></div>
+      <p class="lead">Si no sabes por dónde empezar, elige el paquete que más se parece a tu evento. Lo ajustamos a tu fecha, tu lugar, tu número de invitados y los artistas que quieras.</p>
+    </div>
+    {{component:paquetes}}
+    <p style="margin-top:32px"><a class="link-arrow" href="{{base}}paquetes/">Comparar los 4 paquetes {{> icon-arrow}}</a></p>
+  </div>
+</section>
+
+<section class="section section--alt" id="plano-seccion">
+  <div class="glow" aria-hidden="true" style="left:-20vw;top:-10vw"></div>
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Así montamos tu evento</p><h2 class="led-in">Mira tu evento <span class="led-solid">antes de que pase.</span></h2></div>
+      <p class="lead">Elige el tipo de evento y pasa el cursor por el plano: cada pieza te dice qué es y para qué sirve. Es un punto de partida. El montaje final lo diseñamos según el lugar, el número de invitados y lo que necesiten los artistas.</p>
+    </div>
+    <div class="reveal">{{> plano}}</div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Qué ponemos nosotros</p><h2 class="led-in">Artistas, técnica y equipos, <span class="led-solid">juntos o por separado.</span></h2></div>
+      <p class="lead">Puedes pedirnos todo el evento o solo una parte. Estas son nuestras tres líneas de trabajo.</p>
+    </div>
+    {{component:lineas}}
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Un día con La Kasa</p><h2 class="led-in">Así se ve una boda <span class="led-solid">desde adentro.</span></h2></div>
+      <p class="lead">Mientras tú te preparas, nosotros montamos, probamos y dejamos todo sonando. Este es un cronograma de ejemplo. El tuyo lo diseñamos con tu planner y el lugar.</p>
+    </div>
+    <ol class="runshow">
+      <li class="reveal"><time>08:00</time><span class="knot"></span><h3>Llegada y descargue</h3><p>Revisamos puntos de corriente, rutas de montaje y horarios del lugar.</p></li>
+      <li class="reveal"><time>09:30</time><span class="knot"></span><h3>Montaje</h3><p>Sonido, cabina, luces de ambiente y micrófonos para la ceremonia.</p></li>
+      <li class="reveal"><time>13:00</time><span class="knot"></span><h3>Prueba de sonido</h3><p>Con el artista o el DJ, antes de que llegue el primer invitado.</p></li>
+      <li class="reveal"><time>16:00</time><span class="knot"></span><h3>Ceremonia y cóctel</h3><p>Música suave y volumen pensado para conversar.</p></li>
+      <li class="reveal"><time>21:00</time><span class="knot"></span><h3>Pista</h3><p>DJ o banda, luz de fiesta y un técnico pendiente de cada canción.</p></li>
+      <li class="reveal"><time>02:00</time><span class="knot"></span><h3>Desmontaje</h3><p>Salimos sin dejar rastro y a la hora que pide el lugar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--bone">
+  <div class="wrap two-col">
+    <div class="sticky">
+      <p class="label">Preguntas frecuentes</p>
+      <h2>Antes de <span class="led-solid">cotizar.</span></h2>
+      <p style="margin-top:22px"><a class="link-arrow" href="{{base}}guias/">Guías de precios {{> icon-arrow}}</a></p>
+      <p><a class="link-arrow" href="{{base}}preguntas-frecuentes/">Todas las preguntas {{> icon-arrow}}</a></p>
+    </div>
+    {{component:faq|general}}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <p class="label">Hablemos de tu evento</p>
+    <h2>Cuéntanos qué estás planeando.</h2>
+    <p>Fecha, lugar, número de invitados y lo que imaginas. Con eso te respondemos con una propuesta de música y producción a tu medida.</p>
+    <div class="cta-actions">
+      <a class="btn" href="{{base}}cotiza/" data-cta="eventos-cta-cotiza"><span class="dot"></span><span>Cotiza tu evento</span></a>
+      <a class="btn btn--ghost" href="{{wa:WR-WEB-EVENTOS|Hola, quiero cotizar un evento con La Kasa Crea. Tipo de evento: __. Fecha: __. Lugar: __. Invitados: __.}}" target="_blank" rel="noopener" data-cta="eventos-cta"><span>Prefiero WhatsApp</span></a>
+    </div>
+  </div>
+</section>

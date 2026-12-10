@@ -5,12 +5,16 @@
 - Líneas: booking y curaduría artística (DJs, solistas, dúos, tríos, bandas; tropical, salsa, son cubano, rock, pop, vallenato; shows especiales); producción técnica (sonido, iluminación, backline, video, tarimas, streaming, sonido directo); alquiler de equipos.
 - Paquetes: Kasa Técnica Esencial, Kasa DJ Experience, Kasa Live Experience, Kasa Producción Integral. Precios a la medida según fecha, lugar, aforo, artistas y rider.
 - Segmentos: bodas, eventos corporativos y agencias, festivales y cultura, venues.
+- Públicos: personas que organizan un evento o quieren contratar un artista; artistas que quieren registrarse (acompañamiento técnico y promocional); profesionales del sector (wedding planners, venues, hoteles, agencias).
 - Cobertura: Bogotá, Chía, Cajicá, Tabio, Tenjo, Sopó, La Calera, Cota, Zipaquirá y Cundinamarca.
 - Contacto: WhatsApp {{site.whatsappDisplay}} · {{site.email}}
 
 ## Páginas
 - [Inicio]({{site.prodUrl}}/)
-- [Booking de artistas]({{site.prodUrl}}/booking-artistas/)
+- [Artistas: contratar o registrarse como artista]({{site.prodUrl}}/artistas/)
+- [Contratar artistas (booking)]({{site.prodUrl}}/booking-artistas/)
+- [Producción de eventos]({{site.prodUrl}}/produccion-de-eventos/)
+- [Para profesionales: planners, venues, hoteles y agencias]({{site.prodUrl}}/profesionales/)
 - [Producción técnica]({{site.prodUrl}}/produccion-tecnica/)
 - [Alquiler de equipos]({{site.prodUrl}}/alquiler/)
 - [Paquetes]({{site.prodUrl}}/paquetes/)
@@ -22,5 +26,10 @@
 - [Precio de la música para bodas en Bogotá]({{site.prodUrl}}/guias/precio-musica-boda-bogota/)
 - [Precio de pantallas LED en Bogotá]({{site.prodUrl}}/guias/precio-pantalla-led-bogota/)
 - [Cómo elegir productora de eventos en Bogotá]({{site.prodUrl}}/guias/como-elegir-productora-eventos-bogota/)
+- [La Kasa: quiénes somos]({{site.prodUrl}}/nosotros/)
+- [Cotiza tu evento (cotizador paso a paso)]({{site.prodUrl}}/cotiza/)
+- [Artistas: contratar o inscribirse]({{site.prodUrl}}/artistas/)
+- [Producción de eventos]({{site.prodUrl}}/produccion-de-eventos/)
+- [Para profesionales: planners, venues, hoteles y agencias]({{site.prodUrl}}/profesionales/)
 - [Contacto]({{site.prodUrl}}/contacto/)
 - [Preguntas frecuentes]({{site.prodUrl}}/preguntas-frecuentes/)

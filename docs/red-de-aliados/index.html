@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/lakasacrea-web/assets/css/main.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.split-line>span{transform:none!important}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","EntertainmentBusiness"],"@id":"https://lakasacrea.com/#negocio","name":"La Kasa Crea","slogan":"El talento correcto. La producción perfecta.","description":"Booking de artistas, producción técnica (sonido, iluminación, backline, video, tarimas) y alquiler de equipos para eventos en Bogotá y Cundinamarca.","url":"https://lakasacrea.com/","logo":"https://lakasacrea.com/assets/img/icon-512.png","image":"https://lakasacrea.com/assets/img/og-hero-laser.jpg","telephone":"+573168732945","email":"contacto@lakasacrea.com","foundingDate":"2013","founder":{"@type":"Person","name":"Juan Esteban Forero R","jobTitle":"CEO y fundador"},"address":{"@type":"PostalAddress","addressLocality":"Tabio","addressRegion":"Cundinamarca","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Bogotá"},{"@type":"City","name":"Chía"},{"@type":"City","name":"Cajicá"},{"@type":"City","name":"Tabio"},{"@type":"City","name":"Tenjo"},{"@type":"City","name":"Sopó"},{"@type":"City","name":"La Calera"},{"@type":"City","name":"Cota"},{"@type":"City","name":"Zipaquirá"},{"@type":"City","name":"Guasca"},{"@type":"City","name":"Subachoque"},{"@type":"City","name":"Funza"},{"@type":"City","name":"Mosquera"},{"@type":"City","name":"Madrid"}],"sameAs":["https://www.instagram.com/lakasacrea/","https://www.facebook.com/lakasacrea","https://www.youtube.com/@lakasacrea","https://www.instagram.com/lakasaxlaventana/"],"priceRange":"$"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lakasacrea.com/"},{"@type":"ListItem","position":2,"name":"Red de Aliados","item":"https://lakasacrea.com/red-de-aliados/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lakasacrea.com/"},{"@type":"ListItem","position":2,"name":"La Kasa","item":"https://lakasacrea.com/nosotros/"},{"@type":"ListItem","position":3,"name":"Red de Aliados","item":"https://lakasacrea.com/red-de-aliados/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Red de Aliados La Kasa Crea","description":"Registro de empresas técnicas, profesionales, espacios, agencias, proveedores complementarios y aliados estratégicos.","about":{"@id":"https://lakasacrea.com/#negocio"},"potentialAction":{"@type":"RegisterAction","name":"Registro en la Red de Aliados","target":"https://lakasacrea.com/red-de-aliados/#registro"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Registrarme en la Red de Aliados garantiza que me contraten?","acceptedAnswer":{"@type":"Answer","text":"No. El registro no garantiza contratación, volumen de trabajo ni exclusividad. Cada oportunidad se evalúa según el proyecto, la disponibilidad, el presupuesto y las condiciones acordadas."}},{"@type":"Question","name":"¿Cómo evalúan los perfiles?","acceptedAnswer":{"@type":"Answer","text":"Revisamos calidad y experiencia, capacidad y disponibilidad, condiciones comerciales, confiabilidad y cumplimiento, y afinidad con lo que hacemos. Antes de activar a un aliado validamos portafolio, referencias, tarifas, capacidad y condiciones."}},{"@type":"Question","name":"¿Cómo funcionan las comisiones por referir clientes?","acceptedAnswer":{"@type":"Answer","text":"Cualquier comisión se acuerda por escrito antes de gestionar el negocio. Sin ese acuerdo previo no se reconoce comisión."}},{"@type":"Question","name":"¿Qué pasa con mis datos?","acceptedAnswer":{"@type":"Answer","text":"Usamos la información que envías solo para evaluar tu perfil y contactarte comercialmente, de acuerdo con la autorización que nos das en el formulario."}}]}</script>
 <!-- GA4/GTM: se activa en producción con el ID de La Kasa Crea (ver docs/MEDICION.md). Eventos ya emitidos a dataLayer. -->
@@ -45,18 +45,18 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
+      <!-- data-section: rutas hijas que también marcan el ítem como activo (en WP: ancestros de la página) -->
       <ul>
         <li><a href="/lakasacrea-web/">Inicio</a></li>
-        <li><a href="/lakasacrea-web/booking-artistas/">Booking de artistas</a></li>
-        <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
-        <li><a href="/lakasacrea-web/paquetes/">Paquetes</a></li>
-        <li><a href="/lakasacrea-web/experiencias/">Experiencias</a></li>
-        <li><a href="/lakasacrea-web/nosotros/">Nosotros</a></li>
+        <li><a href="/lakasacrea-web/artistas/" data-section="booking-artistas/">Artistas</a></li>
+        <li><a href="/lakasacrea-web/produccion-de-eventos/" data-section="bodas/ eventos-corporativos/ festivales-y-cultura/ venues/ produccion-tecnica/ alquiler/ paquetes/ eventos-en/ otros-servicios/">Producción de eventos</a></li>
+        <li><a href="/lakasacrea-web/profesionales/">Para profesionales</a></li>
+        <li><a href="/lakasacrea-web/nosotros/" data-section="experiencias/ red-de-aliados/ guias/ preguntas-frecuentes/">La Kasa</a></li>
         <li><a href="/lakasacrea-web/contacto/">Contacto</a></li>
       </ul>
-      <div class="nav-mobile-cta"><a class="btn" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
+      <div class="nav-mobile-cta"><a class="btn" href="/lakasacrea-web/cotiza/" data-cta="menu"><span class="dot"></span><span>Cotiza tu evento</span></a></div>
     </nav>
-    <a class="btn btn--sm header-cta" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
+    <a class="btn btn--sm header-cta" href="/lakasacrea-web/cotiza/" data-cta="header"><span class="dot"></span><span>Cotiza tu evento</span></a>
   </div>
 </header>
 
@@ -64,7 +64,7 @@
 <main id="contenido" tabindex="-1">
 <section class="page-hero page-hero--photo">
   <div class="ph-media"><img src="/lakasacrea-web/assets/img/festival-noche-1600.webp" srcset="/lakasacrea-web/assets/img/festival-noche-800.webp 800w, /lakasacrea-web/assets/img/festival-noche-1600.webp 1600w, /lakasacrea-web/assets/img/festival-noche-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="Campo del festival La Kasa x La Ventana de noche, con luces al fondo" style="object-position:50% 60%" fetchpriority="high"></div>
-  <nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/lakasacrea-web/">Inicio</a></li><li aria-current="page">Red de Aliados</li></ol></nav>
+  <nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/lakasacrea-web/">Inicio</a></li><li><a href="/lakasacrea-web/nosotros/">La Kasa</a></li><li aria-current="page">Red de Aliados</li></ol></nav>
   <div class="wrap" style="position:relative">
     <p class="label">Red de Aliados La Kasa Crea</p>
     <h1 class="h1--long led-in">Conectamos capacidades para crear <span class="led-solid">mejores experiencias</span></h1>
@@ -239,44 +239,53 @@
     <div class="footer-grid">
       <div class="big">
         <p class="footer-slogan">El talento correcto.<br><span class="led-solid">La producción perfecta.</span></p>
-        <p style="max-width:40ch">Booking artístico y producción técnica para eventos en Bogotá y Cundinamarca.</p>
+        <p style="max-width:40ch">Artistas, sonido, luces y producción para tu evento en Bogotá y Cundinamarca.</p>
         <a class="btn" href="https://wa.me/573168732945?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20La%20Kasa%20Crea.%20Fecha%3A%20__.%20Ciudad%2Flugar%3A%20__.%20Tipo%20de%20evento%3A%20__.%20Asistentes%3A%20__.%20Servicio%20de%20inter%C3%A9s%3A%20__.%20%5BWR-WEB%5D" target="_blank" rel="noopener" data-cta="footer"><span class="dot"></span><span>Cotiza tu evento</span></a>
       </div>
       <div>
-        <h2>Servicios</h2>
+        <h2>Artistas</h2>
         <ul>
-          <li><a href="/lakasacrea-web/booking-artistas/">Booking de artistas</a></li>
-          <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
-          <li><a href="/lakasacrea-web/alquiler/">Alquiler de equipos</a></li>
-          <li><a href="/lakasacrea-web/paquetes/">Paquetes Kasa</a></li>
-          <li><a href="/lakasacrea-web/otros-servicios/">Estudio y grabación</a></li>
+          <li><a href="/lakasacrea-web/artistas/">Artistas</a></li>
+          <li><a href="/lakasacrea-web/booking-artistas/">Contratar un artista</a></li>
+          <li><a href="/lakasacrea-web/booking-artistas/grupo-ache/">Grupo Aché</a></li>
+          <li><a href="/lakasacrea-web/artistas/#eres-artista">¿Eres artista? Súmate</a></li>
         </ul>
       </div>
       <div>
-        <h2>Eventos</h2>
+        <h2>Producción de eventos</h2>
         <ul>
+          <li><a href="/lakasacrea-web/produccion-de-eventos/">Todo lo que hacemos</a></li>
           <li><a href="/lakasacrea-web/bodas/">Bodas</a></li>
-          <li><a href="/lakasacrea-web/eventos-corporativos/">Corporativos y agencias</a></li>
+          <li><a href="/lakasacrea-web/eventos-corporativos/">Eventos de empresa</a></li>
           <li><a href="/lakasacrea-web/festivales-y-cultura/">Festivales y cultura</a></li>
           <li><a href="/lakasacrea-web/venues/">Venues y espacios</a></li>
-          <li><a href="/lakasacrea-web/experiencias/la-kasa-x-la-ventana/">Festival La Kasa x La Ventana</a></li>
+          <li><a href="/lakasacrea-web/paquetes/">Paquetes Kasa</a></li>
+          <li><a href="/lakasacrea-web/produccion-tecnica/">Producción técnica</a></li>
+          <li><a href="/lakasacrea-web/alquiler/">Alquiler de equipos</a></li>
           <li><a href="/lakasacrea-web/eventos-en/chia/">Chía</a> · <a href="/lakasacrea-web/eventos-en/cajica/">Cajicá</a> · <a href="/lakasacrea-web/eventos-en/tabio/">Tabio</a> · <a href="/lakasacrea-web/eventos-en/sopo/">Sopó</a> · <a href="/lakasacrea-web/eventos-en/la-calera/">La Calera</a></li>
         </ul>
       </div>
       <div>
         <h2>La Kasa</h2>
         <ul>
-          <li><a href="/lakasacrea-web/nosotros/">Nosotros</a></li>
+          <li><a href="/lakasacrea-web/nosotros/">Quiénes somos</a></li>
+          <li><a href="/lakasacrea-web/experiencias/la-kasa-x-la-ventana/">Festival La Kasa x La Ventana</a></li>
+          <li><a href="/lakasacrea-web/profesionales/">Para profesionales</a></li>
+          <li><a href="/lakasacrea-web/red-de-aliados/">Red de Aliados</a></li>
+          <li><a href="/lakasacrea-web/otros-servicios/">Estudio y grabación</a></li>
           <li><a href="/lakasacrea-web/guias/">Guías y precios</a></li>
           <li><a href="/lakasacrea-web/preguntas-frecuentes/">Preguntas frecuentes</a></li>
-          <li><a href="/lakasacrea-web/red-de-aliados/">Red de Aliados</a></li>
           <li><a href="/lakasacrea-web/contacto/">Contacto</a></li>
         </ul>
       </div>
     </div>
+    <a class="footer-partner" href="https://werock.space?utm_source=lakasacrea&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener" data-cta="werock-footer" aria-label="Estrategia, marca y sitio: We Rock. Abre en una pestaña nueva">
+      <span>Estrategia, marca y sitio</span>
+      <img src="/lakasacrea-web/assets/img/werock-logo.webp" width="240" height="147" alt="We Rock" loading="lazy">
+    </a>
     <div class="footer-bottom">
       <span>© 2026 La Kasa Crea · Tabio, Cundinamarca · <a href="mailto:contacto@lakasacrea.com">contacto@lakasacrea.com</a> · <a href="https://wa.me/573168732945">+57 316 873 2945</a></span>
-      <span><a href="https://www.instagram.com/lakasacrea/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lakasacrea" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@lakasacrea" rel="noopener">YouTube</a> · Sitio por <a href="https://werock.space" rel="noopener">We Rock</a></span>
+      <span><a href="https://www.instagram.com/lakasacrea/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lakasacrea" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@lakasacrea" rel="noopener">YouTube</a></span>
     </div>
   </div>
 </footer>

@@ -1,0 +1,64 @@
+---json
+{
+  "path": "/cotiza/",
+  "hero": {"img":"luces-pista","alt":"Pista de baile iluminada con haces de luz durante un evento producido por La Kasa Crea","pos":"50% 40%"},
+  "title": "Cotiza tu evento en Bogotá y la Sabana | La Kasa Crea",
+  "description": "Cotiza tu evento paso a paso: cuéntanos fecha, lugar y qué necesitas, mira tu montaje en un plano y recibe una propuesta. Bogotá y la Sabana.",
+  "h1": "Cotiza tu evento",
+  "crumb": "Cotiza tu evento",
+  "og": "luces-pista",
+  "priority": "0.9",
+  "schema": [
+    { "@type": "ContactPage", "name": "Cotiza tu evento con La Kasa Crea", "url": "https://lakasacrea.com/cotiza/", "inLanguage": "es-CO", "about": { "@id": "https://lakasacrea.com/#negocio" }, "mainEntity": { "@id": "https://lakasacrea.com/#negocio", "contactPoint": [ { "@type": "ContactPoint", "contactType": "sales", "telephone": "+573168732945", "email": "contacto@lakasacrea.com", "areaServed": ["Bogotá", "Cundinamarca"], "availableLanguage": "es" } ] } },
+    { "@type": "Service", "name": "Cotización de eventos: artistas, producción técnica y alquiler de equipos", "serviceType": "Producción de eventos", "provider": { "@id": "https://lakasacrea.com/#negocio" }, "areaServed": "Bogotá y Cundinamarca", "description": "Cotizador en línea para bodas, fiestas, eventos de empresa, festivales y programación de venues: booking de artistas, sonido, iluminación, backline, video, tarimas y streaming.", "url": "https://lakasacrea.com/cotiza/" }
+  ]
+}
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="label">Cotiza tu evento</p>
+    <h1>Cuéntanos tu evento y <span class="led-solid">lo armamos contigo</span></h1>
+    <p class="answer"><strong>¿No sabes por dónde empezar?</strong> Empieza aquí. Respondes unas preguntas sencillas, ves cómo quedaría tu montaje en un plano y nos llega todo por WhatsApp para prepararte una propuesta. No necesitas saber de sonido ni de luces: de eso nos encargamos nosotros.</p>
+    <div class="hero-actions" style="margin-top:28px">
+      <a class="btn" href="#cotizador" data-cta="cotiza-hero"><span>Empezar ahora</span></a>
+      <a class="btn btn--ghost" href="{{wa:WR-WEB-COTIZA}}" target="_blank" rel="noopener" data-cta="cotiza-hero-whatsapp"><span>Prefiero escribir por WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--tight" id="asistente">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Seis pasos, menos de dos minutos</p><h2>Tu evento, <span class="led-solid">paso a paso.</span></h2></div>
+      <p class="lead">Sirve para una boda, una fiesta, un evento de empresa, un festival o la programación de tu venue. Si eres artista, también es por aquí. Puedes volver atrás y cambiar lo que quieras: tus respuestas se guardan mientras tengas esta pestaña abierta.</p>
+    </div>
+    {{> cotizador}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="label">Qué pasa después</p><h2>De tu mensaje <span class="led-solid">a la propuesta.</span></h2></div>
+      <p class="lead">Cotizar es una conversación. Con lo que nos cuentas aquí ya tenemos casi todo para orientarte bien desde el primer mensaje.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Recibimos tu resumen</h3><p>Nos llega por WhatsApp con el tipo de evento, la fecha, el lugar, las personas y lo que necesitas.</p></li>
+      <li><h3>Revisamos fecha y lugar</h3><p>Confirmamos disponibilidad de artistas y equipos, y miramos qué pide el espacio.</p></li>
+      <li><h3>Te enviamos una propuesta</h3><p>Con el talento y la solución técnica que mejor encajan con tu evento y tu presupuesto.</p></li>
+      <li><h3>Ajustamos contigo</h3><p>Afinamos música, horarios y montaje hasta que quede como lo imaginas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--bone">
+  <div class="wrap two-col">
+    <div class="sticky">
+      <p class="label">Antes de cotizar</p>
+      <h2>Dudas comunes, <span class="led-solid">respuestas claras.</span></h2>
+      <p style="margin-top:16px"><a class="link-arrow" href="{{base}}preguntas-frecuentes/">Todas las preguntas {{> icon-arrow}}</a></p>
+      <p><a class="link-arrow" href="{{base}}paquetes/">Ver los paquetes Kasa {{> icon-arrow}}</a></p>
+    </div>
+    {{component:faq|general}}
+  </div>
+</section>
