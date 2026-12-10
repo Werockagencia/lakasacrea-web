@@ -381,8 +381,8 @@ function emptyState() {
   return `
   <section class="empty">
     <div class="empty-mark" aria-hidden="true">${ic('db')}</div>
-    <h2>Tu CRM está listo. Falta cargar la base.</h2>
-    <p>Los datos viven solo en este navegador, no en el sitio web. Para empezar, importa la base de prospectos que te compartió We Rock (archivo <span class="mono">.json</span>) o una hoja de cálculo en CSV.</p>
+    <h2>Bienvenido al CRM de La Kasa Crea</h2>
+    <p>Para empezar, importa la base de prospectos (archivo <span class="mono">.json</span>) o una hoja de cálculo en CSV. Por privacidad, la información se guarda solo en este navegador y no en el sitio web.</p>
     <ol class="steps">
       <li><span><b>Importa la base.</b> Venues de la Sabana, wedding planners, fotógrafos, hoteles y agencias BTL en un solo lugar.</span></li>
       <li><span><b>Trabaja desde "Hoy".</b> Cada prospecto tiene una próxima acción con fecha. Marca "Hecho" y agenda la siguiente.</span></li>
