@@ -172,12 +172,21 @@ export const components = {
     const E = ctx.data.equipos;
     const cats = arg ? arg.split(',').map((c) => c.trim()) : null;
     const items = E.items.filter((i) => !cats || cats.includes(i.cat));
-    const filters = arg ? '' : `<div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
+    const NEEDS = { fiesta: ['sonido', 'microfonos', 'iluminacion', 'dj', 'video'], conferencia: ['sonido', 'microfonos', 'video'], 'en-vivo': ['sonido', 'microfonos', 'backline', 'iluminacion'], grabacion: ['grabacion', 'microfonos'] };
+    const needsOf = (cat) => Object.keys(NEEDS).filter((k) => NEEDS[k].includes(cat)).join(' ');
+    const needBar = arg ? '' : `<div class="filters filters--need" role="toolbar" aria-label="Filtrar por lo que vas a hacer" data-filter-group="#gear-grid" data-mode="need">
+      <span class="mono filters-label">¿Para qué lo necesitas?</span>
+      <button class="filter" aria-pressed="false" data-filter="fiesta">Boda o fiesta</button>
+      <button class="filter" aria-pressed="false" data-filter="conferencia">Conferencia o evento de empresa</button>
+      <button class="filter" aria-pressed="false" data-filter="en-vivo">Banda o show en vivo</button>
+      <button class="filter" aria-pressed="false" data-filter="grabacion">Grabar audio o video</button>
+    </div>`;
+    const filters = arg ? '' : needBar + `<div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
       <button class="filter" aria-pressed="true" data-filter="all">Todo</button>
       ${E.categorias.map((c) => `<button class="filter" aria-pressed="false" data-filter="${c.id}">${c.nombre}</button>`).join('')}
     </div>`;
     return `${filters}<div class="gear" id="gear-grid">${items.map((i) => `
-      <article class="gear-item reveal" data-cat="${i.cat}">
+      <article class="gear-item reveal" data-cat="${i.cat}" data-needs="${needsOf(i.cat)}">
         <div class="row"><span class="chip">${E.categorias.find((c) => c.id === i.cat).nombre}</span>${i.propio === true ? '<span class="chip chip--acid">Equipo propio</span>' : i.propio === false ? '<span class="chip">Equipo aliado</span>' : ''}${i.confirmado ? '' : '<span class="chip chip--warn">Inventario por confirmar</span>'}</div>
         <h3>${i.nombre}</h3>
         ${i.marca && i.marca !== 'Por confirmar' ? `<p class="mono">${i.marca}${i.modelo ? ' · ' + i.modelo : ''}</p>` : ''}

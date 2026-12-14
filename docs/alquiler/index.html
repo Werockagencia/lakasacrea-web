@@ -133,109 +133,115 @@
         <p class="note-pending" style="margin-top:16px"><strong>Pendiente para Juano</strong>Solo los equipos de grabación están confirmados. Los equipos marcados "Inventario por confirmar" son la estructura: falta el inventario real con marca, modelo, foto, accesorios incluidos y si es propio o aliado.</p>
       </div>
     </div>
-    <div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
+    <div class="filters filters--need" role="toolbar" aria-label="Filtrar por lo que vas a hacer" data-filter-group="#gear-grid" data-mode="need">
+      <span class="mono filters-label">¿Para qué lo necesitas?</span>
+      <button class="filter" aria-pressed="false" data-filter="fiesta">Boda o fiesta</button>
+      <button class="filter" aria-pressed="false" data-filter="conferencia">Conferencia o evento de empresa</button>
+      <button class="filter" aria-pressed="false" data-filter="en-vivo">Banda o show en vivo</button>
+      <button class="filter" aria-pressed="false" data-filter="grabacion">Grabar audio o video</button>
+    </div><div class="filters" role="toolbar" aria-label="Filtrar equipos" data-filter-group="#gear-grid">
       <button class="filter" aria-pressed="true" data-filter="all">Todo</button>
       <button class="filter" aria-pressed="false" data-filter="sonido">Sonido</button><button class="filter" aria-pressed="false" data-filter="microfonos">Micrófonos</button><button class="filter" aria-pressed="false" data-filter="grabacion">Grabación</button><button class="filter" aria-pressed="false" data-filter="iluminacion">Iluminación</button><button class="filter" aria-pressed="false" data-filter="dj">DJ</button><button class="filter" aria-pressed="false" data-filter="video">Video y pantallas</button><button class="filter" aria-pressed="false" data-filter="backline">Backline</button>
     </div><div class="gear" id="gear-grid">
-      <article class="gear-item reveal" data-cat="grabacion">
+      <article class="gear-item reveal" data-cat="grabacion" data-needs="grabacion">
         <div class="row"><span class="chip">Grabación</span><span class="chip chip--acid">Equipo propio</span></div>
         <h3>Grabadora Zoom H6</h3>
         <p class="mono">Zoom · H6</p>
         <p>Grabadora portátil de 6 pistas con cápsulas intercambiables.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="zoom-h6" data-name="Grabadora Zoom H6" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="grabacion">
+      <article class="gear-item reveal" data-cat="grabacion" data-needs="grabacion">
         <div class="row"><span class="chip">Grabación</span><span class="chip chip--acid">Equipo propio</span></div>
         <h3>Sistema inalámbrico Rode Wireless GO II</h3>
         <p class="mono">Rode · Wireless GO II</p>
         <p>Doble transmisor para entrevistas y video.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="rode-wireless-go-ii" data-name="Sistema inalámbrico Rode Wireless GO II" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="grabacion">
+      <article class="gear-item reveal" data-cat="grabacion" data-needs="grabacion">
         <div class="row"><span class="chip">Grabación</span><span class="chip chip--acid">Equipo propio</span></div>
         <h3>Micrófono de solapa Rode Lavalier GO</h3>
         <p class="mono">Rode · Lavalier GO</p>
         <p>Solapa omnidireccional para voz.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="rode-lavalier-go" data-name="Micrófono de solapa Rode Lavalier GO" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="grabacion">
+      <article class="gear-item reveal" data-cat="grabacion" data-needs="grabacion">
         <div class="row"><span class="chip">Grabación</span><span class="chip chip--acid">Equipo propio</span></div>
         <h3>Micrófono de cañón Rode NTG2</h3>
         <p class="mono">Rode · NTG2</p>
         <p>Cañón para sonido directo en rodaje.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="rode-ntg2" data-name="Micrófono de cañón Rode NTG2" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="grabacion">
+      <article class="gear-item reveal" data-cat="grabacion" data-needs="grabacion">
         <div class="row"><span class="chip">Grabación</span><span class="chip chip--acid">Equipo propio</span></div>
         <h3>Boompole (caña de sonido)</h3>
         
         <p>Caña para el micrófono de cañón.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="boompole" data-name="Boompole (caña de sonido)" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="sonido">
+      <article class="gear-item reveal" data-cat="sonido" data-needs="fiesta conferencia en-vivo">
         <div class="row"><span class="chip">Sonido</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Sistema de sonido para 100 personas</h3>
         
         <p>Cabinas activas, subwoofer, consola y micrófonos.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="sistema-sonido-100" data-name="Sistema de sonido para 100 personas" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="sonido">
+      <article class="gear-item reveal" data-cat="sonido" data-needs="fiesta conferencia en-vivo">
         <div class="row"><span class="chip">Sonido</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Sistema de sonido para 300 personas</h3>
         
         <p>Sistema para pista con subwoofers y monitoreo.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="sistema-sonido-300" data-name="Sistema de sonido para 300 personas" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="microfonos">
+      <article class="gear-item reveal" data-cat="microfonos" data-needs="fiesta conferencia en-vivo grabacion">
         <div class="row"><span class="chip">Micrófonos</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Micrófonos inalámbricos de mano</h3>
         
         <p>Para discursos, maestro de ceremonias y voz.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="inalambricos-mano" data-name="Micrófonos inalámbricos de mano" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="iluminacion">
+      <article class="gear-item reveal" data-cat="iluminacion" data-needs="fiesta en-vivo">
         <div class="row"><span class="chip">Iluminación</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Cabezas móviles</h3>
         
         <p>Haz y wash para pista y tarima.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="cabezas-moviles" data-name="Cabezas móviles" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="iluminacion">
+      <article class="gear-item reveal" data-cat="iluminacion" data-needs="fiesta en-vivo">
         <div class="row"><span class="chip">Iluminación</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Luces de ambiente (uplights)</h3>
         
         <p>Color en paredes y estructuras.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="luz-ambiente" data-name="Luces de ambiente (uplights)" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="dj">
+      <article class="gear-item reveal" data-cat="dj" data-needs="fiesta">
         <div class="row"><span class="chip">DJ</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Cabina DJ completa</h3>
         
         <p>Reproductores, mezclador y monitor de cabina.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="cabina-dj" data-name="Cabina DJ completa" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="backline">
+      <article class="gear-item reveal" data-cat="backline" data-needs="en-vivo">
         <div class="row"><span class="chip">Backline</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Batería completa</h3>
         
         <p>Cascos, herrajes y platos según rider.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="bateria" data-name="Batería completa" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="backline">
+      <article class="gear-item reveal" data-cat="backline" data-needs="en-vivo">
         <div class="row"><span class="chip">Backline</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Amplificadores de guitarra y bajo</h3>
         
         <p>Según rider del artista.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="amplificadores" data-name="Amplificadores de guitarra y bajo" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="video">
+      <article class="gear-item reveal" data-cat="video" data-needs="fiesta conferencia">
         <div class="row"><span class="chip">Video y pantallas</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Pantalla LED modular</h3>
         
         <p>Tamaño y pitch según distancia del público y el espacio.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-add="pantalla-led" data-name="Pantalla LED modular" aria-pressed="false"><span>Agregar a cotización</span></button>
       </article>
-      <article class="gear-item reveal" data-cat="video">
+      <article class="gear-item reveal" data-cat="video" data-needs="fiesta conferencia">
         <div class="row"><span class="chip">Video y pantallas</span><span class="chip chip--warn">Inventario por confirmar</span></div>
         <h3>Proyector y pantalla de proyección</h3>
         

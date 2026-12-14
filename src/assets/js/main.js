@@ -190,12 +190,19 @@
   /* ---------- filtros (roster y alquiler) ---------- */
   $$('[data-filter-group]').forEach((group) => {
     const target = $(group.dataset.filterGroup);
-    group.addEventListener('click', (e) => {
-      const b = e.target.closest('.filter'); if (!b) return;
-      $$('.filter', group).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const apply = (b) => {
+      const byNeed = group.dataset.mode === 'need';
+      // un solo filtro activo entre todas las barras del mismo catálogo
+      $$('[data-filter-group="' + group.dataset.filterGroup + '"] .filter').forEach((x) => x.setAttribute('aria-pressed', x === b));
       const f = b.dataset.filter;
-      $$('[data-cat]', target).forEach((it) => { it.hidden = f !== 'all' && it.dataset.cat !== f && it.dataset.cat !== 'cta'; });
-    });
+      $$('[data-cat]', target).forEach((it) => {
+        it.hidden = it.dataset.cat !== 'cta' && f !== 'all' && (byNeed ? !(it.dataset.needs || '').split(' ').includes(f) : it.dataset.cat !== f);
+      });
+    };
+    group.addEventListener('click', (e) => { const b = e.target.closest('.filter'); if (b) apply(b); });
+    const para = new URLSearchParams(location.search).get('para');
+    const pre = para && group.dataset.mode === 'need' && $('.filter[data-filter="' + para + '"]', group);
+    if (pre) apply(pre);
   });
 
   /* ---------- carrito de cotización (alquiler) ---------- */
