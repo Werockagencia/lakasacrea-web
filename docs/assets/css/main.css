@@ -859,3 +859,15 @@ a.card:hover { transform: translateY(-4px); border-color: var(--line-2); }
 .campana-body { padding: clamp(22px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px; justify-content: center; }
 .campana-body h2 { margin: 0; }
 @media (min-width: 900px) { .campana { grid-template-columns: 1.1fr 1fr; } .campana-media { aspect-ratio: auto; min-height: 340px; } }
+
+/* recorrido del artista (dónde ha tocado) */
+.recorrido { border-top: 1px solid var(--line); padding-top: 12px; }
+.recorrido summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.recorrido summary::-webkit-details-marker { display: none; }
+.recorrido summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--accent-text); transition: transform .3s var(--ease); }
+.recorrido[open] summary::after { transform: rotate(45deg); }
+.recorrido summary .mono { margin-left: auto; font-size: 12px; opacity: .6; }
+.recorrido ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.recorrido li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+.recorrido li .mono { font-size: 12px; opacity: .65; padding-top: 2px; }
+.recorrido li em { font-style: normal; opacity: .65; }

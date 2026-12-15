@@ -120,6 +120,10 @@ export const components = {
             <dt>Ideal</dt><dd>${a.ideal}</dd>
             <dt>Tarifa</dt><dd>${a.tarifa}</dd>
           </dl>
+          ${a.recorrido && a.recorrido.length ? `<details class="recorrido">
+            <summary>Dónde ha tocado <span class="mono">${a.recorrido.length}</span></summary>
+            <ol>${a.recorrido.map((r) => `<li><span class="mono">${r.anio}</span><span>${r.evento}${r.lugar ? ` <em>· ${r.lugar}</em>` : ''}</span></li>`).join('')}</ol>
+          </details>` : ''}
           ${a.pagina ? `<a class="link-arrow" href="${ctx.BASE}${a.pagina}">Ver ficha completa</a>` : ''}
           ${waBtn(ctx, 'Solicitar disponibilidad', `Hola, quiero consultar la disponibilidad de ${a.nombre}. Fecha: __. Lugar: __. Tipo de evento: __.`, 'WR-WEB-ART', 'btn--sm')}
         </div>

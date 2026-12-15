@@ -1,70 +1,306 @@
 {
   "_nota": "Artistas confirmados por Juano (dic 2026): Grupo Aché (son cubano) y DJs/selectores Da Get Up, Sr Moon y La Pola. Falta confirmar con Juano el tipo de vínculo (representado / aliado / contratación puntual), duración de show, rider y géneros de Sr Moon y La Pola. No se declara exclusividad sin acuerdo firmado.",
   "filtros": {
-    "tipoEvento": ["Boda", "Evento corporativo", "Fiesta privada", "Festival o concierto", "Venue, hotel o restaurante", "Evento cultural"],
-    "invitados": ["Hasta 50", "50 a 150", "150 a 300", "300 a 800", "Más de 800"],
-    "formatos": ["DJs", "Selectores", "Solistas", "Dúos", "Tríos", "Grupos musicales"],
-    "generos": ["Crossover", "Electrónica", "Salsa", "Son cubano", "Rock", "Pop", "Tropical", "Vallenato", "Folklore", "Músicas del mundo"]
+    "tipoEvento": [
+      "Boda",
+      "Evento corporativo",
+      "Fiesta privada",
+      "Festival o concierto",
+      "Venue, hotel o restaurante",
+      "Evento cultural"
+    ],
+    "invitados": [
+      "Hasta 50",
+      "50 a 150",
+      "150 a 300",
+      "300 a 800",
+      "Más de 800"
+    ],
+    "formatos": [
+      "DJs",
+      "Selectores",
+      "Solistas",
+      "Dúos",
+      "Tríos",
+      "Grupos musicales"
+    ],
+    "generos": [
+      "Crossover",
+      "Electrónica",
+      "Salsa",
+      "Son cubano",
+      "Rock",
+      "Pop",
+      "Tropical",
+      "Vallenato",
+      "Folklore",
+      "Músicas del mundo"
+    ]
   },
   "formatos": [
-    { "id": "djs", "nombre": "DJs y selectores", "desc": "Sets curados para cóctel, cena y pista: electrónica, crossover y selección en vinilo según el público.", "img": "dj-cabina" },
-    { "id": "solistas", "nombre": "Solistas, dúos y tríos", "desc": "Formatos acústicos para ceremonias, cocteles, hoteles y restaurantes.", "img": "cantante-azul" },
-    { "id": "grupos", "nombre": "Grupos musicales", "desc": "Son cubano, salsa, tropical, rock, pop, folclor y músicas del mundo, con su backline resuelto.", "img": "ache-chaman" },
-    { "id": "shows", "nombre": "Shows especiales", "desc": "Shows personalizados y formatos a la medida para momentos clave de tu evento.", "img": "vientos" }
+    {
+      "id": "djs",
+      "nombre": "DJs y selectores",
+      "desc": "Sets curados para cóctel, cena y pista: electrónica, crossover y selección en vinilo según el público.",
+      "img": "dj-cabina"
+    },
+    {
+      "id": "solistas",
+      "nombre": "Solistas, dúos y tríos",
+      "desc": "Formatos acústicos para ceremonias, cocteles, hoteles y restaurantes.",
+      "img": "cantante-azul"
+    },
+    {
+      "id": "grupos",
+      "nombre": "Grupos musicales",
+      "desc": "Son cubano, salsa, tropical, rock, pop, folclor y músicas del mundo, con su backline resuelto.",
+      "img": "ache-chaman"
+    },
+    {
+      "id": "shows",
+      "nombre": "Shows especiales",
+      "desc": "Shows personalizados y formatos a la medida para momentos clave de tu evento.",
+      "img": "vientos"
+    }
   ],
   "roster": [
     {
-      "slug": "grupo-ache", "nombre": "Grupo Aché", "vinculo": "Confirmado", "formato": "grupos",
-      "formatos": ["Grupos musicales"], "generos": ["Son cubano", "Salsa", "Tropical", "Músicas del mundo"],
-      "genero": "Son cubano, bolero y música tradicional del Caribe", "formatoDetalle": "Grupo", "integrantes": "5",
+      "slug": "grupo-ache",
+      "nombre": "Grupo Aché",
+      "vinculo": "Confirmado",
+      "formato": "grupos",
+      "formatos": [
+        "Grupos musicales"
+      ],
+      "generos": [
+        "Son cubano",
+        "Salsa",
+        "Tropical",
+        "Músicas del mundo"
+      ],
+      "genero": "Son cubano, bolero y música tradicional del Caribe",
+      "formatoDetalle": "Grupo",
+      "integrantes": "5",
       "instrumentos": "Bajo, guitarra, congas, trompeta y tres cubano",
-      "duracion": "Por confirmar", "img": "ache-chaman", "video": "grupo-ache-chaman.mp4", "rider": "Por confirmar",
-      "tarifa": "Cotizar", "ideal": "Eventos sociales, corporativos, celebraciones y programación cultural",
+      "duracion": "Por confirmar",
+      "img": "ache-chaman",
+      "video": "grupo-ache-chaman.mp4",
+      "rider": "Por confirmar",
+      "tarifa": "Cotizar",
+      "ideal": "Eventos sociales, corporativos, celebraciones y programación cultural",
       "pagina": "booking-artistas/grupo-ache/",
-      "bio": "La esencia y el sabor de la música cubana. Fundado en el año 2000 por Frank Guerrero, músico nacido en La Habana."
+      "bio": "La esencia y el sabor de la música cubana. Fundado en el año 2000 por Frank Guerrero, músico nacido en La Habana.",
+      "recorrido": [
+        {
+          "anio": "",
+          "evento": "Festival del Bolero",
+          "lugar": "Cartagena"
+        },
+        {
+          "anio": "",
+          "evento": "Festival de Música del Caribe",
+          "lugar": "San Andrés Islas"
+        },
+        {
+          "anio": "",
+          "evento": "Barranquijazz",
+          "lugar": "Barranquilla"
+        },
+        {
+          "anio": "",
+          "evento": "Carnaval de las Artes",
+          "lugar": "Barranquilla"
+        },
+        {
+          "anio": "",
+          "evento": "Feria EVA",
+          "lugar": ""
+        }
+      ]
     },
     {
-      "slug": "da-get-up", "nombre": "Da Get Up", "vinculo": "Confirmado", "formato": "djs",
-      "formatos": ["DJs", "Selectores"], "generos": ["Electrónica", "Crossover"],
-      "genero": "House, deep house e indie electrónico", "formatoDetalle": "DJ set o live act", "integrantes": "1",
-      "duracion": "2 a 4 horas", "img": "lineup-dagetup", "rider": "Cabina DJ (2 CDJ o controlador + mixer), monitor de cabina",
-      "tarifa": "Cotizar", "ideal": "Pista de bodas, fiestas de marca, rooftops y festivales",
-      "bio": "Productor, DJ y live act colombiano. House e indie electrónico con voz propia, gira por Europa en 2022 y presencia en el cartel de La Kasa x La Ventana 2025."
+      "slug": "da-get-up",
+      "nombre": "Da Get Up",
+      "vinculo": "Confirmado",
+      "formato": "djs",
+      "formatos": [
+        "DJs",
+        "Selectores"
+      ],
+      "generos": [
+        "Electrónica",
+        "Crossover"
+      ],
+      "genero": "House, deep house e indie electrónico",
+      "formatoDetalle": "DJ set o live act",
+      "integrantes": "1",
+      "duracion": "2 a 4 horas",
+      "img": "artista-dagetup",
+      "rider": "Cabina DJ (2 CDJ o controlador + mixer), monitor de cabina",
+      "tarifa": "Cotizar",
+      "ideal": "Pista de bodas, fiestas de marca, rooftops y festivales",
+      "bio": "Productor, DJ y live act colombiano. House e indie electrónico con voz propia, gira por Europa en 2022 y presencia en el cartel de La Kasa x La Ventana 2025.",
+      "recorrido": [
+        {
+          "anio": "2026",
+          "evento": "Gira Medellín",
+          "lugar": "Medellín, 13 a 26 de noviembre"
+        },
+        {
+          "anio": "2025",
+          "evento": "Festival La Kasa x La Ventana",
+          "lugar": "Tabio"
+        },
+        {
+          "anio": "2025",
+          "evento": "Karavana Soundset",
+          "lugar": "Colombia"
+        },
+        {
+          "anio": "2022",
+          "evento": "Gira Europa: Irlanda, Bélgica, Francia y España",
+          "lugar": "Live act y DJ set"
+        },
+        {
+          "anio": "2022",
+          "evento": "Concierto de cierre, Mundial de Ultimate Frisbee Masters",
+          "lugar": "Irlanda"
+        },
+        {
+          "anio": "2019",
+          "evento": "Palomino Electrónico · Palomino Beach",
+          "lugar": "La Guajira"
+        },
+        {
+          "anio": "2016",
+          "evento": "Festival de Juventudes",
+          "lugar": "Cajicá"
+        }
+      ]
     },
     {
-      "slug": "sr-moon", "nombre": "Sr Moon", "vinculo": "Confirmado", "formato": "djs",
-      "formatos": ["DJs", "Selectores"], "generos": [],
-      "genero": "Por confirmar", "formatoDetalle": "DJ / selector", "integrantes": "1",
-      "duracion": "Por confirmar", "img": "lineup-srmoon", "rider": "Por confirmar",
-      "tarifa": "Cotizar", "ideal": "Pista, cócteles y eventos de marca",
-      "bio": "DJ y selector del cartel de La Kasa x La Ventana 2025."
+      "slug": "sr-moon",
+      "nombre": "Sr Moon",
+      "vinculo": "Confirmado",
+      "formato": "djs",
+      "formatos": [
+        "DJs",
+        "Selectores"
+      ],
+      "generos": [],
+      "genero": "Por confirmar",
+      "formatoDetalle": "DJ / selector",
+      "integrantes": "1",
+      "duracion": "Por confirmar",
+      "img": "artista-srmoon",
+      "rider": "Por confirmar",
+      "tarifa": "Cotizar",
+      "ideal": "Pista, cócteles y eventos de marca",
+      "bio": "DJ y selector del cartel de La Kasa x La Ventana 2025.",
+      "recorrido": [
+        {
+          "anio": "2025",
+          "evento": "Festival La Kasa x La Ventana",
+          "lugar": "Tabio"
+        }
+      ]
     },
     {
-      "slug": "la-pola", "nombre": "La Pola", "vinculo": "Confirmado", "formato": "djs",
-      "formatos": ["DJs", "Selectores"], "generos": [],
-      "genero": "Por confirmar", "formatoDetalle": "DJ / selectora", "integrantes": "1",
-      "duracion": "Por confirmar", "img": "lineup-lapola", "rider": "Por confirmar",
-      "tarifa": "Cotizar", "ideal": "Pista, cócteles y eventos de marca",
-      "bio": "DJ y selectora del cartel de La Kasa x La Ventana 2025."
+      "slug": "la-pola",
+      "nombre": "La Pola",
+      "vinculo": "Confirmado",
+      "formato": "djs",
+      "formatos": [
+        "DJs",
+        "Selectores"
+      ],
+      "generos": [],
+      "genero": "Por confirmar",
+      "formatoDetalle": "DJ / selectora",
+      "integrantes": "1",
+      "duracion": "Por confirmar",
+      "img": "artista-lapola",
+      "rider": "Por confirmar",
+      "tarifa": "Cotizar",
+      "ideal": "Pista, cócteles y eventos de marca",
+      "bio": "DJ y selectora del cartel de La Kasa x La Ventana 2025.",
+      "recorrido": [
+        {
+          "anio": "2025",
+          "evento": "Festival La Kasa x La Ventana",
+          "lugar": "Tabio"
+        }
+      ]
     }
   ],
   "festival2025": [
-    { "nombre": "Edson Velandia", "img": "lineup-edson" },
-    { "nombre": "La Perla", "img": "lineup-laperla" },
-    { "nombre": "Sonoras Mil", "img": "lineup-sonoramil" },
-    { "nombre": "Misia Verraca", "img": "lineup-misia" },
-    { "nombre": "Negro Novoa", "img": "lineup-novoa" },
-    { "nombre": "Indus", "img": "lineup-indus" },
-    { "nombre": "Da Get Up", "img": "lineup-dagetup" },
-    { "nombre": "Leopardo", "img": "lineup-leopardo" },
-    { "nombre": "La Legión", "img": "lineup-lalegion" },
-    { "nombre": "La Jaguara", "img": "lineup-lajaguara" },
-    { "nombre": "Gardenia de Jardín", "img": "lineup-gardeniadejardin" },
-    { "nombre": "Camila y Las Hadas", "img": "lineup-camilaylashadas" },
-    { "nombre": "Rainbort", "img": "lineup-rainbort" },
-    { "nombre": "Teosinte", "img": "lineup-teosinte" },
-    { "nombre": "C Derecho", "img": "lineup-cderecho" },
-    { "nombre": "La Pola", "img": "lineup-lapola" },
-    { "nombre": "Sr Moon", "img": "lineup-srmoon" }
+    {
+      "nombre": "Edson Velandia",
+      "img": "lineup-edson"
+    },
+    {
+      "nombre": "La Perla",
+      "img": "lineup-laperla"
+    },
+    {
+      "nombre": "Sonoras Mil",
+      "img": "lineup-sonoramil"
+    },
+    {
+      "nombre": "Misia Verraca",
+      "img": "lineup-misia"
+    },
+    {
+      "nombre": "Negro Novoa",
+      "img": "lineup-novoa"
+    },
+    {
+      "nombre": "Indus",
+      "img": "lineup-indus"
+    },
+    {
+      "nombre": "Da Get Up",
+      "img": "lineup-dagetup"
+    },
+    {
+      "nombre": "Leopardo",
+      "img": "lineup-leopardo"
+    },
+    {
+      "nombre": "La Legión",
+      "img": "lineup-lalegion"
+    },
+    {
+      "nombre": "La Jaguara",
+      "img": "lineup-lajaguara"
+    },
+    {
+      "nombre": "Gardenia de Jardín",
+      "img": "lineup-gardeniadejardin"
+    },
+    {
+      "nombre": "Camila y Las Hadas",
+      "img": "lineup-camilaylashadas"
+    },
+    {
+      "nombre": "Rainbort",
+      "img": "lineup-rainbort"
+    },
+    {
+      "nombre": "Teosinte",
+      "img": "lineup-teosinte"
+    },
+    {
+      "nombre": "C Derecho",
+      "img": "lineup-cderecho"
+    },
+    {
+      "nombre": "La Pola",
+      "img": "lineup-lapola"
+    },
+    {
+      "nombre": "Sr Moon",
+      "img": "lineup-srmoon"
+    }
   ]
 }
