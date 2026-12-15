@@ -20,7 +20,7 @@
 - [Paquetes]({{site.prodUrl}}/paquetes/)
 - [Bodas]({{site.prodUrl}}/bodas/)
 - [Eventos corporativos]({{site.prodUrl}}/eventos-corporativos/)
-- [Festival La Kasa x La Ventana]({{site.prodUrl}}/experiencias/la-kasa-x-la-ventana/)
+- [Festival La Kasa x La Ventana]({{site.prodUrl}}/festival/)
 - [Guías y precios]({{site.prodUrl}}/guias/)
 - [Precio del sonido para eventos en Bogotá]({{site.prodUrl}}/guias/precio-sonido-eventos-bogota/)
 - [Precio de la música para bodas en Bogotá]({{site.prodUrl}}/guias/precio-musica-boda-bogota/)

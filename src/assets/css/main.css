@@ -871,3 +871,7 @@ a.card:hover { transform: translateY(-4px); border-color: var(--line-2); }
 .recorrido li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.4; }
 .recorrido li .mono { font-size: 12px; opacity: .65; padding-top: 2px; }
 .recorrido li em { font-style: normal; opacity: .65; }
+
+/* festival: cifras y cartel por edición */
+.timeline .ed-stats { font-size: 12.5px; letter-spacing: .04em; opacity: .75; margin: 2px 0 6px; }
+.timeline .ed-lineup { font-size: 14.5px; opacity: .85; }
